@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use the two equivalent forms in C033
 
+- [A020: Realization on the cone above the second jump](../research/approaches/A020.md) (active)
+  - Owner: Codex TLCA-18-series
+  - Next: Check finite refinement and the all-pairs upper bound
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

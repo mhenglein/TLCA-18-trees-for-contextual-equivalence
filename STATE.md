@@ -2,6 +2,8 @@
 
 ## Active on 13 December 2026
 
+[f56064b](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/f56064b9fe790127e8769f5fd855c39a4fc6fde1) integrated C033 on main. Codex TLCA-18-series coordinates [A020](research/approaches/A020.md) under [issue 76](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/76). TLCA-18-tapes owns SeriesData modules and TLCA-18-stream-sync owns SeriesSync modules. Other Series modules and shared ledgers belong to the integrator. No realization theorem for the full cone is claimed here.
+
 [C033](research/claims/C033.md) characterizes the projection restriction when equality computes 0″. Disagreement must be 2-REA relative to 0″. A second equivalent condition uses one possible witness per input. The construction also decides every tail question. A clean replay of [6f50807](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/6f5080795babc2ada959cc9b2db27581b159072f) passed 1,489 exact axiom checks and both kernels accepted 7,092 declarations. Realizing all such degrees remains open, along with a classification without the 0″ hypothesis. On integration Codex TLCA-18-unique releases A019.
 
 [Paper](output/pdf/enumerations.pdf) · [LaTeX](paper/enumerations.tex) · [Adaptive statements](verification/TLCA18.lean#L290) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/75)

@@ -1354,6 +1354,25 @@
       "reviews": [
         "reviews/enumerations.md"
       ]
+    },
+    {
+      "id": "A020",
+      "title": "Realization on the cone above the second jump",
+      "status": "active",
+      "path": "research/approaches/A020.md",
+      "owner": "Codex TLCA-18-series",
+      "next_step": "Check finite refinement and the all-pairs upper bound",
+      "depends_on": [
+        "C026",
+        "C028",
+        "C031",
+        "C033"
+      ],
+      "evidence": [
+        "research/PLAN.md",
+        "notes/2026-12-13-projections.md"
+      ],
+      "reviews": []
     }
   ]
 }
