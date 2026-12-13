@@ -1,5 +1,9 @@
 # Replay evidence
 
+## Replacement costs
+
+[Combined replay](sites.json) at [bfef0a0](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/bfef0a06833e5b19393496775071e22795f0f06b), 13 December 2026. All 29 infrastructure tests, 337 axiom audits and both checks of the 4,539 exported declarations passed. The formal and gate fields report PASS. No experiments registered. See [review and scope](../reviews/sites.md).
+
 ## Recognition and complexity
 
 [Clean checkout receipt](boundaries.json) for [fdf6a58](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fdf6a585828c53ae982f3deaacbff0114551a1b4), 13 December 2026. All 29 infrastructure tests passed. The formal check and gate passed on macOS arm64. The runner audited 272 axiom reports, comprising 65 upstream and 207 local roots. Lean and Nanoda accepted the same 4,246 declarations. There are no empirical experiments. As in the classification receipt, the digest list covers proof inputs and the runner. See [C011](../research/claims/C011.md) for the external representation theorem and the distinction between formal statements and program indices.

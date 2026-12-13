@@ -23,8 +23,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recheck on a source change or a specific objection
 
 - [A005: Expressiveness, complexity and simplification after the classification](../research/approaches/A005.md) (active)
-  - Owner: Codex TLCA-18-sites
-  - Next: Integrate the edit hierarchy and characterize other theories
+  - Owner: Codex TLCA-18-represent
+  - Next: Complete representation for other theories and unify the simulation proofs
 
 ## Claims
 
@@ -72,12 +72,12 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Keep the lambda-definability and index coding boundary explicit
 
-- [C012: Number of replacement sites](../research/claims/C012.md) (supported)
-  - Owner: Codex TLCA-18-sites
-  - Next: Recheck the unbounded witness, paper and clean replay
+- [C012: Number of replacement sites](../research/claims/C012.md) (established)
+  - Owner: Released
+  - Next: Keep literal costs separate from one-site interpolation on the closure
 
 - [C013: Other lambda theories](../research/claims/C013.md) (conjectured)
-  - Owner: Codex TLCA-18 integration
+  - Owner: Codex TLCA-18-represent
   - Next: Prove obstructions and characterize effective representability
 
 - [C014: Simplifying the Lean proofs](../research/claims/C014.md) (conjectured)

@@ -2,6 +2,12 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
+## When is one replacement enough?
+
+[Three-page paper](output/pdf/sites.pdf) · [Proof](research/claims/C012.md) · [Finite thresholds](verification/Branches.lean#L252) · [Unbounded example](verification/Hierarchy.lean#L240) · [Review](reviews/sites.md) · [Replay](results/sites.json)
+
+One site suffices in terms that can reach X. In actual members, every positive threshold occurs. One decidable X has no uniform finite bound. The unbounded example uses the same external representation theorem as the complexity proof.
+
 ## How hard is recovery?
 
 [Four pages and appendix](output/pdf/boundaries.pdf) · [Full proof](research/claims/C011.md) · [Lean reduction](verification/Coding.lean#L102) · [Review](reviews/boundaries.md) · [Replay](results/boundaries.json)
