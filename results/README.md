@@ -1,5 +1,9 @@
 # Replay evidence
 
+## Exact classification below the second jump
+
+[Clean replay](tags.json) at [1043423](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/10434232b1dd799a89e9cc441d4edebbd6e1edfe) on 13 December 2026. Run `python3.12 scripts/reproduce.py --formal --output ../TLCA-18-tags-check` in a clean checkout with a fresh output path. The gate, 29 tests and formal checks passed. All 329 file hashes matched the Git archive. We retained 150 proof, toolchain and checker inputs. All 1,774 axiom sets matched, including 127 additions. Lean 4.36.0 and Nanoda checked 7,517 declarations. The separate status `INFRASTRUCTURE_ONLY` records that there are no computational experiments. See the [review](../reviews/tags.md) and [integration record](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/81).
+
 ## Exact classification above the second jump
 
 [Clean replay](cone.json) at [0cbe141](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/0cbe141ca01f3207a39e2e40e65f0a167b8e7f79) on 13 December 2026. Run `python3.12 scripts/reproduce.py --formal --output ../TLCA-18-cone-check` in a clean checkout with a fresh output path. All 29 tests passed. The formal check and the gate passed. We matched all 311 file digests against the Git archive, retaining 139 proof, toolchain and checker inputs. All 1,647 axiom sets matched, including 158 new ones. Lean 4.36.0 and Nanoda checked 7,325 declarations. The empty experiment registry accounts for the separate `INFRASTRUCTURE_ONLY` status. See the [review](../reviews/cone.md) and [integration record](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/76).

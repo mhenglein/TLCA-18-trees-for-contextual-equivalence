@@ -1,0 +1,700 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca18}
+\newcommand{\red}{\mathrel{\to_\beta^*}}
+\newcommand{\wh}{\mathrel{\to_{\mathrm{wh}}^*}}
+\newcommand{\act}{A_X}
+\newcommand{\reach}{W_X}
+\newcommand{\pathrel}{\mathrel{\mathcal R}}
+\newcommand{\linkrel}{\mathrel{\mathcal L}}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/10434232b1dd799a89e9cc441d4edebbd6e1edfe/verification/#1.lean\#L#2}{\texttt{#3}}}
+\title{The degrees of relative strong activity\\below the second jump}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a decidable set of allowed arguments, how hard is it to decide
+whether two finite lambda terms have the same relative strong
+activity in every context? Among degrees below or equal to \(0''\),
+precisely those computing \(0'\) occur. More generally, any degree
+computing \(0'\) and containing a difference of two sets enumerable
+in \(0''\) occurs, with a primitive recursive parameter. The
+construction uses a positive numeral as a permanent argument.
+Its position lets us recognize a disagreement by finite evidence
+at the two endpoints of a comparison. We need only the difference
+of the two sets, even when neither component can be computed from it.
+All results concern arbitrary finite open terms with named contexts
+that can capture free variables.
+\end{abstract}
+
+\section{Question and results}
+
+The fourth observation of TLCA problem~18 \cite{sheet} depends on
+a set \(X\) of finite pure untyped lambda terms. Write \(\red\) for
+zero or more beta contractions in any position. A term \(R\) is
+\emph{root-active} if every reduct of \(R\) can reach a redex at
+the root. Put
+\begin{align*}
+ \reach(P)&\iff \exists U\in X\quad P\red U,\\
+ \act(P)&\iff P\red R\,U_1\cdots U_m
+ \quad\text{for some root-active \(R\) and \(U_1,\ldots,U_m\in X\)}.
+\end{align*}
+Here \(m=0\) is allowed. Terms are considered up to renaming bound
+variables. A named one-hole context is built by abstraction and by
+application on either side to any fixed term. Insertion can capture
+free names. Substitution in a beta step avoids capture. Let
+\[
+ E_X(P,Q)\iff\forall C\quad
+             \bigl(\act(C[P])\iff\act(C[Q])\bigr).
+\]
+The question refers to Severi and de Vries
+\cite[Section~2 and Definitions~5 and~7(3)]{sdv}. They permit
+capture and describe the indicated finite list, with strong
+convergence to a relative form. Here the inputs, contexts and
+members of \(X\) are finite. We use Peng's finite version. The
+bridge for this restriction \cite[Proposition~2.4]{peng} unfolds
+the finitely many spine applications. The root-active head can
+be taken at a finite predecessor, and reaching each finite
+argument needs only a finite reduction. The converse uses finite
+witnesses directly. A further finite prefix in the observation
+can be concatenated. The interpretation by transfinite sequences
+uses external infinitary theory, separately from the finite proof
+below. No condition on \(X\) from the theory of meaningless sets
+is imposed.
+
+Peng gave the tree representations for all five finite observations
+\cite{peng}. We ask which Turing degrees of \(E_X\) occur as \(X\)
+ranges over computably decidable sets. Fix effective codes for all
+finite terms and ordered pairs. A degree \emph{occurs} if some
+such \(E_X\) has that degree.
+
+Write \(H=0'\) for the halting problem and \(B=0''\) for its jump.
+Reductions \(\leq_T\) allow adaptive oracle queries. A difference
+over \(B\) is a set \(F=A\setminus D\), where \(A,D\) are computably
+enumerable (c.e.) in \(B\). This relativizes the usual definition
+of a d.c.e.\ set \cite{dce}. It imposes no reduction from \(B\)
+to \(F\).
+
+\begin{theorem}\label{thm:main}
+If \(H\leq_T F\) and \(F\) is a difference over \(B\), there
+exists a primitive recursive \(X\) with
+\[
+  F\leq_m\overline{E_X}\qquad\text{and}\qquad E_X\leq_T F.
+\]
+In particular \(E_X\equiv_T F\).
+\end{theorem}
+
+\begin{corollary}\label{cor:lower}
+A degree \(\mathbf d\leq_T\deg(B)\) occurs if and only if
+\(\deg(H)\leq_T\mathbf d\).
+\end{corollary}
+\begin{proof}
+The universal lower bound \cite{bounds} gives \(H\leq_T E_X\)
+even for arbitrary \(X\). Conversely any representative \(F\leq_T B\)
+is c.e.\ in \(B\), so use \(F=F\setminus\varnothing\) in
+\cref{thm:main}.
+\end{proof}
+
+\paragraph{The comparison problem.}
+Represent the two predicates c.e.\ in \(B\), \(A\) and \(A\cap D\), by
+closed terms, the two \emph{cells} of a group. Their answers differ
+exactly on \(F\). Reading this difference gives the easy reduction.
+The difficulty is to decide arbitrary comparisons from \(F\).
+Earlier constructions \cite{one,cone} count changes of answer along
+a finite path. In that approach a search for a change can keep
+succeeding later in different contexts. Checking the limiting parity
+in all contexts uses \(B\).
+
+Instead we will show that a change anywhere on a path forces a
+recognizable trace of the same group at both ends. A trace is
+certified by positive finite evidence. After reading a bounded part
+of \(F\), existence of two traces proving disagreement is a single
+ordinary halting question. The bound comes from the path, even
+though the traces are sought over infinitely many contexts.
+
+\section{An argument reserved for the group}
+
+Call a term \emph{dark} if it cannot reach an abstraction. This
+property is invariant under beta conversion by confluence. If \(T\)
+is dark, all reductions of \(T U\) are componentwise, and \(T U\)
+is dark. A top form is a variable, an abstraction or an application
+with dark operator. We use the finite reduction results in
+\cite{peng}. A term is root-active exactly when it cannot reach a
+top form. Root activity is invariant under beta conversion. Weak
+head reduction, written \(\wh\), suffices to expose a reachable
+abstraction. A closed dark term has no weak head normal form, since
+a variable at the head would be free.
+
+Put \(I=\lambda x.x\) and \(N_k=\lambda x_1\cdots x_k.I\), with
+unused binders. These distinct closed normal terms include \(N_0=I\).
+Say a term has a \emph{marker at depth \(r\)} if the
+\emph{whole term} has the form
+\begin{equation}\label{eq:marker}
+       T\,N_{g+1}\,U_1\cdots U_r,\qquad T\text{ dark}.
+\end{equation}
+Read precisely \(r\) left application edges, then test the
+resulting operator and argument. There is no descent through a
+right child or a binder. A term is \emph{clean} if no reduct
+has this shape at any depth. For example, with the looping term
+\(\Omega=(\lambda x.x x)(\lambda x.x x)\), the term
+\(\Omega\,(\Omega N_1)\) is clean. Its only step reproduces it,
+and the numeral inside the right argument does not count. In
+contrast \(\Omega\,((\lambda y.N_1)I)\) is unclean because a
+step produces a marker at depth zero.
+
+\begin{lemma}\label{lem:permanent}
+A marker persists at the same depth, with the same numeral, under
+reduction. Cleanliness is invariant under beta conversion.
+\end{lemma}
+\begin{proof}
+Use componentwise reduction \(r+1\) times, darkness of every
+intermediate operator and normality of the numeral. If one reduct
+is clean while another has a marker, their common reduct would be
+both clean and marked.
+\end{proof}
+
+\begin{lemma}[Clean bodies]\label{lem:bodies}
+For every \(P\) c.e.\ in \(B\) there is a primitive recursive
+family of closed, dark, clean terms \(T_z\) such that for every
+\(X\) containing \(I\),
+\[
+                  \act(T_z)\iff P(z).
+\]
+\end{lemma}
+\begin{proof}
+We use the stack construction of \cite[Section~3]{cone}, specifying
+the invariant needed here. Write \(Q I^k\) for successive
+applications of \(Q\) to \(k\) copies of \(I\). For a fixed input
+the construction supplies closed drivers \(Q_n\) and positive depths
+\(d_n\), with \(d_0=1\), such that \(T_z\wh Q_0 I^{d_0}\) and
+\begin{equation}\label{eq:residual}
+ Q_n I^{d_n-r}\wh Q_{n+1} I^{d_{n+1}-r}
+ \qquad (r\leq \min(d_n,d_{n+1})).
+\end{equation}
+Each transition contains a step, and the bare driver first passes
+a root redex. A depth recurs infinitely often exactly when \(P(z)\)
+holds.
+
+For clarity, the construction writes \(P(z)\) as
+\(\exists j\,\forall k\,\exists l\,f(z,j,k,l)\) with primitive
+recursive matrix. Each \(j\) advances through \(k=0,1,\ldots\),
+advancing once at stage \(s\) if the current query has a witness
+\(l\leq s\). At time \(n=\pair{j,s}\) take depth \(j+1\) on
+an advance and \(n+1\) otherwise. Use Cantor pairing. These are
+primitive recursive depths. If every \(k\) for a fixed \(j\)
+has a witness, induction on \(k\) shows that each is reached
+and eventually passed. Conversely infinitely many advances
+verify every \(k\). A fixed depth \(r\) can be contributed by
+the default \(n+1\) only once. Infinitely many occurrences
+therefore amount to infinitely many advances at \(j=r-1\).
+
+Church iteration of
+\(\lambda a b.a\) pops one identity at a time, and iteration of
+\(\lambda a.a I\) pushes them. More explicitly, put \(K=\lambda a b.a\), \(L=\lambda a.a I\).
+Use closed Church programs \(f_-,f_+\) for the positive parts of
+\(d_n-d_{n+1}\) and \(d_{n+1}-d_n\), taking inputs \(z,x,n\)
+and ignoring the spare position \(x\). Write
+\(f_\pm^z=f_\pm\,\overline z\). With closed Church successor \(S\)
+define
+\begin{align*}
+ V_z &= \lambda v x n.\, f_-^z\,x\,n\,K\,
+           (f_+^z\,x\,n\,L\,(v\,v\,x\,(S n))),\\
+ T_z &= (\lambda x.V_z\,V_z\,x\,\overline{0}\,I)\,\overline{0},
+ & Q_n &= V_z\,V_z\,\overline{0}\,(S^n\overline{0}).
+\end{align*}
+These terms are closed and their syntax is primitive recursive
+in the indicated integers. The first step gives \(T_z\wh Q_0 I\).
+We use the numeral realizers of \cite{cone} with the following
+property. On the supplied numeral inputs, a count \(a\) applied
+to a closed iterator \(J\) and a closed continuation \(U\)
+acts as \(a\) iterations of \(J\) on \(U\) in weak head position.
+In particular, the pop and push calculations hold on an untouched
+suffix of the stack.
+After two head contractions the bare driver reaches a root
+redex on its time argument.
+Then \(K\,U\,I\wh U\) and \(L\,U\wh U I\), so the two counts
+give \cref{eq:residual} for every common suffix. With \(r=0\)
+we get an infinite weak head run. Thus the body is dark. No
+choice of \(X\) has entered the construction.
+
+We prove cleanliness. If some depth recurs, choose the least such
+\(r\) and a stage \(n\) after the last smaller depth. The residual
+\(Q_n I^{d_n-r}\) is root-active. Indeed its weak head run passes
+a root redex at every later return to \(r\). By weak head
+factorization a reachable top form would be reached along that
+run and prevent all later root contractions. The body therefore
+reaches a root-active operator followed by \(r\) copies of \(I\).
+This witnesses success for every \(X\) containing \(I\). Any
+reduct of this witness still has these \(r\) outer arguments
+and a root-active operator. A marker at depth less than \(r\)
+would identify \(I\) with a positive numeral. A marker at depth
+\(s\geq r\) would make the operator itself have a marker at
+depth \(s-r\), hence be a top form. Both are impossible. Apply
+\cref{lem:permanent} to infer cleanliness of the initial body.
+
+If no depth recurs, fix any proposed marker depth \(r\). Eventually
+all depths are at least \(r+1\). At such a stage \(n\) the term
+\(Q_n I^{d_n-(r+1)}\) is dark by the infinite weak head run in
+\cref{eq:residual} with \(r+1\) arguments removed. The whole term
+therefore has a reduct with \(r+1\) permanent outer identities.
+A common reduct with a marker at depth \(r\) would identify \(I\)
+with a positive numeral. This rules out every finite depth.
+It also rules out success. For a proposed successful list of
+length \(r\), join that witness with the reduct having \(r+1\)
+permanent identities. After stripping \(r\) applications from
+the common reduct, one obtains both a root-active term and an
+application with dark operator. This is impossible. Thus the
+activity criterion holds for every permitted \(X\).
+\end{proof}
+
+\section{A decidable parameter}
+
+For \(F=A\setminus D\), index the cells by \(i=\pair{b,g}\)
+with group \(g(i)=g\) and side \(b(i)=b\). Side zero is left,
+and every other value denotes right. Use \cref{lem:bodies} for
+the single predicate
+\begin{equation}\label{eq:bits}
+     A(g)\land\bigl(b=0\lor D(g)\bigr)
+\end{equation}
+and define the closed cell \(S_i=T_i N_{g+1}\). Every cell reduct
+is \(t N_{g+1}\) with \(T_i\red t\), and \(t\) is clean.
+Thus it has a marker at depth zero and no marker at positive depth.
+
+\begin{example}\label{ex:rows}
+Take \(A=\{0,1\}\) and \(D=\{0\}\). In group 0 both sides
+succeed, in group 1 only the left succeeds, and in group 2 both fail.
+The answers on the two cells agree in groups 0 and 2 for different
+reasons. The decision algorithm will use the single distinguishing
+group. It will never have to tell the two reasons for agreement apart.
+\end{example}
+
+Let \(p\pathrel q\) mean that there is a finite path between \(p,q\).
+A step is a beta reduction in either direction, or the replacement
+of \(S_i\) by \(S_j\) in an arbitrary syntactic context with
+\(g(i)=g(j)\). The path may be empty. The relation is an equivalence
+compatible with application and abstraction. A finite certificate
+lists the endpoints and, for each replacement, the two indices
+and the surrounding syntax. Reduction steps can be verified by
+enumerating all reducts to a given finite depth. For a fixed path
+certificate all checks are primitive recursive. The group restriction
+is essential. Arbitrary exchanges between groups would require
+comparing unrelated values of \(A\).
+
+\begin{definition}\label{def:X}
+Let \(J=\lambda x y.x x\) and put \(Z_m=J J\) under \(m\) unused
+binders. A frame is \(a\,b\,Z_m\,p\,q\) with variables \(a,b\),
+possibly identical. Include in \(X\) all numerals \(N_k\) and exactly
+the frames admitting a certificate of \(p\pathrel q\) of code at
+most \(m\).
+\end{definition}
+
+\begin{lemma}\label{lem:frame}
+The set \(X\) is primitive recursive, and
+\[
+         \reach(a\,b\,Z_m\,p\,q)\iff p\pathrel q .
+\]
+The predicates \(\act,\reach\) are invariant under beta conversion,
+and \(E_X(p,q)\) implies \(p\pathrel q\).
+\end{lemma}
+\begin{proof}
+The number of initial unused binders can be recovered by a node
+count followed by a syntax check. Both syntax patterns and the
+bounded search are primitive recursive. Membership is tested
+on each argument as a whole at the observation, after any
+capture and substitutions. A header variable is then just its
+current index. Under a name
+environment \(\rho\), read a header \(a\,b\) as the indices
+\(\rho(a),\rho(b)\). Use the environment extension in
+\cref{lem:link} at a binder. No step assumes that substituting
+for a header preserves membership. The only contraction in
+\(Z_m\) gives \(Z_{m+1}\). Thus a certificate can always be
+reached by increasing the clock. Conversely a reduct of the frame
+has the same variable head, a clock and reducts of both payloads.
+It cannot be a numeral. Any path on these reducts extends to the
+original payloads.
+
+Every reduct of a member of \(X\) consequently reaches \(X\) again.
+Confluence gives the assertion for \(\reach\). For \(\act\), join
+an active witness with another reduct. The root-active operator is
+dark, so the witness reduces componentwise. The operator remains
+root-active, and all arguments can return to \(X\). This proves
+forward invariance. The converse prefixes the given reduction.
+
+For the last assertion, \(\Omega\) is root-active and its only
+reduct is itself. Every reduct of \(\Omega\,U\) is an application
+with dark operator. Hence \(\act(\Omega\,U)\iff\reach(U)\).
+Use \(\Omega\,(a\,b\,Z_0\,p\,[\,])\) and reflexivity on \(p\).
+One may take \(a,b\) fresh, but this context binds no variable.
+The frame calculation even permits \(a=b\) equal to a free name
+of either term.
+\end{proof}
+
+Whenever \(T\) is dark and \(\reach(U)\), we also have
+\begin{equation}\label{eq:peel}
+            \act(T U)\iff \act(T).
+\end{equation}
+One direction appends a reduct of \(U\) in \(X\). For the other,
+any reduct has shape \(T' U'\) with \(T\red T'\), \(U\red U'\)
+and \(T'\) dark. This top form cannot itself be root-active.
+A successful list thus has length at least one, with final
+argument \(U'\) by unique parsing. Its prefix witnesses success
+for \(T\). In particular
+the answer of a cell is the bit in \cref{eq:bits}.
+
+\section{Following a cell replacement}
+
+Fix \(i,j\) of the same group. Write \(p\linkrel q\) for the least
+relation pairing each variable with itself, closed under application
+and abstraction componentwise, with one extra rule
+\begin{equation}\label{eq:cellrule}
+        \frac{S_i\red p\qquad S_j\red q}{p\linkrel q}.
+\end{equation}
+It is reflexive and its converse uses the indices in reverse order.
+Its structural rules allow many copies of the distinguished pair.
+They also allow none.
+
+\begin{lemma}\label{lem:link}
+If \(p\linkrel q\), then \(p\pathrel q\), and inserting the terms
+in the same named context preserves \(\mathcal L\). Moreover
+\begin{enumerate}
+\item for every \(p\red p'\) some \(q\red q'\) satisfies
+      \(p'\linkrel q'\),
+\item \(p\) is dark if and only if \(q\) is dark,
+\item \(p\in X\) implies \(\reach(q)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The path for \cref{eq:cellrule} uses reverse reduction, a replacement,
+then forward reduction. The structural cases use compatibility.
+
+Represent bound variables by de Bruijn indices. A free name
+\(n\) starts at index \(n\) and shifts under each binder.
+Renaming bound variables together with all their bound
+occurrences leaves this translation unchanged. For every
+context \(C\) and environment \(\rho\) on free names, filling
+the hole by \(p\) or \(q\) under \(\rho\) gives related terms.
+To see this, first note that renaming both sides by the same map
+preserves the relation by induction. At a binder fix zero and lift the
+map on older indices. For literal insertion start with the identity
+on free names. Crossing a context binder named \(a\) sends \(a\)
+to zero and increments the images of other names. At the hole apply
+the renaming result. All other subterms are related to themselves.
+The exceptional rule pairs closed terms, which are unchanged by
+renaming. The same induction permits simultaneous substitution of
+pairwise related terms. Under a binder use the variable zero for
+the new image and shift both old families by one.
+
+Transfer a parallel beta step by induction on the derivation of
+\(p\linkrel q\). In \cref{eq:cellrule} keep \(q\) fixed. A step
+preserving the outer constructor transfers by induction. At a
+contracting application related structurally, the operator on the
+left is an abstraction and cannot be a cell reduct. Thus its partner
+is also an abstraction. Transfer the parallel steps in the bodies
+and operands, then substitute the related operands. This includes
+duplication, erasure and reductions under binders. Iterate to get
+the first assertion. Since a syntactic abstraction has an abstraction
+as partner, the second follows in both directions.
+
+For the last assertion a normal term can only be related to itself.
+Indeed every subterm is normal and no cell reduct is normal, since
+it is closed and dark. A clock on the left stays identical on the
+right. Strip its binders and then the application \(J J\), whose
+two children are normal. No clock, including \(Z_0\), is a cell
+reduct, since it can reach an abstraction. The variable-headed
+prefixes of a frame cannot be cell reducts either. The two frames
+therefore have identical headers and clocks, and corresponding
+payloads are connected by paths. By transitivity and
+\cref{lem:frame} the right frame can reach \(X\).
+\end{proof}
+
+Say \(p\) \emph{exposes} cell \(i\) when
+\(p\red u U_1\cdots U_m\), \(S_i\red u\) and \(U_1,\ldots,U_m\in X\).
+The list can be empty. By \cref{eq:peel} and beta invariance the
+answer on \(p\) equals that on \(S_i\).
+
+\begin{lemma}\label{lem:change}
+For \(p\linkrel q\), if the two answers differ, \(p\) exposes
+\(i\) and \(q\) exposes \(j\).
+\end{lemma}
+\begin{proof}
+Suppose \(p\) succeeds and \(q\) fails. Transfer the reduction of
+\(p\) to its active witness using \cref{lem:link}. The partner still
+fails. It remains to prove the conclusion for a related pair
+whose left term is literally \(R U_1\cdots U_m\), with root-active
+\(R\) and all \(U_a\in X\). Induct on \(m\), allowing an arbitrary
+failing right partner. For \(m=0\) the failing
+partner can reach a top form, since otherwise it would be root-active.
+Match that reduction back to the successful side, obtaining a related
+pair \(p',q'\) with \(p'\) root-active and \(q'\) a top form.
+Inspect the \emph{last rule} deriving \(p'\linkrel q'\).
+A variable or abstraction rule makes \(p'\) a top form. With
+the application rule the operator of \(q'\) is dark, so by
+\cref{lem:link} the operator of \(p'\) is dark as well. This
+again contradicts root activity, even if a child derivation used
+a cell rule. The only remaining last rule is \cref{eq:cellrule}
+on the entire pair. Thus \(S_i\red p'\) and \(S_j\red q'\).
+Both exposures have empty argument lists and pull back along
+the two reductions.
+
+For \(m>0\), if the last rule is \cref{eq:cellrule} then
+both exposures again have empty lists. In the
+structural case the right argument reaches \(X\) by \cref{lem:link}.
+The successful left operator is dark. The right operator
+is therefore dark by \cref{lem:link} and fails by \cref{eq:peel}. Apply induction to the operators. Append the arguments,
+reducing the right one into \(X\). All exposures pull back along
+the initial reductions. Interchange sides for the opposite outcome.
+\end{proof}
+
+\begin{lemma}[Clean paths]\label{lem:clean}
+If \(p\) is clean and \(p\pathrel q\), then \(q\) is clean.
+Darkness and the answer \(\act\) agree at the two ends.
+\end{lemma}
+\begin{proof}
+For a replacement, first suppose a marker occurs on the left of
+a related pair. There is some marker on the right. Induct on its
+depth. If \cref{eq:cellrule} occurs at the outermost level, the
+partner already has its own marker. Otherwise remove a structural
+application. At depth zero the operator stays dark and the positive
+numeral is rigid by normality. At positive depth use induction on
+the operators and put back the arguments. In particular, if
+the operator derivation ends in the cell rule, its right side
+has a marker at depth zero. Restoring one argument yields a
+marker at depth one. This conclusion needs
+neither the original depth nor the original group.
+
+If a reduct of \(q\) had a marker, transfer that reduction back
+and apply the preceding observation in the reverse direction.
+Hence \(q\) is clean. An answer change would expose a cell by
+\cref{lem:change}. Its numeral would be a marker on a reduct of
+\(p\). This too is impossible. For beta steps use
+\cref{lem:permanent,lem:frame}. Induct along the path.
+\end{proof}
+
+\section{Finite evidence at the endpoints}
+
+Using only exposure of the original cell is too restrictive for
+the next argument. A structural replacement may act inside its
+body. Enlarge the test as follows.
+
+\begin{definition}\label{def:show}
+We say \(p\) \emph{shows} index \(i\), writing \(J_i(p)\), if for
+some \(t\) and a finite list of \(U_r\in X\),
+\begin{equation}\label{eq:show}
+    T_i\pathrel t,\qquad p\red t\,N_{g(i)+1}\,U_1\cdots U_m .
+\end{equation}
+Write \(G_g(p)\) if \(J_i(p)\) holds for some \(i\) in group \(g\).
+\end{definition}
+
+These are c.e.\ tests. Darkness and cleanliness are deduced from
+the path and never queried by the tests. Exposure of cell \(i\)
+implies \(J_i\) by componentwise reduction. By \cref{lem:clean}
+the body \(t\) in \cref{eq:show} is dark and clean, with the same
+answer as \(T_i\). Hence
+\begin{equation}\label{eq:answer}
+            J_i(p)\ \Longrightarrow\ (\act(p)\iff\act(T_i))
+\end{equation}
+by beta invariance and \cref{eq:peel}.
+
+\begin{lemma}[Preservation of the group]\label{lem:carry}
+If \(p\pathrel q\), then \(G_g(p)\iff G_g(q)\) for every \(g\).
+\end{lemma}
+\begin{proof}
+For a reduction \(p\red q\), join it with the reduction in
+\cref{eq:show}. The right side of that display reduces
+componentwise. Append any reduction of \(t\) to its path, keep
+the numeral and reduce the remaining arguments back into \(X\).
+This preserves even \(J_i\). Pullback is by composition.
+
+For a replacement use \cref{lem:link} to transfer the reduction
+in \cref{eq:show}. Inspect the resulting related pair down its
+left branches. Each of the \(m\) outer applications on the left
+contains a marker at positive depth. It cannot be paired by
+\cref{eq:cellrule}, since a cell reduct has no such marker.
+The application is therefore structural and its right argument
+on the partner side can be reduced into \(X\).
+
+At \(t N_{g+1}\) there are two cases. For a structural application
+the numeral stays fixed and the new operator is connected by a path
+to \(t\), giving the same index in \cref{eq:show}. If the cell
+rule applies here, its left numeral must equal \(N_{g+1}\). The
+two exchanged cells are in the same group, so the right reduct
+exposes a cell of group \(g\). Restore the remaining arguments,
+each reduced into \(X\), to get \(G_g(q)\). The reverse argument
+interchanges the cells. Induct along the path.
+\end{proof}
+
+\begin{proposition}\label{prop:test}
+Fix any path between \(p\) and \(q\). Choose \(k\) greater than
+all group numbers on its replacement steps, taking zero if there
+are none. Then \(\neg E_X(p,q)\) holds exactly when some named
+context \(C\) and indices \(i,j\) satisfy
+\begin{align}
+ &g(i)=g(j)<k,\qquad g(i)\in F,\qquad
+       \text{the sides of \(i,j\) are opposite},\label{eq:pair}\\
+ &J_i(C[p])\quad\text{and}\quad J_j(C[q]).\label{eq:both}
+\end{align}
+\end{proposition}
+\begin{proof}
+Apply a distinguishing context to the whole path. A beta step
+still preserves the answer, since renaming captured indices
+commutes with reduction. Some replacement therefore changes
+the answer. Its contextual instances are related by the relation
+of \cref{lem:link} for that pair of indices, since the cells are
+closed. By \cref{lem:change} the two instances expose cells of a
+common group \(g<k\). Carry \(G_g\) in both directions along the
+contextual path by \cref{lem:carry}. The two indices now shown
+can be new, but their group is still \(g\). By \cref{eq:answer}
+their bits in \cref{eq:bits} differ. This is possible precisely
+for opposite sides in a group belonging to \(F\).
+Conversely \cref{eq:pair,eq:both} imply different answers in the
+displayed context by \cref{eq:bits,eq:answer}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+First use \(H\leq_T F\) to decide whether there is a path. Absence
+implies disagreement by \cref{lem:frame}. Otherwise find a path by
+ordinary search and compute \(k\) as above. Read \(F\) below \(k\).
+With these finitely many answers written down, the search in
+\cref{prop:test} is c.e.\ without an oracle. Indeed one can
+enumerate all contexts, both indices, the finite reductions, the
+two paths for the bodies and the argument lists. Arbitrary group
+numbers in these two auxiliary paths are allowed. Those paths
+require only syntactic checks. Thus one more question to \(H\)
+decides the comparison. The finite bound depends on the path
+found, which explains the use of adaptive reductions.
+
+For the reverse reduction send \(g\) to
+\((S_{\pair{0,g}},S_{\pair{1,g}})\). If \(g\in F\), the empty
+context distinguishes them. Otherwise any distinguishing context
+would give both exposures by \cref{lem:change}, an impossibility
+because their cell bits agree. The map is primitive recursive.
+Negating the answer maps the decision back from equality.
+\end{proof}
+
+\section{Degrees incomparable with the second jump}
+
+Call a degree \emph{outside the lower cone} if it is not below
+or equal to \(\deg(B)\). This includes degrees incomparable with
+\(\deg(B)\). The projection theorem \cite[Theorem~1.4]{projection}
+gives the following necessary condition. For \(Y=\overline{E_X}\)
+with \(X\) decidable, \(H\leq_T Y\) and there are a set \(K\)
+c.e.\ in \(B\) and a difference \(U\) over \(B\) such that
+\begin{equation}\label{eq:projection}
+ U\leq_T Y,\qquad Y(i)\iff K(i)\lor\exists j\ U(\pair{i,j}).
+\end{equation}
+Here \(U\) records disagreement on pairs having no weak head form
+after application of a context. \(K\) accounts for a successful
+observation against a weak head result.
+
+\begin{corollary}\label{cor:outside}
+Every occurring degree outside the lower cone bounds an occurring
+degree outside it containing a difference over \(B\). In particular,
+if \(\mathbf d\) is minimal among the degrees computing \(H\)
+outside the lower cone, then \(\mathbf d\) occurs exactly when
+it contains a difference over \(B\) of degree \(\mathbf d\).
+\end{corollary}
+\begin{proof}
+If \(U\leq_T B\), then \cref{eq:projection} makes \(Y\) c.e.\ in
+\(B\). In this case \(Y=Y\setminus\varnothing\) itself works.
+Otherwise write \(U=A\setminus D\) and take
+\[
+   H\oplus U=(H\oplus A)\setminus(\varnothing\oplus D).
+\]
+Both components on the right are c.e.\ in \(B\). The join computes
+\(H\), is computable from \(Y\), and is outside the lower cone
+because it computes \(U\). Use \cref{thm:main}. Minimality would
+force equality of degrees, and the converse uses \cref{thm:main}
+again.
+\end{proof}
+
+This conditional statement asserts no existence of minimal degrees.
+The companion classification \cite{cone} covers every degree
+computing \(B\). Together with \cref{cor:lower} this leaves only
+degrees incomparable with \(B\). There we have a sufficient condition
+on a representative and the necessary condition \cref{eq:projection}.
+They differ by an unbounded projection and a possible extra c.e.\
+set. It remains open here whether the projection condition suffices.
+
+\section{Formal verification and reproducibility}
+
+The Lean input uses all natural numbers as codes of finite pairs.
+The context decoder uses finite lists of applications and named
+binders, with a total decoder for their fixed terms. The public
+statements use ordinary beta reachability and named insertion.
+The oracle convention uses coded configurations with primitive
+recursive transitions and adaptive queries. The correspondence
+with finite transcripts is checked by
+\lean{OracleMachine}{127}{adaptive\_iff}. As in \cite{cone},
+the usual identification of coded machines with conventional
+Turing machines is a mathematical coding convention.
+The many-one statement asks for a computable map. Its explicit
+witness builds the closed pairs above.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations in the proof revision\\
+\midrule
+\Cref{thm:main,cor:lower} & \lean{TLCA18}{354}{realizeDifference}, \lean{TLCA18}{380}{lowerCone}\\
+\Cref{lem:permanent,lem:bodies} & \lean{TaggedSpine}{76}{cleanRun}, \lean{TaggedSpine}{93}{cleanRow}, \lean{TaggedData}{18}{supply}\\
+\Cref{eq:bits,ex:rows} & \lean{TaggedData}{42}{fromDifference}, \lean{TaggedControls}{8}{examples}\\
+\Cref{def:X,lem:frame} & \lean{TaggedFrame}{81}{frameX}, \lean{TaggedFrame}{104}{betaX}, \lean{TaggedFrame}{116}{forced}\\
+\Cref{lem:link,lem:change} & \lean{DegreeLink}{121}{Link.red}, \lean{TaggedFrame}{107}{passX}, \lean{TaggedExposure}{96}{difference}\\
+\Cref{lem:clean,eq:answer} & \lean{TaggedStable}{55}{moveClean}, \lean{TaggedStable}{77}{along}, \lean{TaggedShows}{40}{Shows.answer}\\
+\Cref{lem:carry,prop:test} & \lean{TaggedShows}{65}{Shows.move}, \lean{TaggedTrack}{50}{onPath}, \lean{TaggedTrack}{81}{characterization}\\
+Stack iteration & \lean{ActiveMachine}{30}{pushRun}, \lean{ActiveMachine}{48}{popRun}, \lean{ActiveMachine}{150}{activeRow}\\
+Finite search and costs & \lean{TaggedEvidence}{75}{queryCE}, \lean{TaggedCompare}{49}{upper}, \lean{TaggedCompare}{85}{lower}\\
+\Cref{eq:projection,cor:outside} & \lean{TLCA18}{247}{projectionBound}, \lean{TLCA18}{392}{escapingSubdegree}\\
+Minimality & \lean{TLCA18}{408}{minimalOutside}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use Git, Python 3.11 or later and Lean 4.36.0. From a clean
+checkout choose a new output directory and run
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+The checker fetches Peng's pinned source, compares the exact axiom
+lists and replays the proof export using Lean and Nanoda. Permitted
+axioms are propositional extensionality, classical choice and
+quotient soundness.
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematics, formalization, writing
+and internal review. There has been no external peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{sheet}
+M. Dezani-Ciancaglini, P. Severi and F.-J. de Vries.
+\href{https://tlca.di.unito.it/opltlca/problem18.pdf}{Trees for contextual equivalences}.
+TLCA problem 18, item 4, 2014 edition.
+\bibitem{sdv}
+P. Severi and F.-J. de Vries.
+\href{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf}{Order structures on B\"ohm-like models}.
+CSL 2005, LNCS 3634, pp.~103--116.
+\bibitem{peng}
+X. Peng.
+\href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus}.
+Manuscript and \href{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{formalization}, 12 December 2026.
+\bibitem{dce}
+Y. Liu, Y. Liu and C. Peng.
+\href{https://arxiv.org/abs/2508.05951}{Isolated d.c.e.\ degrees and \(\Sigma_1\) induction}.
+arXiv:2508.05951, 2025.
+\bibitem{bounds}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/012c0a5f38f3a8c836d346f6a4d505c56c1599cb/output/pdf/spectrum.pdf}{Sharp bounds and first-jump degrees for relative strong activity}.
+Companion manuscript, 13 December 2026.
+\bibitem{one}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/012c0a5f38f3a8c836d346f6a4d505c56c1599cb/output/pdf/turing.pdf}{Intermediate Turing degrees for contextual equality}.
+Companion manuscript, 13 December 2026.
+\bibitem{cone}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/012c0a5f38f3a8c836d346f6a4d505c56c1599cb/output/pdf/cone.pdf}{The Turing degrees of relative strong activity above the second jump}.
+Companion manuscript, 13 December 2026.
+\bibitem{projection}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/012c0a5f38f3a8c836d346f6a4d505c56c1599cb/output/pdf/projection.pdf}{An excluded Turing degree for contextual equality under relative strong activity}.
+Companion manuscript, 13 December 2026.
+\end{thebibliography}
+\end{document}

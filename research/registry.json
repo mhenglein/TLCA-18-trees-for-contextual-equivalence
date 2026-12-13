@@ -1039,7 +1039,7 @@
       "status": "active",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test realization when the degree cannot compute 0″, beginning with differences over 0″",
+      "next_step": "Classify degrees incomparable with 0″ that lack a difference representative",
       "depends_on": [
         "C001",
         "C003",
@@ -1065,13 +1065,17 @@
         "notes/2026-12-13-stage-cost.md",
         "results/cone.json",
         "paper/cone.tex",
-        "output/pdf/cone.pdf"
+        "output/pdf/cone.pdf",
+        "results/tags.json",
+        "paper/tags.tex",
+        "output/pdf/tags.pdf"
       ],
       "reviews": [
         "reviews/spectrum.md",
         "reviews/projection.md",
         "reviews/enumerations.md",
-        "reviews/cone.md"
+        "reviews/cone.md",
+        "reviews/tags.md"
       ]
     },
     {
@@ -1080,7 +1084,7 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test realization when the degree cannot compute 0″, beginning with differences over 0″",
+      "next_step": "Classify degrees incomparable with 0″ that lack a difference representative",
       "depends_on": [
         "A014",
         "C029",
@@ -1088,7 +1092,8 @@
         "C031",
         "C032",
         "C033",
-        "C034"
+        "C034",
+        "C035"
       ],
       "evidence": [
         "research/approaches/A014.md",
@@ -1099,7 +1104,10 @@
         "notes/2026-12-13-stage-cost.md",
         "results/cone.json",
         "paper/cone.tex",
-        "output/pdf/cone.pdf"
+        "output/pdf/cone.pdf",
+        "results/tags.json",
+        "paper/tags.tex",
+        "output/pdf/tags.pdf"
       ],
       "reviews": []
     },
@@ -1411,7 +1419,7 @@
       "status": "established",
       "path": "research/claims/C034.md",
       "owner": "Released",
-      "next_step": "Test realization when the degree cannot compute 0″, beginning with differences over 0″",
+      "next_step": "Use with C035 in the full spectrum question",
       "depends_on": [
         "A020",
         "C026",
@@ -1448,10 +1456,10 @@
     {
       "id": "A021",
       "title": "A normal marker on the permanent argument spine",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A021.md",
-      "owner": "Codex TLCA-18-tags",
-      "next_step": "Audit the finite endpoint test, the lower cone and the subdegree consequence",
+      "owner": "Released",
+      "next_step": "Use the endpoint characterization in C035",
       "depends_on": [
         "A014",
         "C026",
@@ -1472,9 +1480,50 @@
         "verification/TaggedData.lean",
         "verification/TaggedControls.lean",
         "research/PLAN.md",
-        "verification/TLCA18.lean"
+        "verification/TLCA18.lean",
+        "results/tags.json",
+        "paper/tags.tex",
+        "output/pdf/tags.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/tags.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "The lower cone and realization of differences",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "Released",
+      "next_step": "Classify degrees incomparable with 0″ that lack a difference representative",
+      "depends_on": [
+        "A021",
+        "C026",
+        "C029",
+        "C031",
+        "C034"
+      ],
+      "evidence": [
+        "verification/TaggedSpine.lean",
+        "verification/TaggedRoute.lean",
+        "verification/TaggedFrame.lean",
+        "verification/TaggedExposure.lean",
+        "verification/TaggedStable.lean",
+        "verification/TaggedShows.lean",
+        "verification/TaggedTrack.lean",
+        "verification/TaggedEvidence.lean",
+        "verification/TaggedCompare.lean",
+        "verification/TaggedData.lean",
+        "verification/TaggedControls.lean",
+        "verification/TLCA18.lean",
+        "results/tags.json",
+        "paper/tags.tex",
+        "output/pdf/tags.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/tags.md"
+      ]
     }
   ]
 }

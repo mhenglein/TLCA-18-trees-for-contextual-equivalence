@@ -60,7 +60,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: The full degree spectrum](../research/approaches/A014.md) (active)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Test realization when the degree cannot compute 0″, beginning with differences over 0″
+  - Next: Classify degrees incomparable with 0″ that lack a difference representative
 
 - [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (completed)
   - Owner: Released
@@ -86,9 +86,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use the exact classification in C034
 
-- [A021: A normal marker on the permanent argument spine](../research/approaches/A021.md) (active)
-  - Owner: Codex TLCA-18-tags
-  - Next: Audit the finite endpoint test, the lower cone and the subdegree consequence
+- [A021: A normal marker on the permanent argument spine](../research/approaches/A021.md) (completed)
+  - Owner: Released
+  - Next: Use the endpoint characterization in C035
 
 ## Claims
 
@@ -226,7 +226,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C034: The spectrum above the second jump](../research/claims/C034.md) (established)
   - Owner: Released
-  - Next: Test realization when the degree cannot compute 0″, beginning with differences over 0″
+  - Next: Use with C035 in the full spectrum question
+
+- [C035: The lower cone and realization of differences](../research/claims/C035.md) (established)
+  - Owner: Released
+  - Next: Classify degrees incomparable with 0″ that lack a difference representative
 
 ## Experiments
 
@@ -244,4 +248,4 @@ No records yet.
 
 - [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (open)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Test realization when the degree cannot compute 0″, beginning with differences over 0″
+  - Next: Classify degrees incomparable with 0″ that lack a difference representative

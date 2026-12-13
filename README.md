@@ -6,7 +6,12 @@
 
 ## Which Turing degrees can decidable X realize?
 
-**We have an exact answer for degrees that compute 0″.** A degree occurs exactly when it has a representative F enumerable in a set G with 0″ ≤ₜ G ≤ₜ F and G enumerable in 0″. These are the 2-REA degrees relative to 0″. A primitive recursive X suffices. Lean checks both directions for all finite pairs, including open terms.
+**We have an exact answer for every degree comparable with 0″.** The comparison uses all finite pairs, including open terms. A primitive recursive X suffices in each positive case.
+
+- **At or below 0″**, exactly the degrees at or above 0′ occur. More generally, every degree computing 0′ and containing a difference of two sets enumerable in 0″ occurs.
+- **At or above 0″**, a degree occurs exactly when it has a representative F enumerable in a set G with 0″ ≤ₜ G ≤ₜ F and G enumerable in 0″. These are the 2-REA degrees relative to 0″.
+
+[Read the classification below 0″](output/pdf/tags.pdf) · [LaTeX](paper/tags.tex) · [Lean](verification/TLCA18.lean#L354) · [Review](reviews/tags.md) · [Replay](results/tags.json)
 
 [Read the classification above 0″](output/pdf/cone.pdf) · [LaTeX](paper/cone.tex) · [Lean](verification/TLCA18.lean#L332) · [Review](reviews/cone.md) · [Replay](results/cone.json)
 
@@ -22,7 +27,7 @@ The numerical proof rewrites the necessary condition above 0″ using two succes
 
 [Read the two-enumeration paper](output/pdf/enumerations.pdf) · [LaTeX](paper/enumerations.tex) · [Lean](verification/TLCA18.lean#L290) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json)
 
-**The remaining question concerns degrees that do not compute 0″.** Is the projection condition sufficient for those degrees, including ones incomparable with 0″? [Exact question and plan](research/questions/Q003.md)
+**The remaining question concerns degrees incomparable with 0″.** Any such degree that occurs must compute 0′ and bound another occurring degree incomparable with 0″ that contains a difference as above. The two degrees may coincide. Which of the remaining degrees satisfying the [projection bound](research/claims/C031.md) occur? [Exact question and plan](research/questions/Q003.md)
 
 ## Earlier comparison results
 
@@ -48,6 +53,9 @@ This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom set
 
 | Read the PDF | Edit | Claims |
 | --- | --- | --- |
+| [The degrees of relative strong activity below the second jump](output/pdf/tags.pdf) | [LaTeX](paper/tags.tex) | [C035](research/claims/C035.md) |
+| [The Turing degrees of relative strong activity above the second jump](output/pdf/cone.pdf) | [LaTeX](paper/cone.tex) | [C034](research/claims/C034.md) |
+| [Two relative enumerations for contextual disagreement](output/pdf/enumerations.pdf) | [LaTeX](paper/enumerations.tex) | [C033](research/claims/C033.md) |
 | [An excluded Turing degree for contextual equality under relative strong activity](output/pdf/projection.pdf) | [LaTeX](paper/projection.tex) | [C031](research/claims/C031.md)–[C032](research/claims/C032.md) |
 | [Sharp bounds and first-jump degrees for relative strong activity](output/pdf/spectrum.pdf) | [LaTeX](paper/spectrum.tex) | [C029](research/claims/C029.md)–[C030](research/claims/C030.md) |
 | [An intermediate many-one degree for contextual equality](output/pdf/degrees.pdf) | [LaTeX](paper/degrees.tex) | [C025](research/claims/C025.md) |

@@ -77,3 +77,9 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 [C034](claims/C034.md) establishes necessity and realization on this cone. Preserve this scope when citing the result. Next test [comparison with a permanent marker](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/81) for a difference over the second jump computing the first jump. Seek positive finite certificates of disagreement once finitely many difference bits are fixed. Separately test whether a [single-witness presentation](../notes/2026-12-13-stage-cost.md) is available at every degree meeting C031.
 
 [A021](approaches/A021.md) now tests positive endpoint witnesses for disagreement. Check the formal interval theorem, both adaptive reductions, the subdegree consequence, the separate manuscript reading and formal audit. Do not assume every incomparable degree has a representative of the required form.
+
+## Remaining incomparable degrees
+
+[C035](claims/C035.md) completes [A021](approaches/A021.md) for all differences and the lower cone. The [inventory](../reviews/local-inventory.md) resolves the relation of three historical Lean modules and nine journal variants to the released results. The private clock repair is separate from the verified dependency graph.
+
+For [Q003](questions/Q003.md), first test [issue 85](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85) in a separate worktree. Compare a term without a weak head result with one reaching either a variable spine or an abstraction. Seek an exact projection without an extra enumerable set. Separately test whether the witness bound needed by the tape proof is forced in the remaining degrees. Keep full classification open until necessity and realization agree.
