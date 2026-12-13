@@ -1,0 +1,65 @@
+{
+  "revision": "bc932f48d7693d0c7b7b0671b979db3d8ff79df7",
+  "created_utc": "2026-12-13T00:38:09.822751+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "NOT_RUN",
+    "registered": 0,
+    "scheduled": 0,
+    "not_scheduled": [],
+    "rows": [],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test. Digest list restricted to proof inputs and runner.",
+  "source_sha256": {
+    "scripts/check_formal.py": "65373c832a5135febd40807c1ab8356cc69c0a178c6df6ee595888e563cabfdb",
+    "verification/Finite.lean": "e8f37361afbd86c1721b141c48b2769cceda7240396a4f0c66c5381b7a99dbc3",
+    "verification/TLCA18.lean": "888fbe55e5f6b279b314bce01d2b0a771a2e802ee93a9d85f1e59a807ece83d0",
+    "verification/Universal.lean": "acb70cc8bee6d7dd8b6bfd276b5c77e93a912f83a0686f33e0d9b1cbf09b5c30",
+    "verification/axioms.json": "4e1cef52aa538052cf4e6a24a0c7c93c8d2759d75e545ee54c11b5461fbec561",
+    "verification/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "status": "INFRASTRUCTURE_ONLY",
+  "proof": {
+    "audited": 125,
+    "declarations": 3661,
+    "export_sha256": "f279bf116644dd96e740bc336955e97923ae7c14727f9e7faf70308a429e28bf",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "leanchecker": "PASS",
+    "nanoda": "PASS",
+    "scope_roots": 60,
+    "upstream": "8f335ecae545302588613fbad64c0ca75cc20dc6",
+    "upstream_roots": 1237
+  }
+}

@@ -2,11 +2,28 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
+## Follow-up · How much can one choice of X detect?
+
+[Three-page paper](output/pdf/two-tests.pdf) · [Proofs in Lean](verification/Universal.lean) · [Lower bound](verification/Finite.lean) · [Independent checks](reviews/universal.md) · [Rebuild the PDF](paper/README.md)
+
+Let I = λx.x. The term I I reduces to I. Comparing two equal copies identifies them. Comparing a frozen syntax code with the term separates them. Each comparison uses one fixed, decidable set of closed terms in Peng’s relative activity trees.
+
+| What the set accepts | What equality of its trees means |
+| --- | --- |
+| [Two identical copies](research/claims/C004.md) | A common reduct, equivalently beta conversion. This captures agreement for every beta-invariant relative observation. |
+| [A syntax code and its original](research/claims/C003.md) | Reduction in both directions. This captures agreement for every choice of X. |
+
+Even [all sets of normal forms](research/claims/C005.md) together miss a beta distinction. [Any fixed finite list of extra terms](research/claims/C006.md) still leaves a counterexample. The two sets above are infinite. Deciding membership does not decide reachability.
+
+The [new replay](results/universal.json) checked 125 exact axiom sets and 3,661 declarations. These results build on Peng and [Scott’s pair argument](sources/README.md#fixed-observations). No priority claim.
+
+## Original question and verification
+
 Take Ω, the term that repeats its own beta step. Both Ω and Ω I fail weak head normalization. Yet Ω I already has top normal form because Ω can never become an abstraction. Now compare Ω I with Ω K, where I returns its argument and K returns the first of two. Four observations agree in every context. Relative activity with X = {I} separates them immediately. The permanent argument matters even though the computation never runs it.
 
 [Five Lean statements](verification/TLCA18.lean) · [Proof guide](research/claims/C001.md) · [Infinite targets](research/claims/C002.md) · [Independent review](reviews/README.md) · [Replay receipt](results/README.md) · [Sources](sources/README.md) · [Status](STATE.md) · [Index](research/INDEX.md)
 
-[Peng’s named theorem](https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean#L197-L199) covers open terms and binding. The [verification run](results/replay.json) checked 75 exact axiom sets. Lean and Nanoda accepted the same 3,553 declarations.
+[Peng’s named theorem](https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean#L197-L199) covers open terms and binding. The [original verification run](results/replay.json) checked 75 exact axiom sets. Lean and Nanoda accepted the same 3,553 declarations.
 
 ## Check the result
 

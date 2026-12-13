@@ -14,9 +14,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck only on a source change or a specific objection
 
-- [A003: Fixed target sets and their limits](../research/approaches/A003.md) (active)
-  - Owner: Codex TLCA-18-universal
-  - Next: Review and replay
+- [A003: Fixed target sets and their limits](../research/approaches/A003.md) (completed)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
 ## Claims
 
@@ -28,21 +28,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck only on a source change or a specific objection
 
-- [C003: One closed target set for reverse reduction](../research/claims/C003.md) (supported)
-  - Owner: Codex TLCA-18-universal
-  - Next: Review and replay
+- [C003: One closed target set for reverse reduction](../research/claims/C003.md) (established)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
-- [C004: Equal copies characterize beta conversion](../research/claims/C004.md) (supported)
-  - Owner: Codex TLCA-18-universal
-  - Next: Review and replay
+- [C004: Equal copies characterize beta conversion](../research/claims/C004.md) (established)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
-- [C005: All normal parameters miss a beta distinction](../research/claims/C005.md) (supported)
-  - Owner: Codex TLCA-18-universal
-  - Next: Review and replay
+- [C005: All normal parameters miss a beta distinction](../research/claims/C005.md) (established)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
-- [C006: Finite exceptions to normality still fail](../research/claims/C006.md) (supported)
-  - Owner: Codex TLCA-18-universal
-  - Next: Review and replay
+- [C006: Finite exceptions to normality still fail](../research/claims/C006.md) (established)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
 ## Experiments
 

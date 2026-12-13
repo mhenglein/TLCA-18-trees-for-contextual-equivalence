@@ -73,81 +73,101 @@
     {
       "id": "A003",
       "title": "Fixed target sets and their limits",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A003.md",
-      "owner": "Codex TLCA-18-universal",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck on a source change or a specific objection",
       "depends_on": [],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "results/universal.json",
+        "output/pdf/two-tests.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal.md"
+      ]
     },
     {
       "id": "C003",
       "title": "One closed target set for reverse reduction",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
-      "owner": "Codex TLCA-18-universal",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck on a source change or a specific objection",
       "depends_on": [
         "C001"
       ],
       "evidence": [
         "verification/Universal.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/universal.json",
+        "output/pdf/two-tests.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal.md"
+      ]
     },
     {
       "id": "C004",
       "title": "Equal copies characterize beta conversion",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
-      "owner": "Codex TLCA-18-universal",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck on a source change or a specific objection",
       "depends_on": [
         "C001",
         "C003"
       ],
       "evidence": [
         "verification/Universal.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/universal.json",
+        "output/pdf/two-tests.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal.md"
+      ]
     },
     {
       "id": "C005",
       "title": "All normal parameters miss a beta distinction",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C005.md",
-      "owner": "Codex TLCA-18-universal",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck on a source change or a specific objection",
       "depends_on": [
         "C001",
         "C004"
       ],
       "evidence": [
         "verification/Universal.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/universal.json",
+        "output/pdf/two-tests.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal.md"
+      ]
     },
     {
       "id": "C006",
       "title": "Finite exceptions to normality still fail",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C006.md",
-      "owner": "Codex TLCA-18-universal",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck on a source change or a specific objection",
       "depends_on": [
         "C001"
       ],
       "evidence": [
         "verification/Finite.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/universal.json",
+        "output/pdf/two-tests.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal.md"
+      ]
     }
   ]
 }
