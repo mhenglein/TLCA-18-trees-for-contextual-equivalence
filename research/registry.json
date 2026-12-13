@@ -1604,7 +1604,7 @@
       "status": "active",
       "path": "research/approaches/A023.md",
       "owner": "Codex TLCA-18-hits",
-      "next_step": "Prove comparison of all finite pairs and the numerical coloring theorem",
+      "next_step": "Check the assembled theorem by independent readings and a clean replay",
       "depends_on": [
         "A014",
         "C026",
@@ -1618,7 +1618,18 @@
         "verification/HitFrame.lean",
         "verification/HitTwin.lean",
         "verification/HitExposure.lean",
-        "verification/HitStable.lean"
+        "verification/HitStable.lean",
+        "verification/RibbonData.lean",
+        "verification/HitSupply.lean",
+        "verification/HitShows.lean",
+        "verification/HitTrack.lean",
+        "verification/HitVisible.lean",
+        "verification/HitCompare.lean",
+        "verification/HitExamples.lean",
+        "verification/HitColor.lean",
+        "verification/HitSplit.lean",
+        "verification/HitResult.lean",
+        "verification/TLCA18.lean"
       ],
       "reviews": []
     }

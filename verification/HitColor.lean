@@ -2,7 +2,7 @@ import GenericDecision
 
 /-! A first-jump-computable colouring obtained from the finite-extension
 generic sequence.  The numerical argument only needs the stability and hit
-properties below; the filtering reduction is in `HitSplit`.
+properties below. The filtering reduction is in `HitSplit`.
 -/
 namespace TLCA18.Hits
 open Index Oracle Divergent Generic
@@ -25,15 +25,7 @@ theorem color_stable {s i : Nat} (h : i < (word zero s).length) :
   unfold Color
   exact ht.symm.trans hu
 
-theorem color_in_word {s i : Nat} (h : i < (word zero s).length) :
-    Color i = lookup (word zero s) i := color_stable h
-
-theorem color_self (i : Nat) :
-    i < (word zero (i+1)).length := by
-  exact Nat.lt_of_lt_of_le (Nat.le_refl _) (grows zero (i+1))
-
-/- A finite row with a c.e. membership predicate is itself c.e. in the
-empty oracle. -/
+/- A finite word witnesses that position i in W has color j. -/
 theorem hitSemi {W : Nat → Prop} (w : CE zero W) (j : Nat) :
     Semi zero (fun l : Word => ∃ i, i < l.length ∧ W i ∧ lookup l i = j) := by
   have wi : Semi zero W := ce_iff.mp w
@@ -69,7 +61,7 @@ theorem color_hits {W : Nat → Prop} (w : CE zero W)
       rw [hv]
       simp only [lookup,List.getElem?_append_left hi]
     apply no
-    exact ⟨i,wi,(color_in_word hs).trans (e.trans ci)⟩
+    exact ⟨i,wi,(color_stable hs).trans (e.trans ci)⟩
   obtain ⟨s,avoid⟩ := Generic.avoid (hitSemi w j) missing
   obtain ⟨i,bi,wi⟩ := inf ((word zero s).length)
   let v : Word := (List.replicate (i - (word zero s).length) j) ++ [j]

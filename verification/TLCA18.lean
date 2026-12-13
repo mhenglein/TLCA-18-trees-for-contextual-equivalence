@@ -22,6 +22,8 @@ import SeriesControls
 import PairedDegree
 import TaggedControls
 import MixedControls
+import HitResult
+
 namespace TLCA18
 open Interaction
 /-- Ordinary finite beta steps in every position. -/
@@ -429,5 +431,77 @@ theorem pureProjectionBound {x : T → Bool}
   rw [(agreement_eq x).1]
   simp only [Oracle.adaptive_iff]
   exact Mixed.projects (Spectrum.decidableCE h)
+
+/-- The numerical condition uses no term syntax. One representative
+F of the degree is the domain of a difference U which it can decide.
+Enumeration of the two parts is relative to the second jump. -/
+def ProjectionDegree (S : Oracle.Pred) :=
+  ∃ F, Oracle.Adaptive S F ∧ Oracle.Adaptive F S ∧
+    Oracle.Adaptive (Oracle.jump Oracle.zero) F ∧
+    ∃ U, Divergent.Difference Oracle.second U ∧ Oracle.Adaptive U F ∧
+      ∀ i, F i ↔ ∃ j, U (Index.pair i j)
+
+/-- The realizing parameter is primitive recursive. Positive instances
+of the specified representative map to disagreement on closed pairs. -/
+theorem realizeProjection {F : Oracle.Pred}
+    (a : Oracle.Adaptive (Oracle.jump Oracle.zero) F)
+    (h : ∃ U, Divergent.Difference Oracle.second U ∧ Oracle.Adaptive U F ∧
+      ∀ i, F i ↔ ∃ j, U (Index.pair i j)) :
+    ∃ x : T → Bool, Index.P x ∧ Index.ManyOne F (Oracle.neg (agreementAt x)) ∧
+      Oracle.Adaptive F (agreementAt x) ∧ Oracle.Adaptive (agreementAt x) F ∧
+      Hits.ClosedMap F (agreementAt x) := by
+  simp only [Oracle.adaptive_iff] at a h ⊢
+  obtain ⟨x,p,m,b,g⟩ := Hits.realize (F := F) ⟨a,h⟩
+  refine ⟨x,p,?_⟩
+  rw [(agreement_eq x).1]
+  exact ⟨m,(Oracle.ofManyOne m).trans (Oracle.Reduces.refl _).flip,b,g⟩
+
+/-- Exact Turing degree spectrum for computably decidable parameters,
+on all finite open pairs in the original named contexts. -/
+theorem degreeSpectrum (S : Oracle.Pred) : Occurs S ↔ ProjectionDegree S := by
+  constructor
+  · rintro ⟨x,d,b,c⟩
+    refine ⟨Oracle.neg (agreementAt x),?_,?_,pureProjectionBound d⟩
+    · have t := (Oracle.Reduces.refl (Oracle.neg (agreementAt x))).flip
+      rw [Divergent.doubleNeg] at t
+      exact Oracle.adaptive_iff.mpr ((Oracle.adaptive_iff.mp b).trans t)
+    · exact Oracle.adaptive_iff.mpr (Oracle.adaptive_iff.mp c).flip
+  · rintro ⟨F,b,c,a,h⟩
+    obtain ⟨x,p,_,u,v,_⟩ := realizeProjection a h
+    refine ⟨x,(p.comp Index.P.self.decode).encode.num.computable,?_,?_⟩
+    · exact Oracle.adaptive_iff.mpr ((Oracle.adaptive_iff.mp b).trans (Oracle.adaptive_iff.mp u))
+    · exact Oracle.adaptive_iff.mpr ((Oracle.adaptive_iff.mp v).trans (Oracle.adaptive_iff.mp c))
+
+/-- The same spectrum is attained with primitive recursive parameters. -/
+theorem primitiveSpectrum (S : Oracle.Pred) :
+    (∃ x : T → Bool, Index.P x ∧
+      Oracle.Adaptive S (agreementAt x) ∧ Oracle.Adaptive (agreementAt x) S) ↔
+        ProjectionDegree S := by
+  constructor
+  · rintro ⟨x,p,b,c⟩
+    exact (degreeSpectrum S).mp ⟨x,(p.comp Index.P.self.decode).encode.num.computable,b,c⟩
+  · rintro ⟨F,b,c,a,h⟩
+    obtain ⟨x,p,_,u,v,_⟩ := realizeProjection a h
+    exact ⟨x,p,Oracle.adaptive_iff.mpr ((Oracle.adaptive_iff.mp b).trans (Oracle.adaptive_iff.mp u)),
+      Oracle.adaptive_iff.mpr ((Oracle.adaptive_iff.mp v).trans (Oracle.adaptive_iff.mp c))⟩
+
+/-- Allowing enumerable parameters changes no degree. -/
+theorem enumerableSpectrum (S : Oracle.Pred) :
+    (∃ X : T → Prop, Ber.Enumerable X ∧
+      Oracle.Adaptive S (Ber.AtPair (agrees (Active X))) ∧
+      Oracle.Adaptive (Ber.AtPair (agrees (Active X))) S) ↔ ProjectionDegree S := by
+  have eq (X) : agrees (Active X) = NamedEquiv (SA X) :=
+    funext fun _ => funext fun _ => propext (compare _ _ _)
+  constructor
+  · rintro ⟨X,d,b,c⟩
+    rw [eq] at b c
+    simp only [ProjectionDegree,Oracle.adaptive_iff]
+    have t := (Oracle.Reduces.refl (Oracle.neg (Spectrum.decision X))).flip
+    rw [Divergent.doubleNeg] at t
+    exact ⟨_,(Oracle.adaptive_iff.mp b).trans t,(Oracle.adaptive_iff.mp c).flip,
+      Mixed.projects d⟩
+  · intro h
+    obtain ⟨x,d,b,c⟩ := (degreeSpectrum S).mpr h
+    exact ⟨_,Spectrum.decidableCE d,b,c⟩
 
 end TLCA18

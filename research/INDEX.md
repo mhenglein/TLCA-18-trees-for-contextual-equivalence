@@ -96,7 +96,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A023: Spread each witness over all infinite enumerable tests](../research/approaches/A023.md) (active)
   - Owner: Codex TLCA-18-hits
-  - Next: Prove comparison of all finite pairs and the numerical coloring theorem
+  - Next: Check the assembled theorem by independent readings and a clean replay
 
 ## Claims
 

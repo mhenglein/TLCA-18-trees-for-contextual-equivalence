@@ -82,7 +82,11 @@ def verify(root):
                "TaggedSpine", "TaggedRoute", "TaggedFrame", "TaggedExposure", "TaggedStable",
                "TaggedShows", "TaggedTrack", "TaggedEvidence", "TaggedCompare", "TaggedData",
                "TaggedControls", "MixedSearch", "MixedNeutral", "MixedInert", "MixedWeak",
-               "MixedCost", "MixedProjection", "MixedControls", "TLCA18")
+               "MixedCost", "MixedProjection", "MixedControls",
+               "HitData", "RibbonData", "HitSupply", "HitFrame", "HitTwin",
+               "HitExposure", "HitStable", "HitShows", "HitTrack", "HitVisible",
+               "HitCompare", "HitExamples", "HitColor", "HitSplit", "HitResult",
+               "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)
