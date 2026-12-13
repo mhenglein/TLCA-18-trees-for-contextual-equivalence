@@ -65,7 +65,11 @@ def verify(root):
                "OracleLabels", "Spectrum", "SpectrumCodes", "SpectrumParameter", "SpectrumResult",
                "Comparison", "DegreePath", "DegreeLink", "DegreeFrame", "DegreeExposure",
                "DegreeLimit", "DegreeParity", "DegreeUpper", "DegreeStrict", "DegreeResult",
-               "TLCA18")
+               "OracleBase", "OraclePrefix", "OracleStage", "OracleOrder", "OracleJump",
+               "OracleHierarchy", "OracleMachine", "TuringBound",
+               "HistoryStage", "HistoryLimit", "HistoryDiagonal",
+               "MarkFrame", "MarkExposure", "MarkBank", "TuringParity", "TuringCompare",
+               "TuringResult", "TuringContrast", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

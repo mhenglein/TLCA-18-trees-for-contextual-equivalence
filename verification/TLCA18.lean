@@ -18,8 +18,8 @@ import Basis
 import Effective
 import Kleene
 import Comparison
-import DegreeResult
-/-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
+import TuringContrast
+/-! Scope checks for Xuyang Peng's Interaction.main and subsequent degree results. -/
 namespace TLCA18
 open Interaction
 
@@ -138,5 +138,53 @@ theorem intermediate :
   rw [Index.Kleene.eq₂,Index.Kleene.eq₃,(agreement_eq x).1,(agreement_eq z).1,
     (agreement_eq (fun _ => false)).1]
   exact ⟨h,i,j,k,c,d⟩
+
+/-- The middle many-one example computes exactly the second jump. -/
+theorem manyOneContrast :
+    ∃ x y : T → Bool, Index.P x ∧ Index.P y ∧
+      Index.Kleene.Complete₂ (agreementAt x) ∧
+      Degree.Strict (agreementAt x) (agreementAt y) ∧
+      Degree.Strict (agreementAt y) (agreementAt (fun _ => false)) ∧
+      Index.Kleene.Complete₃ (agreementAt (fun _ => false)) ∧
+      Oracle.Adaptive Oracle.second (agreementAt y) ∧
+      Oracle.Adaptive (agreementAt y) Oracle.second := by
+  obtain ⟨x,y,a,b,c,d,e,f,g,h⟩ := intermediate
+  refine ⟨x,y,a,b,c,d,e,f,?_⟩
+  simp only [Oracle.adaptive_iff]
+  rw [Index.Kleene.eq₂] at c
+  exact Oracle.doubleBound c d.1 g h
+
+/-- Realization up to Turing equivalence, with one many-one direction. -/
+theorem realizeDegree {S : Nat → Prop} (h : Index.Pi₃ (fun n => ¬ S n))
+    (d : Oracle.Adaptive Oracle.second S) :
+    ∃ x : T → Bool, Index.P x ∧ Index.ManyOne S (agreementAt x) ∧
+      Oracle.Adaptive (agreementAt x) S := by
+  obtain ⟨x,a,b,c⟩ := PathOracle.realize h (Oracle.adaptive_iff.mp d)
+  refine ⟨x,a,?_⟩
+  rw [(agreement_eq x).1,Oracle.adaptive_iff]
+  exact ⟨b,c⟩
+
+/-- Both strict inequalities use arbitrary adaptive oracle decisions.
+The single parameter is fixed before either reduction. -/
+theorem turingIntermediate :
+    ∃ x : T → Bool, Index.P x ∧
+      Oracle.Adaptive Oracle.second (agreementAt x) ∧
+      ¬ Oracle.Adaptive (agreementAt x) Oracle.second ∧
+      Oracle.Adaptive (agreementAt x) Oracle.third ∧
+      ¬ Oracle.Adaptive Oracle.third (agreementAt x) := by
+  obtain ⟨x,h,⟨a,b⟩,c,d⟩ := PathOracle.middle
+  refine ⟨x,h,?_⟩
+  simp only [(agreement_eq x).1,Oracle.adaptive_iff]
+  exact ⟨a,b,c,d⟩
+
+theorem turingIncomparable :
+    ∃ x y : T → Bool, Index.P x ∧ Index.P y ∧
+      PathOracle.Inside (agreementAt x) ∧ PathOracle.Inside (agreementAt y) ∧
+      ¬ Oracle.Adaptive (agreementAt x) (agreementAt y) ∧
+      ¬ Oracle.Adaptive (agreementAt y) (agreementAt x) := by
+  obtain ⟨x,y,a,b,h⟩ := PathOracle.incomparable
+  refine ⟨x,y,a,b,?_⟩
+  simp only [(agreement_eq x).1,(agreement_eq y).1,Oracle.adaptive_iff]
+  exact h
 
 end TLCA18
