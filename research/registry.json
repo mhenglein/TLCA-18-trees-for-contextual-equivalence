@@ -823,6 +823,24 @@
       "reviews": [
         "reviews/trees.md"
       ]
+    },
+    {
+      "id": "A012",
+      "title": "Intermediate degrees by finite paths",
+      "status": "active",
+      "path": "research/approaches/A012.md",
+      "owner": "Codex TLCA-18-degrees",
+      "next_step": "Test uniform stabilization on arbitrary open pairs",
+      "depends_on": [
+        "C018",
+        "C019",
+        "C021",
+        "C024"
+      ],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
     }
   ]
 }

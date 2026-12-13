@@ -1,5 +1,9 @@
 # TLCA 18 verification
 
+## Active work on 13 December 2026
+
+Codex TLCA-18-degrees owns [A012](research/approaches/A012.md) at c8b17cd on codex/TLCA-18-degrees for [issue 42](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/42). Test finite chains of closed replacements for an intermediate many-one degree.
+
 ## Latest result on 13 December 2026
 
 [The comparison paper](output/pdf/trees.pdf) and [editable source](paper/trees.tex) cover [C020](research/claims/C020.md)–[C024](research/claims/C024.md). Literal Berarducci equality, top contextual equality and the empty parameter are Π₃-complete. Strong, head and singleton identity agreement are Π₄-complete. One primitive recursive parameter yields Π₂-complete agreement. All are comparisons of terms with the observation held fixed. The [label-reading argument](research/claims/C023.md) uses ordinary oracle mathematics beyond the Lean reductions.

@@ -50,6 +50,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Determine whether an incomplete degree occurs on the full relation
 
+- [A012: Intermediate degrees by finite paths](../research/approaches/A012.md) (active)
+  - Owner: Codex TLCA-18-degrees
+  - Next: Test uniform stabilization on arbitrary open pairs
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

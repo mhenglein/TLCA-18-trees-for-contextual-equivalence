@@ -37,3 +37,7 @@ Keep the approved problem unchanged. After [C018](claims/C018.md) the inputs her
 ## Publication requirement for every paper update
 
 [Issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) covers all ten current project papers. Maintain real editable LaTeX and the matching compiled PDF on public main, with direct README links, the local style, source citations and a reproducible build. Work sequentially on this shared machine. Check a clean build, inspect rendered pages, and verify the pushed source, PDF and links before reporting publication. Keep this requirement for later updates. Only publish this project's own work.
+
+## Intermediate many-one degrees
+
+[A012](approaches/A012.md) follows C024. Prove an all-pairs upper bound for both polarities via finite replacement paths, test both constant comparisons and diagonalize. Require clean kernel replay, independent readings, and editable [LaTeX sources](../paper/README.md) with matching PDFs on public main for each new or revised paper.
