@@ -33,9 +33,9 @@ We write \(<_T\) when the reverse reduction fails. There are primitive recursive
         0'' <_T E_X <_T 0''',\qquad 0'' <_T E_Y <_T 0''',
         \qquad E_X\not\le_T E_Y,\quad E_Y\not\le_T E_X .
 \]
-Each parameter is fixed for all inputs. This realizes every degree enumerable
-relative to \(B\) and above or equal to \(B\). We give no upper classification
-of the degrees of arbitrary parameters.
+Each parameter is fixed for all inputs. The general result covers degrees
+at least \(B\) with a representative enumerable in \(B\). Whether all degrees
+in this interval occur is a separate question.
 
 \heading{Question and scope}
 
@@ -54,7 +54,9 @@ on either side. Plugging may capture free variables. Beta substitution avoids
 capture. We use finite terms up to bound renaming, including open terms.
 Use primitive recursive codes with total decoding and exact recovery on encoded
 inputs. By Peng's named-context theorem this gives the same decision problem
-as comparison of the corresponding first-visit trees.
+as comparison of the corresponding first-visit trees. In item 4, first
+reaching the relative active set and then its defining shape gives just
+one finite reduction by composition. We make no transfinite assumption.
 
 \heading{Proof idea}
 
@@ -93,15 +95,15 @@ at most once.
 
 Let \(I=\lambda x.x\), \(K=\lambda x y.x\), \(J=\lambda x.x\,I\).
 Write \([P,h]\) for \(P\) applied to \(h\) copies of \(I\).
-Use Church programs \(f,g\) for the amounts
+Use Church programs \(f_e,g_e\) for the amounts
 \(a_n=\max(d_n-d_{n+1},0)\), \(b_n=\max(d_{n+1}-d_n,0)\).
 For Church successor \(s\) set
 \[
- W=\lambda r t.f\,t\,K\,(g\,t\,J\,(r\,r\,(s\,t))),\qquad
- P_n=W\,W\,(s^n\overline0),\qquad U_{e+1}=[P_0,1].
+ W_e=\lambda r t.f_e\,t\,K\,(g_e\,t\,J\,(r\,r\,(s\,t))),\quad
+ P^e_n=W_e\,W_e\,(s^n\overline0),\quad U_{e+1}=[P^e_0,1].
 \]
 The programs specialize uniform closed terms at \(\overline e\), so the syntax
-is primitive recursive in \(e\). The Lean driver carries a dummy row index.
+is primitive recursive in \(e\). Suppress \(e\) below. The Lean driver carries a dummy row index.
 For \(h\le\min(d_n,d_{n+1})\) a nonempty weak-head run sends
 \([P_n,d_n-h]\) to \([P_{n+1},d_{n+1}-h]\). The bare \(P_n\) passes a root
 contraction. Each \(K\,u\,I\) removes an argument, each \(J\,u\) adds one.
@@ -146,12 +148,22 @@ Bounded parallel reductions may compress several beta steps.
 \heading{A fixed decidable parameter}
 
 Take \(H=\lambda r z.r\,r\) and \(K_t=\lambda^t.(H H)\) with vacuous binders.
-A contraction in the clock only advances it one tick. Let \(X\) contain \(I\)
+There is exactly one redex in \(K_t\). In its body,
+\[
+ H\,H=(\lambda r.\lambda z.r\,r)\,H\ \longrightarrow_\beta\
+ \lambda z.H\,H .
+\]
+Thus \(K_t\to_\beta K_{t+1}\) under the existing binders. Every later tick
+is reachable by full beta reduction inside the frame, with no application of
+the clock. No other clock reduct is possible.
+
+Let \(X\) contain \(I\)
 and all frames \(v_i\,v_j\,K_t\,p\,q\) with variable tags and a path certificate
 from \(p\) to \(q\) of code at most \(t\). Nothing in this finite check asks
 about \(S\). A frame reaches \(X\) exactly when \(p\,D\,q\). Its tags persist
 so it cannot reach \(I\). Advance the clock to realize a path. Conversely,
-a path for reduced payloads extends to the originals by beta edges.
+a path for reduced payloads extends to the originals by beta edges. This calculation
+is for a frame at the root, where its tags are free.
 
 Every reduct of a member can return to \(X\), by this characterization and
 normality of \(I\). Thus \(\sa\) is beta invariant. Join a successful witness
@@ -159,13 +171,16 @@ with the competing reduct by confluence. Its root-active head stays root-active
 and absorbs no arguments. Reduce the arguments independently back into \(X\).
 Since \(\sa(\Omega t)\) means \(t\) reaches \(X\), the context
 \(\Omega(v_0\,v_0\,K_0\,p\,[\,])\) proves \(p\,E_X\,q\Rightarrow p\,D\,q\).
+The converse fails when a replacement changes the bit (page 4).
 
 \heading{Exact change test for one replacement}
 
 For fixed marks \(U,V\), link identical variables, abstractions with linked
 bodies, applications with linked parts and any reduct of \(U\) with any reduct
 of \(V\). This includes the edge in any capturing context. Linked terms are
-connected and simulate reductions both ways (page 6). They therefore agree on
+connected and simulate reductions both ways (page 6). An outer context may bind and substitute for a tag.
+We inspect a frame only after reducing to a literal hit, never assuming
+its tags survived an arbitrary surrounding context. Linked terms agree on
 whether they can expose a lambda. A linked mate of a hit in \(X\) can reach
 \(X\). In \(I\) or a frame outside its two payloads every subterm has a weak
 head form, whereas a closed marked reduct has none. Hence only payloads can
@@ -189,7 +204,7 @@ Reverse the orientation for the other direction. The exposure identity gives
 sufficiency.
 
 \vfill
-\sources{\prooflink{DegreePath}{31}{Paths}\sep \prooflink{MarkFrame}{41}{Frames}\sep
+\sources{\prooflink{DegreePath}{31}{Paths}\sep \prooflink{Complexity}{24}{Clock}\sep \prooflink{MarkFrame}{41}{Frames}\sep
 \prooflink{MarkExposure}{47}{Exposure}\sep \prooflink{MarkExposure}{101}{Change test}\sep
 \prooflink{MarkExposure}{120}{Mark equality}}
 
@@ -213,7 +228,7 @@ The closed term \(\Omega K\) fails, since \(K\) is normal and excluded.
 
 Use \(S\) to compute \(B\). First decide if a path exists, an enumerable
 question. With no path reject by page 3. Otherwise search for one valid path
-\(w\), and read the mark bits through its largest index from \(S\), supplying
+\(w\), and read the mark bits through its largest index directly from \(S\), supplying
 yes at zero. No bit for a new mark will be needed. For each context code \(c\)
 count changes modulo two on the plugged path. Beta edges contribute zero.
 On each replacement edge use the two fixed bits and search for its two
@@ -375,7 +390,7 @@ There \(I\) is excluded and the middle degree is exactly \(0''\) under Turing re
 Including \(I\) lets this paper use relative activity bits instead.
 
 A. A. Muchnik, Dokl. Akad. Nauk SSSR 108 (1956), 194--197, and
-R. M. Friedberg, \source{https://doi.org/10.1073/pnas.43.2.236}{PNAS 43 (1957), 236--238}.
+R. M. Friedberg, \source{https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/}{PNAS 43 (1957), 236--238}.
 See A. Marks, \source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=88}{Computability theory} (2024),
 Theorems 16.7 and 24.1. A. Aslyan's
 \source{https://github.com/aaslyan/friedberg-muchnik-lean/blob/d5b34637724cdcb55c7fc20be4c89ac60fec4954/FriedbergMuchnik/Main.lean\#L30}{earlier Lean formalization}
