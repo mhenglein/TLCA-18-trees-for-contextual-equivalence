@@ -13,3 +13,7 @@ This is a proof audit. No search bound or decision procedure applies.
 ## Follow-up requested after the audit
 
 [A003](approaches/A003.md) studies fixed target sets and their limits as a separate question. The original verification and problem statement stay unchanged. Test the criteria in C003–C006 by formal proofs, two strictness examples and a uniform lower bound.
+
+## Exact classification requested after the fixed examples
+
+[A004](approaches/A004.md) asks when one parameter gives exactly beta conversion for all finite terms. C007 tests return and disjoint replacements inside X. C008 tests their independence and a structural consequence. Keep the approved five-observation question unchanged.

@@ -168,6 +168,53 @@
       "reviews": [
         "reviews/universal.md"
       ]
+    },
+    {
+      "id": "A004",
+      "title": "Classify beta recovery by edits inside X",
+      "status": "active",
+      "path": "research/approaches/A004.md",
+      "owner": "Codex TLCA-18-classification",
+      "next_step": "Prove both directions, derive controls and check the proof",
+      "depends_on": [
+        "C001",
+        "C004",
+        "C006"
+      ],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C007",
+      "title": "Exact criterion for recovering beta conversion",
+      "status": "conjectured",
+      "path": "research/claims/C007.md",
+      "owner": "Codex TLCA-18-classification",
+      "next_step": "Prove and test against counterexamples",
+      "depends_on": [
+        "A004"
+      ],
+      "evidence": [
+        "research/approaches/A004.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C008",
+      "title": "Subterm coverage and independent controls",
+      "status": "conjectured",
+      "path": "research/claims/C008.md",
+      "owner": "Codex TLCA-18-classification",
+      "next_step": "Prove and test against counterexamples",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [
+        "research/approaches/A004.md"
+      ],
+      "reviews": []
     }
   ]
 }

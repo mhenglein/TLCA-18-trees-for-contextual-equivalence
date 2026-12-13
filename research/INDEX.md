@@ -18,6 +18,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
 
+- [A004: Classify beta recovery by edits inside X](../research/approaches/A004.md) (active)
+  - Owner: Codex TLCA-18-classification
+  - Next: Prove both directions, derive controls and check the proof
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)
@@ -43,6 +47,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C006: Finite exceptions to normality still fail](../research/claims/C006.md) (established)
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
+
+- [C007: Exact criterion for recovering beta conversion](../research/claims/C007.md) (conjectured)
+  - Owner: Codex TLCA-18-classification
+  - Next: Prove and test against counterexamples
+
+- [C008: Subterm coverage and independent controls](../research/claims/C008.md) (conjectured)
+  - Owner: Codex TLCA-18-classification
+  - Next: Prove and test against counterexamples
 
 ## Experiments
 
