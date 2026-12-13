@@ -13,6 +13,9 @@ import Coding
 import Sites
 import Branches
 import Hierarchy
+import Obstructions
+import Basis
+import Representation
 
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18

@@ -51,7 +51,8 @@ def verify(root):
     roots = output(*lean, "ExportRoots.lean").splitlines()
     modules = ("Universal", "Finite", "Classification", "ConsequencesX", "Labels",
                "Recognition", "Complexity", "Upper", "Levels", "Diagonal", "Coding",
-               "Sites", "Branches", "Hierarchy", "TLCA18")
+               "Sites", "Branches", "Hierarchy",
+               "Obstructions", "Basis", "Representation", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)
