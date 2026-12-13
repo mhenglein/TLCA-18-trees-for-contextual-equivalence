@@ -23,8 +23,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recheck on a source change or a specific objection
 
 - [A005: Expressiveness, complexity and simplification after the classification](../research/approaches/A005.md) (active)
-  - Owner: Codex TLCA-18-boundaries
-  - Next: Review the complexity proof and resolve literal edits and other theories
+  - Owner: Codex TLCA-18-sites
+  - Next: Integrate the edit hierarchy and characterize other theories
 
 ## Claims
 
@@ -64,24 +64,24 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
 
-- [C010: The recognition boundary](../research/claims/C010.md) (supported)
-  - Owner: Codex TLCA-18-boundaries
-  - Next: Independent review and clean replay
+- [C010: The recognition boundary](../research/claims/C010.md) (established)
+  - Owner: Released
+  - Next: Retain the exact recognition model
 
-- [C011: Computational complexity of recovery](../research/claims/C011.md) (supported)
-  - Owner: Codex TLCA-18-boundaries
-  - Next: Check the standard lambda-definability step and independent proof reconstruction
+- [C011: Computational complexity of recovery](../research/claims/C011.md) (established)
+  - Owner: Released
+  - Next: Keep the lambda-definability and index coding boundary explicit
 
 - [C012: Number of replacement sites](../research/claims/C012.md) (conjectured)
-  - Owner: Codex TLCA-18-boundaries
+  - Owner: Codex TLCA-18-sites
   - Next: Decide the one-site question for literal members
 
 - [C013: Other lambda theories](../research/claims/C013.md) (conjectured)
-  - Owner: Codex TLCA-18-boundaries
+  - Owner: Codex TLCA-18 integration
   - Next: Prove obstructions and characterize effective representability
 
 - [C014: Simplifying the Lean proofs](../research/claims/C014.md) (conjectured)
-  - Owner: Codex TLCA-18-boundaries
+  - Owner: Codex TLCA-18 integration
   - Next: Extract the common reduction argument and retain the stronger statements
 
 ## Experiments

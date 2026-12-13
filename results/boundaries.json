@@ -1,0 +1,74 @@
+{
+  "revision": "fdf6a585828c53ae982f3deaacbff0114551a1b4",
+  "created_utc": "2026-12-13T01:57:40.743994+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "NOT_RUN",
+    "registered": 0,
+    "scheduled": 0,
+    "not_scheduled": [],
+    "rows": [],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test. Digest list restricted to proof inputs and runner.",
+  "source_sha256": {
+    "scripts/check_formal.py": "f0c14f415414d50f418c6ff94770e5868d208d327cfa80e1c9d425326a614c9b",
+    "verification/Classification.lean": "a3e6eb4c02787b1748305efbf55094dd9d69569227e08fc892e6fd8ff8f9a2e9",
+    "verification/Coding.lean": "698166ddb21fb2a5ebaafa118017eb7b90278bd4d2450199c5bed2e745c7d3d5",
+    "verification/Complexity.lean": "15d1e010e5bdc4997b7ce62141e831e5dcdf71b90c03be2936ee93e731ad8dad",
+    "verification/ConsequencesX.lean": "47e6e677cd4768f1ebada831ed895a77127b650cbca8adfd15fed8bb6d8c18d2",
+    "verification/Diagonal.lean": "37f42bb86c450d849a2d763743aaed47b6acfa3ec56c7256fcd9d981b518bb63",
+    "verification/Finite.lean": "e8f37361afbd86c1721b141c48b2769cceda7240396a4f0c66c5381b7a99dbc3",
+    "verification/Labels.lean": "dfdbb976c8cd19c3c76e69c3ffd4b4a11c379d2f158dafe0408b483fa92c2f64",
+    "verification/Levels.lean": "2451ea9441a4593ee90e20742748ab486b17b354d606de86a7943399b3b7a5d3",
+    "verification/Recognition.lean": "4f8a9df6765211432972844a636d79ef272c3ffa800925336988b469bf85f274",
+    "verification/TLCA18.lean": "5b3415f526177afc6b414dd8e875b973b971423dcdc19f291c5c30b40a627510",
+    "verification/Universal.lean": "acb70cc8bee6d7dd8b6bfd276b5c77e93a912f83a0686f33e0d9b1cbf09b5c30",
+    "verification/Upper.lean": "2c5720aaa29a2c43bcffb59c7945a45fd57f7c0d922c0b9551afdd50865e16a9",
+    "verification/axioms.json": "69a9befb686d99c60bc355c5ce63ae21c437b4d2b4b2c04b0cc069875826d323",
+    "verification/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "status": "INFRASTRUCTURE_ONLY",
+  "proof": {
+    "audited": 272,
+    "declarations": 4246,
+    "export_sha256": "f7b4da61f639cd5c2ffb2958d4de13bdb164a6f195660a97e26bbb0e76812736",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "leanchecker": "PASS",
+    "nanoda": "PASS",
+    "scope_roots": 207,
+    "upstream": "8f335ecae545302588613fbad64c0ca75cc20dc6",
+    "upstream_roots": 1237
+  }
+}
