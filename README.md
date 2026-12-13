@@ -4,7 +4,7 @@
 
 ## Follow-up · How much can one choice of X detect?
 
-[Three-page paper](output/pdf/two-tests.pdf) · [Proofs in Lean](verification/Universal.lean) · [Lower bound](verification/Finite.lean) · [Independent checks](reviews/universal.md) · [Rebuild the PDF](paper/README.md)
+[Four-page paper](output/pdf/two-tests.pdf) · [Proofs in Lean](verification/Universal.lean) · [Lower bound](verification/Finite.lean) · [Independent checks](reviews/universal.md) · [Rebuild the PDF](paper/README.md)
 
 Let I = λx.x. The term I I reduces to I. Comparing two equal copies identifies them. Comparing a frozen syntax code with the term separates them. Each comparison uses one fixed, decidable set of closed terms in Peng’s relative activity trees.
 
