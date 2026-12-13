@@ -1,5 +1,9 @@
 # TLCA 18 verification
 
-Peng supplies an existing solution. The [five finite statements](verification/TLCA18.lean) compiled locally. [Infinite targets](research/claims/C002.md) have a separate interpretation. No original theorem claimed.
+**Existing result.** Xuyang Peng’s first-visit trees cover all five observations on finite open pure terms. See [C001](research/claims/C001.md). [C002](research/claims/C002.md) separates infinite targets from infinite inputs and names the external results needed for strong convergence.
 
-Codex TLCA-18-verification owns integration, checks and source notes from da98e99 under [issue 5](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/5). The preliminary attempt released its paths. Fresh replay, review and integration pending. See [plan](research/PLAN.md).
+- [Clean reproduction](results/README.md) at 12b50d3. Infrastructure and formal checks passed. No experiments registered.
+- [Review](reviews/README.md) records two independent readings and the remaining qualification about arbitrary X. No unmet obligation identified for the original finite question.
+- The [preliminary route](research/approaches/A001.md) was abandoned before implementation. No original solution or publication priority claimed.
+
+Codex TLCA-18-verification integrated the verification records from base da98e99. The [integration issue](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/5) records the final main SHA, remote checks and path release. No follow-on research assigned.

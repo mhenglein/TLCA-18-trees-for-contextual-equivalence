@@ -7,22 +7,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 ## Approaches
 
 - [A001: Preliminary search and finite folds](../research/approaches/A001.md) (abandoned)
-  - Owner: Codex TLCA-18-verification
+  - Owner: Released
   - Next: Keep superseded
 
-- [A002: Check Peng’s first-visit trees](../research/approaches/A002.md) (active)
-  - Owner: Codex TLCA-18-verification
-  - Next: Review and replay
+- [A002: Check Peng’s first-visit trees](../research/approaches/A002.md) (completed)
+  - Owner: Released
+  - Next: Recheck only on a source change or a specific objection
 
 ## Claims
 
-- [C001: All five finite statements](../research/claims/C001.md) (supported)
-  - Owner: Codex TLCA-18-verification
-  - Next: Review and replay
+- [C001: All five finite statements](../research/claims/C001.md) (established)
+  - Owner: Released
+  - Next: Recheck only on a source change or a specific objection
 
-- [C002: Coinductive extension to infinite targets](../research/claims/C002.md) (supported)
-  - Owner: Codex TLCA-18-verification
-  - Next: Review and replay
+- [C002: Coinductive extension to infinite targets](../research/claims/C002.md) (established)
+  - Owner: Released
+  - Next: Recheck only on a source change or a specific objection
 
 ## Experiments
 

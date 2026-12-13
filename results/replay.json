@@ -1,0 +1,63 @@
+{
+  "revision": "12b50d3e9238456b9bf965ae9777ed54a43c22c4",
+  "created_utc": "2026-12-13T00:20:43.367277+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "NOT_RUN",
+    "registered": 0,
+    "scheduled": 0,
+    "not_scheduled": [],
+    "rows": [],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test. Digest list restricted to proof inputs and runner.",
+  "source_sha256": {
+    "scripts/check_formal.py": "3dfb36d9e71d76a0de8c4d0c3feaa2cbf029c589baf533ba2df9b7aa3bbb99f0",
+    "verification/TLCA18.lean": "28345ff4ad0a62731d9e5ddd5639330edc1968e2df974d5e0f0498707c26cfc9",
+    "verification/axioms.json": "124230183dac48580ea996d2c11eab57aa13f63b3a896c36c86b766eea4593be",
+    "verification/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "status": "INFRASTRUCTURE_ONLY",
+  "proof": {
+    "audited": 75,
+    "declarations": 3553,
+    "export_sha256": "f4261ef44b9cc1960ddd1ff617cd2b307a46be330cd1845f7eec883926522cd4",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "leanchecker": "PASS",
+    "nanoda": "PASS",
+    "scope_roots": 10,
+    "upstream": "8f335ecae545302588613fbad64c0ca75cc20dc6",
+    "upstream_roots": 1237
+  }
+}

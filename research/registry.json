@@ -6,7 +6,7 @@
       "title": "Preliminary search and finite folds",
       "status": "abandoned",
       "path": "research/approaches/A001.md",
-      "owner": "Codex TLCA-18-verification",
+      "owner": "Released",
       "next_step": "Keep superseded",
       "depends_on": [],
       "evidence": [
@@ -17,46 +17,58 @@
     {
       "id": "A002",
       "title": "Check Peng’s first-visit trees",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A002.md",
-      "owner": "Codex TLCA-18-verification",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck only on a source change or a specific objection",
       "depends_on": [],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "results/replay.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md",
+        "reviews/scope.md"
+      ]
     },
     {
       "id": "C001",
       "title": "All five finite statements",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C001.md",
-      "owner": "Codex TLCA-18-verification",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck only on a source change or a specific objection",
       "depends_on": [
         "A002"
       ],
       "evidence": [
         "verification/TLCA18.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/replay.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md",
+        "reviews/scope.md"
+      ]
     },
     {
       "id": "C002",
       "title": "Coinductive extension to infinite targets",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C002.md",
-      "owner": "Codex TLCA-18-verification",
-      "next_step": "Review and replay",
+      "owner": "Released",
+      "next_step": "Recheck only on a source change or a specific objection",
       "depends_on": [
         "C001"
       ],
       "evidence": [
-        "sources/README.md"
+        "sources/README.md",
+        "results/replay.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/README.md",
+        "reviews/scope.md"
+      ]
     }
   ]
 }
