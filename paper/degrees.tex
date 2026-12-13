@@ -76,9 +76,13 @@ The main issue is to control comparison on all other pairs.
 
 Take \(S(n)\) of the form \(\forall j\,\exists k\,F(n,j,k)\) with \(F\) primitive
 recursive. A computable matrix can be put in this form by including a computation
-certificate with \(k\). Start at \(j=0\). At stage \(t\), emit a pulse and increment
-\(j\) if some \(k\le t\) works for the current row. Otherwise keep \(j\).
-There are infinitely many pulses exactly for \(n\in S\). A missing row blocks all later rows.
+certificate with \(k\). Compute the current row \(j_t\) and pulse \(b_t\) by
+primitive recursion, with \(j_0=0\),
+\[
+   b_t = [\,\exists k\le t\ F(n,j_t,k)\,],\qquad j_{t+1}=j_t+b_t .
+\]
+Here the brackets give a bit. There are infinitely many pulses exactly for \(n\in S\).
+A missing row blocks all later rows. Each row with a witness eventually passes once reached.
 
 Recall the endpoint program. For Church successor \(s\), put \(T_t=s^t\overline{0}\).
 One closed program \(B\) computes pulses as Church booleans. For fixed \(n\) write
@@ -221,7 +225,7 @@ writing \(\delta(C)\) for actual disagreement, the order is
          \quad p(C,k,s)=\delta(C).
 \]
 
-Agreement requires a path and, for every valid path, every \(C\) and every \(h\),
+Agreement requires a path \(w\) and, for each valid path \(l\), context \(C\) and bound \(h\),
 \[
        \exists k\ge h\ \exists t\ \forall s\ge t\quad p(C,k,s)=0.
 \]
@@ -230,9 +234,9 @@ Disagreement requires, for every valid path and every \(h\),
        \exists C\ \exists k\ge h\ \exists t\ \forall s\ge t\quad p(C,k,s)=1.
 \]
 With no path this is vacuous. Both tests are \(\Pi_3\).
-Put the positive path witness into the existential block. For the converse in
-either test take \(h\) at the uniform threshold. This is why the context must
-not affect that threshold.
+Choose \(w\) in the existential block after \(l,C,h\). Compute parity on \(l\)
+alone. For either converse take \(h\) at the threshold of a fixed valid \(l\).
+This works because the threshold is independent of \(C\).
 
 \heading{Why both inequalities are strict}
 
