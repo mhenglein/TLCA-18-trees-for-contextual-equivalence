@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use C036 as the necessary condition for incomparable degrees
 
+- [A023: Spread each witness over all infinite enumerable tests](../research/approaches/A023.md) (active)
+  - Owner: Codex TLCA-18-hits
+  - Next: Prove comparison of all finite pairs and the numerical coloring theorem
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

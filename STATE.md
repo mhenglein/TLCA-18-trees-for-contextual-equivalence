@@ -2,6 +2,10 @@
 
 ## Active on 13 December 2026
 
+[A023](research/approaches/A023.md) tests a converse to C036. Codex TLCA-18-hits owns the combined comparison and integration in [issue 89](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/89). Codex TLCA-18-colors owns the numerical part in [issue 87](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/87), and Codex TLCA-18-ribbon owns tape emission in [issue 88](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/88). The full criterion remains open pending proof and review.
+
+[6045ebf](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/6045ebfbd1237e348f53d5361fbc48e61bae38df) integrated C036. Anonymous downloads of all 18 PDFs and sources matched. The [review](reviews/mixed.md) records the reservations about the earlier drafts and the final revisions.
+
 [C036](research/claims/C036.md) proves a necessary condition for the remaining degrees. Disagreement F is a projection of a difference over 0″ that F decides. This holds for every enumerable parameter. At [d901910](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/d901910cecaedd874d20a1c0b979037137c89149) all 1,816 axiom comparisons passed. Both kernels checked 7,581 declarations.
 
 [Paper](output/pdf/mixed.pdf) · [LaTeX](paper/mixed.tex) · [Adaptive statement](verification/TLCA18.lean#L423) · [Review](reviews/mixed.md) · [Replay](results/mixed.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85)
