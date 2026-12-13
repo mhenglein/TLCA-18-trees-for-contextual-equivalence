@@ -90,6 +90,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use the endpoint characterization in C035
 
+- [A022: Restrict disagreements to pairs with at least one divergent term](../research/approaches/A022.md) (active)
+  - Owner: Codex TLCA-18-mixed
+  - Next: Check both mixed cases and the projection without an extra disjunct
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

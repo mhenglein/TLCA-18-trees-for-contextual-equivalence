@@ -1524,6 +1524,33 @@
       "reviews": [
         "reviews/tags.md"
       ]
+    },
+    {
+      "id": "A022",
+      "title": "Restrict disagreements to pairs with at least one divergent term",
+      "status": "active",
+      "path": "research/approaches/A022.md",
+      "owner": "Codex TLCA-18-mixed",
+      "next_step": "Check both mixed cases and the projection without an extra disjunct",
+      "depends_on": [
+        "A014",
+        "C001",
+        "C026",
+        "C029",
+        "C031"
+      ],
+      "evidence": [
+        "verification/MixedSearch.lean",
+        "verification/MixedNeutral.lean",
+        "verification/MixedInert.lean",
+        "verification/MixedWeak.lean",
+        "verification/MixedCost.lean",
+        "verification/MixedProjection.lean",
+        "verification/MixedControls.lean",
+        "verification/TLCA18.lean",
+        "research/PLAN.md"
+      ],
+      "reviews": []
     }
   ]
 }

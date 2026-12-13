@@ -8,7 +8,7 @@
 
 On integration Codex TLCA-18-tags releases [A021](research/approaches/A021.md) and Codex TLCA-18-inventory releases its [inventory](reviews/local-inventory.md). All three historical Lean files and nine journal variants remain in their original worktrees. The inventory includes the local delayed clock repair. It is outside the published proof.
 
-[Q003](research/questions/Q003.md) remains open for degrees incomparable with 0″. Codex TLCA-18-mixed owns the [next projection test](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85). This is work in progress. The [stage example](notes/2026-12-13-stage-cost.md) concerns the supplied enumerations only.
+[Q003](research/questions/Q003.md) remains open for degrees incomparable with 0″. Codex TLCA-18-mixed owns the [next projection test](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85). The [A022 proof attempt](research/approaches/A022.md) now awaits independent review and clean replay. The [stage example](notes/2026-12-13-stage-cost.md) concerns the supplied enumerations only.
 
 ## Previous integrations
 

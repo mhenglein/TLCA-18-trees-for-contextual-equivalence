@@ -13,7 +13,6 @@ import Coding
 import Sites
 import Branches
 import UnboundedSearch
-import Obstructions
 import Basis
 import Effective
 import Kleene
@@ -22,6 +21,7 @@ import GenericCover
 import SeriesControls
 import PairedDegree
 import TaggedControls
+import MixedControls
 namespace TLCA18
 open Interaction
 /-- Ordinary finite beta steps in every position. -/
@@ -417,5 +417,17 @@ theorem minimalOutside {S : Oracle.Pred} (a : Oracle.Adaptive (Oracle.jump Oracl
     exact ⟨_,k,m U b z y,z⟩
   · rintro ⟨U,k,b,c⟩
     exact differenceDegree a b c k
+
+/-- Disagreement is a projection of a difference over the second jump
+which it can decide. No assumption that disagreement computes that jump. -/
+theorem pureProjectionBound {x : T → Bool}
+    (h : Index.Computable (fun n => Index.code (x (Index.read n)))) :
+    Oracle.Adaptive (Oracle.jump Oracle.zero) (Oracle.neg (agreementAt x)) ∧
+      ∃ U, Divergent.Difference Oracle.second U ∧
+        Oracle.Adaptive U (Oracle.neg (agreementAt x)) ∧
+        ∀ i, ¬ agreementAt x i ↔ ∃ j, U (Index.pair i j) := by
+  rw [(agreement_eq x).1]
+  simp only [Oracle.adaptive_iff]
+  exact Mixed.projects (Spectrum.decidableCE h)
 
 end TLCA18
