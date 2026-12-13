@@ -30,9 +30,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Check the numbering laws before transferring the result
 
-- [A007: Complexity of Berarducci tree equality](../research/approaches/A007.md) (active)
-  - Owner: Codex TLCA-18-ber
-  - Next: Prove or falsify both bounds for a fixed regular comparison tree
+- [A007: The complexity of literal Berarducci tree equality](../research/approaches/A007.md) (completed)
+  - Owner: Released
+  - Next: Keep literal addresses distinct from top contextual agreement
+
+- [A008: Pure top contexts and the empty parameter](../research/approaches/A008.md) (completed)
+  - Owner: Released
+  - Next: Keep pure contexts separate from signatures with extra operators
+
+- [A009: Activity and recurring stack depths](../research/approaches/A009.md) (completed)
+  - Owner: Released
+  - Next: Test fixed singleton parameters that contain no normal form
+
+- [A010: Cost of reading discrete labels](../research/approaches/A010.md) (completed)
+  - Owner: Released
+  - Next: Formalize the oracle machine and synchronized extraction separately
+
+- [A011: A decidable parameter at the second level](../research/approaches/A011.md) (completed)
+  - Owner: Released
+  - Next: Determine whether an incomplete degree occurs on the full relation
 
 ## Claims
 
@@ -111,6 +127,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C019: Π₂-completeness of return and a reduction from totality](../research/claims/C019.md) (established)
   - Owner: Released
   - Next: Distinguish the totality reduction from the stronger separation bound
+
+- [C020: Π₃-complete equality of Berarducci trees against one regular tree](../research/claims/C020.md) (established)
+  - Owner: Released
+  - Next: Keep literal addresses distinct from top contextual agreement
+
+- [C021: Π₃-complete top contextual equality and the empty relative test](../research/claims/C021.md) (established)
+  - Owner: Released
+  - Next: Keep pure contexts separate from signatures with extra operators
+
+- [C022: Π₄-complete strong, head and normal-target agreement](../research/claims/C022.md) (established)
+  - Owner: Released
+  - Next: Test fixed singleton parameters that contain no normal form
+
+- [C023: Finite label differences and minimum oracle degrees](../research/claims/C023.md) (established)
+  - Owner: Released
+  - Next: Formalize the oracle machine and synchronized extraction separately
+
+- [C024: A primitive recursive X with Π₂-complete agreement](../research/claims/C024.md) (established)
+  - Owner: Released
+  - Next: Determine whether an incomplete degree occurs on the full relation
 
 ## Experiments
 

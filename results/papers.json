@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-13",
+  "engine": "Tectonic 0.17.0",
+  "fonts": [
+    "Georgia",
+    "Arial"
+  ],
+  "python": "3.12.5",
+  "command": "python3.12 paper/build_tex.py --cached",
+  "scope": "macOS clean Git clones with available fonts and TeX resources. Other environments can produce different hashes.",
+  "clean_builds": [
+    {
+      "commit": "7674a51297400ec4a98f0d2b26f54e526992c32e",
+      "papers": "all",
+      "byte_comparison": "PASS"
+    },
+    {
+      "commit": "d92d70fa9047dd51abc03b841f25d7d93e8b52e7",
+      "papers": "trees",
+      "byte_comparison": "PASS"
+    },
+    {
+      "commit": "8cc7744e8cc114509f9d03096264eb2bbd46ff33",
+      "papers": "trees",
+      "byte_comparison": "PASS"
+    }
+  ],
+  "shared": {
+    "paper/tlca18.sty": "05d78ae00354d013c7d7e70d829213715bf8f7e91342d3d1fb3bc628cebc949e",
+    "paper/build_tex.py": "21d2bdeeb08cce6eae1feaa493947d712b64cc8f7f7af745b61023ffdbf86f10"
+  },
+  "papers": {
+    "boundaries": {
+      "pages": 5,
+      "links": 31,
+      "sha256": {
+        "paper/boundaries.tex": "29fa83d0252e60fb63cce5af69c02a849f35ea046392b6cfe22bf528816710e3",
+        "output/pdf/boundaries.pdf": "59451bf796878083882ebbff9950e87b209b8339abaadfa2c0280a6f85961905"
+      }
+    },
+    "classification": {
+      "pages": 4,
+      "links": 29,
+      "sha256": {
+        "paper/classification.tex": "8d94069874ffdad59e7abe9af65988364edba7994013fe958877498b54afb02d",
+        "output/pdf/classification.pdf": "3a327cdcee807120e0bf1d814e1f81e0cacc8e8aa1082a0bdbd24da3ef1d7ab2"
+      }
+    },
+    "effective": {
+      "pages": 2,
+      "links": 19,
+      "sha256": {
+        "paper/effective.tex": "5976012cde0486a1dd71f4a6037d93b53713a87468aa35724e98d4b025568179",
+        "output/pdf/effective.pdf": "eb1abbf8454a364952fa6cf43b7800255f433a260b03e2f11c1e0f87fb11c691"
+      }
+    },
+    "indices": {
+      "pages": 5,
+      "links": 50,
+      "sha256": {
+        "paper/indices.tex": "e9197d787eb24a0672ea8f60257f22783148869aef7c3dc816fe5af25467ef82",
+        "output/pdf/indices.pdf": "48329ecf74201ec72fd3d9e90f864923d0f16140934bf5c1163e3d3d1dac74a4"
+      }
+    },
+    "realizer": {
+      "pages": 4,
+      "links": 38,
+      "sha256": {
+        "paper/realizer.tex": "af6f5f240de52bef894627e0b5e2dacfffeea1040ce83925673b48cda85a45d8",
+        "output/pdf/realizer.pdf": "72b9c6d68439652a31ea2fa453d04320a4a26b1d6f13e12dd20b2e198414b471"
+      }
+    },
+    "representation": {
+      "pages": 4,
+      "links": 34,
+      "sha256": {
+        "paper/representation.tex": "54ac7037a34104150cab8be3b33015796997cd712f5d7694f91fd5140eb93b6a",
+        "output/pdf/representation.pdf": "ee315c4a744028b367b9cbee144ba640024ebd59a1ef37fc596d19b3b1767d63"
+      }
+    },
+    "sites": {
+      "pages": 3,
+      "links": 18,
+      "sha256": {
+        "paper/sites.tex": "6756963a74827097bbc9ee63c533205571b98dd576ff700e6095ec91725bac44",
+        "output/pdf/sites.pdf": "15b518d60a8963251648e7199309f6e9eb4ca489e60dd58360d9f7f56fbd8435"
+      }
+    },
+    "trees": {
+      "pages": 8,
+      "links": 59,
+      "sha256": {
+        "paper/trees.tex": "3bc8e41264670ead11a17b9abe79fc63e62c7ef909a0cb9c2014287e2321a0aa",
+        "output/pdf/trees.pdf": "9f8b52c6896429658d9b2ea72021580cd12f917e807b8351070a150eaf932e2a"
+      }
+    },
+    "two-tests": {
+      "pages": 4,
+      "links": 28,
+      "sha256": {
+        "paper/two-tests.tex": "406afb812688a5d343f19ed8a1e840ce1837f776d0f1027f4733167dca8e59e0",
+        "output/pdf/two-tests.pdf": "26a63f020c6c272b2fa5b56f7d4fbd372b7f2e3193ac91c8b7866c3bc40862b6"
+      }
+    },
+    "unification": {
+      "pages": 2,
+      "links": 24,
+      "sha256": {
+        "paper/unification.tex": "1998e8a1d6fb19dc6e06c87a14d11c4fb52b6ee4ac7a5636538f9d6e354f207c",
+        "output/pdf/unification.pdf": "cfc62c84d93559864f54b90e10fee7189d4a40b9b81aeb8e75435823ab4d07a1"
+      }
+    }
+  }
+}

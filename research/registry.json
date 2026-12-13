@@ -569,18 +569,260 @@
     },
     {
       "id": "A007",
-      "title": "Complexity of Berarducci tree equality",
-      "status": "active",
+      "title": "The complexity of literal Berarducci tree equality",
+      "status": "completed",
       "path": "research/approaches/A007.md",
-      "owner": "Codex TLCA-18-ber",
-      "next_step": "Prove or falsify both bounds for a fixed regular comparison tree",
+      "owner": "Released",
+      "next_step": "Keep literal addresses distinct from top contextual agreement",
       "depends_on": [
         "C018"
       ],
       "evidence": [
-        "verification/BerTree.lean"
+        "research/PLAN.md",
+        "sources/README.md",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Π₃-complete equality of Berarducci trees against one regular tree",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "Released",
+      "next_step": "Keep literal addresses distinct from top contextual agreement",
+      "depends_on": [
+        "A007",
+        "C001",
+        "C018"
+      ],
+      "evidence": [
+        "verification/BerTree.lean",
+        "verification/BerLaws.lean",
+        "verification/BerEvents.lean",
+        "verification/BerRun.lean",
+        "verification/BerStream.lean",
+        "verification/RealPR.lean",
+        "verification/BerBound.lean",
+        "verification/BerHard.lean",
+        "verification/BerUpper.lean",
+        "verification/BerSound.lean",
+        "verification/Comparison.lean",
+        "verification/axioms.json",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "A008",
+      "title": "Pure top contexts and the empty parameter",
+      "status": "completed",
+      "path": "research/approaches/A008.md",
+      "owner": "Released",
+      "next_step": "Keep pure contexts separate from signatures with extra operators",
+      "depends_on": [
+        "C001",
+        "C020"
+      ],
+      "evidence": [
+        "research/PLAN.md",
+        "sources/README.md",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "Π₃-complete top contextual equality and the empty relative test",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "Released",
+      "next_step": "Keep pure contexts separate from signatures with extra operators",
+      "depends_on": [
+        "A008",
+        "C001",
+        "C020"
+      ],
+      "evidence": [
+        "verification/TopCodes.lean",
+        "verification/TopResult.lean",
+        "verification/TopSync.lean",
+        "verification/BerHard.lean",
+        "verification/Comparison.lean",
+        "verification/axioms.json",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "Activity and recurring stack depths",
+      "status": "completed",
+      "path": "research/approaches/A009.md",
+      "owner": "Released",
+      "next_step": "Test fixed singleton parameters that contain no normal form",
+      "depends_on": [
+        "C021"
+      ],
+      "evidence": [
+        "research/PLAN.md",
+        "sources/README.md",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "Π₄-complete strong, head and normal-target agreement",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "Released",
+      "next_step": "Test fixed singleton parameters that contain no normal form",
+      "depends_on": [
+        "A009",
+        "C001",
+        "C018",
+        "C021"
+      ],
+      "evidence": [
+        "verification/ActiveDepth.lean",
+        "verification/ActiveStack.lean",
+        "verification/ActiveMachine.lean",
+        "verification/ActiveSync.lean",
+        "verification/ActiveHard.lean",
+        "verification/ActiveBound.lean",
+        "verification/EnumerableActivity.lean",
+        "verification/Comparison.lean",
+        "verification/axioms.json",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "A010",
+      "title": "Cost of reading discrete labels",
+      "status": "completed",
+      "path": "research/approaches/A010.md",
+      "owner": "Released",
+      "next_step": "Formalize the oracle machine and synchronized extraction separately",
+      "depends_on": [
+        "C020",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "research/PLAN.md",
+        "sources/README.md",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "Finite label differences and minimum oracle degrees",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "Released",
+      "next_step": "Formalize the oracle machine and synchronized extraction separately",
+      "depends_on": [
+        "A010",
+        "C001",
+        "C020",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "verification/OracleLabels.lean",
+        "verification/Comparison.lean",
+        "verification/axioms.json",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "A011",
+      "title": "A decidable parameter at the second level",
+      "status": "completed",
+      "path": "research/approaches/A011.md",
+      "owner": "Released",
+      "next_step": "Determine whether an incomplete degree occurs on the full relation",
+      "depends_on": [
+        "C007",
+        "C019",
+        "C021"
+      ],
+      "evidence": [
+        "research/PLAN.md",
+        "sources/README.md",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "A primitive recursive X with Π₂-complete agreement",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "Released",
+      "next_step": "Determine whether an incomplete degree occurs on the full relation",
+      "depends_on": [
+        "A011",
+        "C014",
+        "C018",
+        "C019",
+        "C021"
+      ],
+      "evidence": [
+        "verification/Spectrum.lean",
+        "verification/SpectrumCodes.lean",
+        "verification/SpectrumParameter.lean",
+        "verification/SpectrumResult.lean",
+        "verification/Simulation.lean",
+        "verification/Comparison.lean",
+        "verification/axioms.json",
+        "results/ber.json",
+        "paper/trees.tex",
+        "output/pdf/trees.pdf"
+      ],
+      "reviews": [
+        "reviews/trees.md"
+      ]
     }
   ]
 }

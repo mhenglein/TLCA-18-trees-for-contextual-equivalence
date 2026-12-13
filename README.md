@@ -2,7 +2,41 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
-The follow-up studies how the set X in the fourth observation changes the resulting equality. Start with [two examples](output/pdf/two-tests.pdf) or the [exact characterization of X](output/pdf/classification.pdf). The [combined check](results/indices.json) covers the Lean statements from every section below.
+The follow-up studies how the set X in the fourth observation changes the resulting equality. Start with [two examples](output/pdf/two-tests.pdf) or the [exact characterization of X](output/pdf/classification.pdf). The [combined check](results/ber.json) covers the Lean statements through C024.
+
+## How hard is comparison?
+
+[Read the paper](output/pdf/trees.pdf) · [Edit the LaTeX](paper/trees.tex) · [Lean statements](verification/Comparison.lean) · [Independent readings](reviews/trees.md) · [Checked sources](sources/README.md#comparison-of-trees)
+
+Fix an observation and compare two input terms. The level counts alternating blocks of number quantifiers in a computable test. Completeness also gives a matching lower bound. In the last two rows even comparison with one fixed closed stream is complete. It repeatedly returns the same pair with first field Ω I.
+
+| What we compare | Exact complexity |
+| --- | --- |
+| Weak-head contextual agreement, an [earlier theorem](https://arxiv.org/pdf/1207.0158#page=32) | Π₂-complete |
+| [One primitive recursive choice of X](research/claims/C024.md), also against Ω I | Π₂-complete |
+| [Literal Berarducci trees](research/claims/C020.md), [pure top contexts or X empty](research/claims/C021.md) | Π₃-complete |
+| [Strong, head or X = {I}](research/claims/C022.md) | Π₄-complete |
+
+The last result covers every computably enumerable X of normal forms containing I. Every computably enumerable X has the Π₄ upper bound. The levels hold for the corresponding [response tree equalities](verification/Comparison.lean#L12) by Peng's theorem. Literal Berarducci equality and top agreement can differ on the same pair. [Endrullis, Hendriks and Bakhshi](https://arxiv.org/pdf/1207.0158#page=34) gave the earlier bounds for literal trees. No publication priority is claimed.
+
+[Reading a label](research/claims/C023.md) is a separate question. Lean proves the two reductions to finding differing labels. The oracle algorithms and the use of Post's theorem are ordinary mathematics. [Which parameters recover β-conversion](research/claims/C018.md) is also a different decision problem. The full range of degrees over decidable parameters remains open here.
+
+## Papers and sources
+
+| Paper | Source | Read | Claims |
+| --- | --- | --- | --- |
+| The complexity of comparing lambda trees | [LaTeX](paper/trees.tex) | [PDF](output/pdf/trees.pdf) | [C020–C024](research/claims/C020.md) |
+| Two fixed tests for relative strong activity | [LaTeX](paper/two-tests.tex) | [PDF](output/pdf/two-tests.pdf) | [C003–C006](research/claims/C003.md) |
+| Which sets recover β-conversion? | [LaTeX](paper/classification.tex) | [PDF](output/pdf/classification.pdf) | [C007–C009](research/claims/C007.md) |
+| The complexity of recovering β-conversion | [LaTeX](paper/boundaries.tex) | [PDF](output/pdf/boundaries.pdf) | [C010–C011](research/claims/C010.md) |
+| When is one replacement enough? | [LaTeX](paper/sites.tex) | [PDF](output/pdf/sites.pdf) | [C012](research/claims/C012.md) |
+| Which lambda theories are representable? | [LaTeX](paper/representation.tex) | [PDF](output/pdf/representation.pdf) | [C013](research/claims/C013.md) |
+| A lower bound for every reduct | [LaTeX](paper/unification.tex) | [PDF](output/pdf/unification.pdf) | [C014](research/claims/C014.md) |
+| A closed term for the diagonal search | [LaTeX](paper/realizer.tex) | [PDF](output/pdf/realizer.pdf) | [C015](research/claims/C015.md) |
+| Closed programs for both directions | [LaTeX](paper/effective.tex) | [PDF](output/pdf/effective.pdf) | [C016](research/claims/C016.md) |
+| Which programs recover β-conversion? | [LaTeX](paper/indices.tex) | [PDF](output/pdf/indices.pdf) | [C017–C019](research/claims/C017.md) |
+
+[Build all ten papers](paper/README.md) with `python3 paper/build_tex.py` and Tectonic. The [paper check](results/papers.json) records the sources and PDFs. Earlier papers retain the scope of their cited proof revisions.
 
 ## Original question and verification
 

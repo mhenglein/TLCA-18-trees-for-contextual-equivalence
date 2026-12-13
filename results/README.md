@@ -1,5 +1,13 @@
 # Replay evidence
 
+## Tree comparisons and the ten paper editions
+
+[Clean formal check](ber.json) at [b614548](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b61454872278c143de3e789a777009b7272dd994), 13 December 2026. Lean 4.36.0 and Nanoda accepted 6,044 declarations. All 65 upstream and 909 local axiom sets matched, including the 236 new roots from the comparison development. All 29 repository tests, the formal check and the gate passed on macOS arm64. No experiments were registered. The receipt retains all 75 proof and runner hashes. Its infrastructure status describes only the empty experiment suite. Read the formal and gate fields separately.
+
+Run `python3 scripts/reproduce.py --formal --output ../TLCA-18-ber-check` with the pinned Lean on PATH, Python 3.11+, GitHub access and an unused output path. The [review](../reviews/trees.md) separates what the kernels checked from the ordinary oracle analysis.
+
+The [publication record](papers.json) covers ten editable sources, the style, builder and matching PDFs. All ten papers were rebuilt from a clean checkout at 7674a51. Fresh checkouts at d92d70f and 8cc7744 reproduced the updated comparison paper after each review change. All matching PDFs were byte-identical in that environment. We checked all 41 rendered pages and the 330 PDF link annotations. See [build instructions](../paper/README.md) and [issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) for default branch readback.
+
 ## Numerical completeness and combined proof check
 
 The [clean replay](indices.json) at [5ce355d](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/5ce355df1fa7d36d8e62038c9a9207e12e1e082a) covers every proof through [C019](../research/claims/C019.md). On 13 December 2026 all 29 repository tests, the formal check and the gate passed on macOS arm64. Lean 4.36.0 and Nanoda both accepted 5,444 declarations. Exact axiom sets matched for 65 upstream and 673 local declarations. [TLCA18.classical_index_complete](../verification/TLCA18.lean#L106) uses only `propext`, `Classical.choice` and `Quot.sound`. The [review](../reviews/indices.md) records what these checks cover.

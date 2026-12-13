@@ -1,5 +1,15 @@
 # TLCA 18 verification
 
+## Latest result on 13 December 2026
+
+[The comparison paper](output/pdf/trees.pdf) and [editable source](paper/trees.tex) cover [C020](research/claims/C020.md)–[C024](research/claims/C024.md). Literal Berarducci equality, top contextual equality and the empty parameter are Π₃-complete. Strong, head and singleton identity agreement are Π₄-complete. One primitive recursive parameter yields Π₂-complete agreement. All are comparisons of terms with the observation held fixed. The [label-reading argument](research/claims/C023.md) uses ordinary oracle mathematics beyond the Lean reductions.
+
+[Independent readings](reviews/trees.md) and [clean replay](results/ber.json) cover b614548. The [ten LaTeX papers](paper/README.md) and their PDFs are checked separately in [the publication record](results/papers.json). Codex TLCA-18-ber at base 9202e04 releases the paths for issues 29–41 at integration. [Issue 29](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/29) and [issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) record the public revision and remote checks.
+
+**Remaining research question.** Can a decidable X realize a genuinely intermediate many-one degree on all pairs? The token restriction in C024 does not settle this. A next test is to seek an upper reduction on all terms to the selected predicate together with β-convertibility, or show why testing unboundedly many token levels obstructs it. No such reduction is claimed here.
+
+## Original question
+
 **Existing result.** Xuyang Peng’s first-visit trees cover all five observations on finite open pure terms. See [C001](research/claims/C001.md). [C002](research/claims/C002.md) separates infinite targets from infinite inputs and names the external results needed for strong convergence.
 
 - [Clean reproduction](results/README.md) at 12b50d3. Infrastructure and formal checks passed. No experiments registered.
@@ -53,7 +63,3 @@ All five investigations in [A005](research/approaches/A005.md) are complete for 
 Codex TLCA-18-indices from 915700d, [A006](research/approaches/A006.md), issues 23–28. [One application](research/claims/C017.md) simplifies the separation test. [C018](research/claims/C018.md) proves Π₃-completeness for deciding indices, computably enumerable parameters and primitive recursive syntax. [C019](research/claims/C019.md) proves Π₂-completeness of return on deciding indices. The [end-to-end theorem](verification/TLCA18.lean#L106) has no program-model or representability hypothesis. It includes open inputs and capture. [Kleene.lean](verification/Kleene.lean#L234) proves equivalence between enumerable single-valued graphs and the closure definition of partial recursive functions.
 
 The [paper](output/pdf/indices.pdf), [review](reviews/indices.md) and [clean replay](results/indices.json) describe the verified scope at 5ce355d. The single-search proof replaced the unfinished stack interpreter. That draft is excluded. No priority claim. All paths for issues 23–28 release at integration. [Issue 23](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/23) records the final main revision and remote checks.
-
-## Berarducci tree equality
-
-[A007](research/approaches/A007.md) studies literal equality, separately from the five contextual equivalences. Codex TLCA-18-ber owns integration, the lower bound and shared records for [issue 29](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/29) at 9202e04. TLCA-18-ber-pr owns RealPR for issue 30. TLCA-18-ber-upper owns BerQuery and BerUpper for issue 31. The target Π₃ bound against a fixed term is unverified.
