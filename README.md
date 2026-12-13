@@ -6,6 +6,10 @@
 
 ## Which Turing degrees can decidable X realize?
 
+**We have an exact answer for degrees that compute 0″.** A degree occurs exactly when it has a representative F enumerable in a set G with 0″ ≤ₜ G ≤ₜ F and G enumerable in 0″. These are the 2-REA degrees relative to 0″. A primitive recursive X suffices. Lean checks both directions for all finite pairs, including open terms.
+
+[Read the classification above 0″](output/pdf/cone.pdf) · [LaTeX](paper/cone.tex) · [Lean](verification/TLCA18.lean#L332) · [Review](reviews/cone.md) · [Replay](results/cone.json)
+
 **The minimum is 0′ and the maximum is the fourth jump.** Every degree enumerable in and computing 0′ occurs. These include two incomparable degrees strictly between 0′ and 0″. One pair of closed programs per halting question gives the same lower bound for every X, even without decidability.
 
 [Read the spectrum paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](verification/TLCA18.lean#L192) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json)
@@ -14,11 +18,11 @@
 
 [Read the exclusion paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Lean](verification/TLCA18.lean#L247) · [Review](reviews/projection.md) · [Replay](results/projection.json)
 
-**Above 0″ the restriction has a precise form.** If equality computes 0″, disagreement is enumerable in some G that computes 0″ and is enumerable in 0″. Equality can decide G. This is the relative 2-REA condition on disagreement.
+The numerical proof rewrites the necessary condition above 0″ using two successive enumerations. It gives at most one differing cell per row in the construction.
 
 [Read the two-enumeration paper](output/pdf/enumerations.pdf) · [LaTeX](paper/enumerations.tex) · [Lean](verification/TLCA18.lean#L290) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json)
 
-**The full classification remains open.** We do not know whether every degree meeting the projection condition occurs. [Exact question and plan](research/questions/Q003.md)
+**The remaining question concerns degrees that do not compute 0″.** Is the projection condition sufficient for those degrees, including ones incomparable with 0″? [Exact question and plan](research/questions/Q003.md)
 
 ## Earlier comparison results
 

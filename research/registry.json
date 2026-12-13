@@ -1039,7 +1039,7 @@
       "status": "active",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test all-pairs realization of relative 2-REA degrees above 0″",
+      "next_step": "Test realization when the degree cannot compute 0″, beginning with differences over 0″",
       "depends_on": [
         "C001",
         "C003",
@@ -1061,12 +1061,17 @@
         "output/pdf/projection.pdf",
         "results/enumerations.json",
         "paper/enumerations.tex",
-        "output/pdf/enumerations.pdf"
+        "output/pdf/enumerations.pdf",
+        "notes/2026-12-13-stage-cost.md",
+        "results/cone.json",
+        "paper/cone.tex",
+        "output/pdf/cone.pdf"
       ],
       "reviews": [
         "reviews/spectrum.md",
         "reviews/projection.md",
-        "reviews/enumerations.md"
+        "reviews/enumerations.md",
+        "reviews/cone.md"
       ]
     },
     {
@@ -1075,21 +1080,26 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test all-pairs realization of relative 2-REA degrees above 0″",
+      "next_step": "Test realization when the degree cannot compute 0″, beginning with differences over 0″",
       "depends_on": [
         "A014",
         "C029",
         "C030",
         "C031",
         "C032",
-        "C033"
+        "C033",
+        "C034"
       ],
       "evidence": [
         "research/approaches/A014.md",
         "notes/2026-12-13-projections.md",
         "results/enumerations.json",
         "paper/enumerations.tex",
-        "output/pdf/enumerations.pdf"
+        "output/pdf/enumerations.pdf",
+        "notes/2026-12-13-stage-cost.md",
+        "results/cone.json",
+        "paper/cone.tex",
+        "output/pdf/cone.pdf"
       ],
       "reviews": []
     },
@@ -1334,7 +1344,7 @@
       "status": "established",
       "path": "research/claims/C033.md",
       "owner": "Released",
-      "next_step": "Test realization of every relative 2-REA degree on this cone",
+      "next_step": "Use the equivalence in C034",
       "depends_on": [
         "A019",
         "C026",
@@ -1358,10 +1368,10 @@
     {
       "id": "A020",
       "title": "Realization on the cone above the second jump",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A020.md",
-      "owner": "Codex TLCA-18-series",
-      "next_step": "Check finite refinement and the all-pairs upper bound",
+      "owner": "Released",
+      "next_step": "Use the exact classification in C034",
       "depends_on": [
         "C026",
         "C028",
@@ -1369,10 +1379,71 @@
         "C033"
       ],
       "evidence": [
-        "research/PLAN.md",
-        "notes/2026-12-13-projections.md"
+        "verification/SeriesPath.lean",
+        "verification/SeriesCodes.lean",
+        "verification/SeriesFrame.lean",
+        "verification/SeriesExposure.lean",
+        "verification/SeriesWrap.lean",
+        "verification/SeriesParity.lean",
+        "verification/SeriesCompare.lean",
+        "verification/SeriesRefine.lean",
+        "verification/SeriesSelect.lean",
+        "verification/SeriesData.lean",
+        "verification/SeriesTapes.lean",
+        "verification/SeriesMirror.lean",
+        "verification/SeriesMirrorTest.lean",
+        "verification/SeriesMirrorActive.lean",
+        "verification/SeriesResult.lean",
+        "verification/SeriesControls.lean",
+        "verification/TLCA18.lean",
+        "results/cone.json",
+        "paper/cone.tex",
+        "output/pdf/cone.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/cone.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "The spectrum above the second jump",
+      "status": "established",
+      "path": "research/claims/C034.md",
+      "owner": "Released",
+      "next_step": "Test realization when the degree cannot compute 0″, beginning with differences over 0″",
+      "depends_on": [
+        "A020",
+        "C026",
+        "C028",
+        "C033"
+      ],
+      "evidence": [
+        "verification/SeriesPath.lean",
+        "verification/SeriesCodes.lean",
+        "verification/SeriesFrame.lean",
+        "verification/SeriesExposure.lean",
+        "verification/SeriesWrap.lean",
+        "verification/SeriesParity.lean",
+        "verification/SeriesCompare.lean",
+        "verification/SeriesRefine.lean",
+        "verification/SeriesSelect.lean",
+        "verification/SeriesData.lean",
+        "verification/SeriesTapes.lean",
+        "verification/SeriesMirror.lean",
+        "verification/SeriesMirrorTest.lean",
+        "verification/SeriesMirrorActive.lean",
+        "verification/SeriesResult.lean",
+        "verification/SeriesControls.lean",
+        "verification/TLCA18.lean",
+        "results/cone.json",
+        "paper/cone.tex",
+        "output/pdf/cone.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/cone.md"
+      ]
     }
   ]
 }

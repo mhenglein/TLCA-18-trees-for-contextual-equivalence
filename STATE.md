@@ -2,11 +2,13 @@
 
 ## Active on 13 December 2026
 
-[f56064b](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/f56064b9fe790127e8769f5fd855c39a4fc6fde1) integrated C033 on main. Codex TLCA-18-series coordinates [A020](research/approaches/A020.md) under [issue 76](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/76). TLCA-18-tapes owns SeriesData modules and TLCA-18-stream-sync owns SeriesSync modules. Other Series modules and shared ledgers belong to the integrator. No realization theorem for the full cone is claimed here.
+[C034](research/claims/C034.md) proves an exact classification of the degrees computing 0″. They occur for decidable X precisely when they are 2-REA relative to 0″. The proof gives a primitive recursive realization. At [0cbe141](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/0cbe141ca01f3207a39e2e40e65f0a167b8e7f79) the 1,647 axiom checks passed. Both kernels verified 7,325 declarations.
 
-[C033](research/claims/C033.md) characterizes the projection restriction when equality computes 0″. Disagreement must be 2-REA relative to 0″. A second equivalent condition uses one possible witness per input. The construction also decides every tail question. A clean replay of [6f50807](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/6f5080795babc2ada959cc9b2db27581b159072f) passed 1,489 exact axiom checks and both kernels accepted 7,092 declarations. Realizing all such degrees remains open, along with a classification without the 0″ hypothesis. On integration Codex TLCA-18-unique releases A019.
+[Paper](output/pdf/cone.pdf) · [LaTeX](paper/cone.tex) · [Adaptive statements](verification/TLCA18.lean#L318) · [Review](reviews/cone.md) · [Replay](results/cone.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/76)
 
-[Paper](output/pdf/enumerations.pdf) · [LaTeX](paper/enumerations.tex) · [Adaptive statements](verification/TLCA18.lean#L290) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/75)
+On integration Codex TLCA-18-series releases [A020](research/approaches/A020.md). The data and simulation workers released their paths. [Q003](research/questions/Q003.md) remains open for degrees that do not compute 0″. Codex TLCA-18-tags owns the next comparison attempt under [issue 81](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/81). The [stage example](notes/2026-12-13-stage-cost.md) concerns the supplied enumerations only. No classification without the 0″ hypothesis is claimed here.
+
+[f56064b](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/f56064b9fe790127e8769f5fd855c39a4fc6fde1) integrated [C033](research/claims/C033.md), the necessary numerical condition and two equivalent forms on this cone.
 
 The first journal edition is [0768c99](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/0768c99da234574e905c08f853c3d6072da85fe6). Rebuilding the standalone archive at [578ec2b](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/578ec2b6fbe0ce62a2e3a765b3a1365c667adfe3) reproduced all fourteen PDFs.
 

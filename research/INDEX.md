@@ -60,7 +60,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: The full degree spectrum](../research/approaches/A014.md) (active)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Test all-pairs realization of relative 2-REA degrees above 0″
+  - Next: Test realization when the degree cannot compute 0″, beginning with differences over 0″
 
 - [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (completed)
   - Owner: Released
@@ -82,9 +82,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use the two equivalent forms in C033
 
-- [A020: Realization on the cone above the second jump](../research/approaches/A020.md) (active)
-  - Owner: Codex TLCA-18-series
-  - Next: Check finite refinement and the all-pairs upper bound
+- [A020: Realization on the cone above the second jump](../research/approaches/A020.md) (completed)
+  - Owner: Released
+  - Next: Use the exact classification in C034
 
 ## Claims
 
@@ -218,7 +218,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C033: Two relative enumerations above the second jump](../research/claims/C033.md) (established)
   - Owner: Released
-  - Next: Test realization of every relative 2-REA degree on this cone
+  - Next: Use the equivalence in C034
+
+- [C034: The spectrum above the second jump](../research/claims/C034.md) (established)
+  - Owner: Released
+  - Next: Test realization when the degree cannot compute 0″, beginning with differences over 0″
 
 ## Experiments
 
@@ -236,4 +240,4 @@ No records yet.
 
 - [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (open)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Test all-pairs realization of relative 2-REA degrees above 0″
+  - Next: Test realization when the degree cannot compute 0″, beginning with differences over 0″
