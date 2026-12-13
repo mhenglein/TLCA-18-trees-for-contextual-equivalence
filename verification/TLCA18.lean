@@ -16,7 +16,7 @@ import UnboundedSearch
 import Obstructions
 import Basis
 import Effective
-import IndexTheorem
+import Kleene
 
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
@@ -100,5 +100,14 @@ theorem index_complete :
     rw [recovery]
     exact congrArg (And (Index.BooleanIndex e)) (propext (Classification.classify _))
   exact congrArg Index.Complete₃ (funext h) ▸ Index.recovery_complete
+
+/-- Same classification with matrices and reductions defined directly by
+the rules for partial recursive functions, including minimization. -/
+theorem classical_index_complete :
+    Index.Kleene.Complete₃ (fun e => (∀ x, Index.Run e x 0 ∨ Index.Run e x 1) ∧
+      ∀ M N, agrees (Active (fun p => Index.Run e (Index.serial p) 1)) M N ↔
+        ∃ t, Steps Beta M t ∧ Steps Beta N t) := by
+  rw [Index.Kleene.eq₃]
+  exact index_complete
 
 end TLCA18

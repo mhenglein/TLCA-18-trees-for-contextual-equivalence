@@ -57,7 +57,7 @@ def verify(root):
                "Numeric", "Arithmetic", "Course", "ListCodes", "TermCodes", "TreeRec",
                "BetaCodes", "DiagonalCodes", "FrameCodes", "Waves", "Bounds", "ClockCodes",
                "NormalForms", "IndexSets", "ApplicationTest", "Completeness", "Schemes",
-               "Certificates", "SingleSearch", "IndexTheorem", "TLCA18")
+               "Certificates", "SingleSearch", "IndexTheorem", "Kleene", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

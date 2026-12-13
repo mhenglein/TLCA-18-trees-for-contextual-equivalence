@@ -721,5 +721,20 @@
   "TLCA18.Index.termination": ["propext", "Classical.choice", "Quot.sound"],
   "TLCA18.Index.partial_control": ["propext", "Classical.choice", "Quot.sound"],
   "TLCA18.Index.opposite_answers": ["propext", "Classical.choice", "Quot.sound"],
-  "TLCA18.index_complete": ["propext", "Classical.choice", "Quot.sound"]
+  "TLCA18.index_complete": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.single": ["propext", "Quot.sound"],
+  "TLCA18.Index.Kleene.graph": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.run": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.partial_iff": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.total_iff": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.blocked": [],
+  "TLCA18.Index.Kleene.first": [],
+  "TLCA18.Index.Kleene.empty": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.recursive_eq": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.eq₂": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.eq₃": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.returns": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.recovery": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Index.Kleene.promised_membership": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.classical_index_complete": ["propext", "Classical.choice", "Quot.sound"]
 }
