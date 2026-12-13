@@ -81,6 +81,16 @@
       "previous_distinct_targets": 422,
       "omitted_targets": 0,
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "b14e2f9690392aa3a540a6b2e2f78e329db9cc79",
+      "papers": "all fifteen articles",
+      "source": "output/TLCA-18-sources.zip",
+      "archive_sha256": "9e3bb508197f6fd37f0e0a8a646b456faedcd67030cb1156be047fa03718e622",
+      "pages": 98,
+      "internal_links": 276,
+      "external_annotations": 543,
+      "byte_comparison": "PASS"
     }
   ],
   "shared": {

@@ -19,3 +19,5 @@ The integrator checked the definitions and revised claims against the formal sta
 Tectonic 0.17.0 built the four-page article. The integrator inspected the rendered pages, including the candidate and finite-prefix formulas, and checked 25 internal links and 18 external annotations. All 12 addresses without fragments returned HTTP 200 or 206. All 13 GitHub fragments resolved. The [hash record](../results/papers.json) identifies the source and PDF.
 
 The application is a necessary condition on disagreement. The numerical converse constructs a projection, with no assertion that a lambda parameter realizes that projection. [Q003](../research/questions/Q003.md) remains open.
+
+A clean checkout of [b14e2f9](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b14e2f9690392aa3a540a6b2e2f78e329db9cc79) regenerated the standalone source archive. Running `python3.12 paper/build_tex.py --cached` in its separate extraction reproduced all fifteen PDFs, 98 pages in total, byte for byte.
