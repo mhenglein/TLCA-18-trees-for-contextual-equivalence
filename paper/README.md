@@ -4,7 +4,7 @@ Each document is a complete LaTeX source with inline references and links to the
 
 | Paper | Source | Read | Length | Proof pin |
 | --- | --- | --- | --- | --- |
-| An intermediate degree for contextual equality | [LaTeX](degrees.tex) | [PDF](../output/pdf/degrees.pdf) | 4 pages | `f76d619` |
+| An intermediate degree for contextual equality | [LaTeX](degrees.tex) | [PDF](../output/pdf/degrees.pdf) | 4 pages and appendix | `f76d619` |
 | The complexity of comparing lambda trees | [LaTeX](trees.tex) | [PDF](../output/pdf/trees.pdf) | 4 pages and 4 appendices | `b614548` |
 | Two fixed tests for relative strong activity | [LaTeX](two-tests.tex) | [PDF](../output/pdf/two-tests.pdf) | 4 pages | `bc932f4` |
 | Which sets recover β-conversion? | [LaTeX](classification.tex) | [PDF](../output/pdf/classification.pdf) | 4 pages | `a49d229` |

@@ -1,7 +1,7 @@
 % Compile with Tectonic or XeLaTeX. See paper/README.md.
 \documentclass{article}
 \usepackage{tlca18}
-\note{An intermediate degree for contextual equality}{4}{An intermediate degree}
+\note{An intermediate degree for contextual equality}{5}{An intermediate degree}
 \newcommand{\prooflink}[3]{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/f76d619e0583db4dccf7ebcde15e29e01c1a7c3f/verification/#1.lean\#L#2}{#3}}
 \newcommand{\red}{\mathrel{\rightarrow_\beta^*}}
 \newcommand{\Rt}{\mathop{\rm Root}}
@@ -246,4 +246,79 @@ This oracle interpretation is outside Lean.
 \sources{\prooflink{DegreeParity}{52}{Path limit}\sep \prooflink{DegreeUpper}{48}{Both matrices}\sep
 \prooflink{DegreeStrict}{27}{Diagonal}\sep \prooflink{DegreeStrict}{84}{Strictness}\sep
 \source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Marks, Thm. 16.7}}
+
+\noteBody{10.8}{14.4}{5.3}
+\notePage{Appendix}{Binding, residuals and exact quantifiers}
+
+\heading{Reading the original observation}
+
+Item 4 uses a fixed set \(X\). In Severi and de Vries, Definition 5(8) gives the
+shape on page 1, with no closedness condition on the arguments. In the finite
+reading of Definition 7(3), first reaching their set and then reaching that
+shape amounts to one finite reduction, by composition and the empty reduction.
+This is exactly Peng's \(\mathrm{SA}\ X\). His context grammar uses named capture.
+Bound renaming is immaterial in de Bruijn syntax, where names left free are
+numbered. His named-context theorem equates agreement there with agreement on
+the indexed contexts used by our matrix, for each fixed pair of open inputs.
+
+For the strongly convergent convention of Definition 7(3), let \(t\) be finite
+and let \(X\) be any set of finite terms, possibly infinite in size. Embed
+its members as trees. Peng's \texttt{finite\_parameter} says that \(t\) can
+reach, after a finite prefix and coinductive reduction, a relative active form
+with these embedded arguments if and only if \(\sa(t)\). Unfold the finitely
+many outer applications. Each argument reduction to a finite tree has a finite
+witness by induction on that tree. The remaining finite predecessor of the head
+is root-active by Peng's definition. Conversely embed a finite witness.
+Identifying coinductive reduction and that root predicate with the transfinite
+notions uses Czajka's results listed in C002. The degree proof uses finite
+reachability directly.
+
+\heading{Two details behind the simulation}
+
+If a finite reduct is a top form, Peng's factorization puts weak-head steps first,
+then a reduction preserving the outer constructor. In the application case its
+function reduces to one unable to expose a lambda. If the earlier function
+could expose one, confluence would preserve that ability. Thus the weak-head
+prefix already gives a top form, which persists under reduction. This rules
+out a later whole-term redex in the deterministic run on page 2. In the
+finite-pulse case an application with a permanently blocked function cannot
+join an abstraction. In the infinite case root activity itself excludes one.
+
+For fixed \(U,V\), let \(L\) be the least link relation on page 3.
+If \(p\,L\,q\) and substitutions send every index to linked terms, the substituted
+terms are linked. Induct on the derivation. Variables use the hypothesis and
+applications use both premises. Under a binder map the new index to itself and
+raise the old images by one. Raising preserves links by the same constructor
+induction, fixing closed marked reducts. In the mark case substitution fixes
+both sides. This proves the beta case even with copying. Filling a context uses
+the same renaming on both inputs and reflexivity on all fixed subterms. The
+exposure induction on page 3 decreases the length of the successful argument
+list. At length zero, a linked top application reflects a blocked function by
+matching reductions to a lambda. A linked variable or abstraction is already
+top on both sides. Only the mark rule can break this reflection.
+
+\heading{Where the path witness goes}
+
+Write \(V(l)\) for validity of path code \(l\) between the given endpoints and
+\(p_l\) for its computed parity. The two matrices on page 4 expand to
+\[
+\begin{array}{ll}
+\forall l,C,h\ \exists w,k\ge h,t\ \forall s\ge t &
+ V(w)\ \land\ (\neg V(l)\lor p_l(C,k,s)=0),\\
+\forall l,h\ \exists C,k\ge h,t\ \forall s\ge t &
+ \neg V(l)\lor p_l(C,k,s)=1.
+\end{array}
+\]
+Only \(k\) must exceed or equal \(h\). The separate witness \(w\) never enters
+the parity computation. The only root queries are for the two original indices
+on each replacement edge of \(l\). New copies or accidental occurrences change
+the exposure searches alone. Each true search has a finite certificate that
+remains available at every larger stage.
+
+\vfill
+\sources{\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L189}{Peng, named contexts}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L91}{Factorization}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Infinitary.lean\#L143}{Finite arguments}\sep \prooflink{BerRun}{8}{Top forms}\sep
+\prooflink{DegreeLink}{55}{Substitution}\sep \prooflink{DegreeExposure}{50}{Reflection}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/f76d619e0583db4dccf7ebcde15e29e01c1a7c3f/research/claims/C002.md}{C002 and scope}}
 \end{document}
