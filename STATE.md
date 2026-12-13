@@ -1,24 +1,30 @@
 # TLCA 18 verification
 
-## Active on 13 December 2026
+## Full spectrum on 13 December 2026
 
-[A023](research/approaches/A023.md) tests a converse to C036. Codex TLCA-18-hits owns the combined comparison and integration in [issue 89](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/89). Codex TLCA-18-colors owns the numerical part in [issue 87](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/87), and Codex TLCA-18-ribbon owns tape emission in [issue 88](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/88). The full criterion remains open pending proof and review.
+[Q003](research/questions/Q003.md) is resolved. [C037](research/claims/C037.md) proves the numerical characterization on all finite pairs, including open terms and capturing contexts. A degree occurs exactly when it contains a set F computing 0′ which is the projection of an F-computable difference of two sets enumerable in 0″. This includes degrees incomparable with 0″. The same spectrum occurs for primitive recursive, decidable and c.e. choices of X.
+
+[Paper](output/pdf/hits.pdf) · [LaTeX](paper/hits.tex) · [Adaptive statements](verification/TLCA18.lean#L438) · [Review](reviews/hits.md) · [Replay](results/hits.json) · [Public integration and exact main SHA](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/89)
+
+The [proof revision](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/7cf14b06d327c78af4ca11337ed4e9e2a32b1f64) passed 1,953 exact axiom checks. Lean and Nanoda checked 7,768 declarations. Codex TLCA-18-hits releases [A014](research/approaches/A014.md), [A023](research/approaches/A023.md) and the combined publication on integration. The program and coloring workers released their paths. The unfinished filter draft is preserved in the colors worktree. The checked replacement is [HitSplit](verification/HitSplit.lean). Xuyang Peng gets credit for the five original finite tree theorems.
+
+**Open follow-ups.** The [unique witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/79) and [bounded witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/82) are independent refinements. [Q002](research/questions/Q002.md) concerns a different token construction. No proof or publication depends on these questions.
+
+## Previous integrations
 
 [6045ebf](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/6045ebfbd1237e348f53d5361fbc48e61bae38df) integrated C036. Anonymous downloads of all 18 PDFs and sources matched. The [review](reviews/mixed.md) records the reservations about the earlier drafts and the final revisions.
 
-[C036](research/claims/C036.md) proves a necessary condition for the remaining degrees. Disagreement F is a projection of a difference over 0″ that F decides. This holds for every enumerable parameter. At [d901910](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/d901910cecaedd874d20a1c0b979037137c89149) all 1,816 axiom comparisons passed. Both kernels checked 7,581 declarations.
+[C036](research/claims/C036.md) proves necessity for every degree. Disagreement F is a projection of a difference over 0″ that F decides. This holds for every enumerable parameter. At [d901910](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/d901910cecaedd874d20a1c0b979037137c89149) all 1,816 axiom comparisons passed. Both kernels checked 7,581 declarations.
 
-[Paper](output/pdf/mixed.pdf) · [LaTeX](paper/mixed.tex) · [Adaptive statement](verification/TLCA18.lean#L423) · [Review](reviews/mixed.md) · [Replay](results/mixed.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85)
+[Paper](output/pdf/mixed.pdf) · [LaTeX](paper/mixed.tex) · [Adaptive statement](verification/TLCA18.lean#L425) · [Review](reviews/mixed.md) · [Replay](results/mixed.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85)
 
-[Q003](research/questions/Q003.md) remains open for degrees incomparable with 0″ that satisfy this condition and have no difference representative. Codex TLCA-18-mixed releases [A022](research/approaches/A022.md) on integration. The [stage example](notes/2026-12-13-stage-cost.md) concerns the supplied enumerations only.
-
-## Previous integrations
+At that point Q003 was open in the incomparable case. Codex TLCA-18-mixed released [A022](research/approaches/A022.md) on integration. The [stage example](notes/2026-12-13-stage-cost.md) concerns the supplied enumerations only.
 
 [11f77aa](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/11f77aafceaebf42a9cdd3bc1523b7747248845c) integrated C035 and the historical inventory. Both public checks passed.
 
 [C035](research/claims/C035.md) classifies the lower cone of 0″. Every degree from 0′ to 0″ occurs, including both endpoints. More generally each degree computing 0′ and represented by a difference of two sets enumerable in 0″ occurs. At [1043423](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/10434232b1dd799a89e9cc441d4edebbd6e1edfe) all 1,774 axiom checks passed. Both kernels verified 7,517 declarations. Together with C034 this classifies every degree comparable with 0″.
 
-[Paper](output/pdf/tags.pdf) · [LaTeX](paper/tags.tex) · [Adaptive statements](verification/TLCA18.lean#L354) · [Review](reviews/tags.md) · [Replay](results/tags.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/81)
+[Paper](output/pdf/tags.pdf) · [LaTeX](paper/tags.tex) · [Adaptive statements](verification/TLCA18.lean#L356) · [Review](reviews/tags.md) · [Replay](results/tags.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/81)
 
 Codex TLCA-18-tags released [A021](research/approaches/A021.md) and Codex TLCA-18-inventory released its [inventory](reviews/local-inventory.md). All three historical Lean files and nine journal variants remain in their original worktrees. The inventory includes the local delayed clock repair. It is outside the published proof.
 
@@ -26,7 +32,7 @@ Codex TLCA-18-tags released [A021](research/approaches/A021.md) and Codex TLCA-1
 
 [C034](research/claims/C034.md) proves an exact classification of the degrees computing 0″. They occur for decidable X precisely when they are 2-REA relative to 0″. The proof gives a primitive recursive realization. At [0cbe141](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/0cbe141ca01f3207a39e2e40e65f0a167b8e7f79) the 1,647 axiom checks passed. Both kernels verified 7,325 declarations.
 
-[Paper](output/pdf/cone.pdf) · [LaTeX](paper/cone.tex) · [Adaptive statements](verification/TLCA18.lean#L318) · [Review](reviews/cone.md) · [Replay](results/cone.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/76)
+[Paper](output/pdf/cone.pdf) · [LaTeX](paper/cone.tex) · [Adaptive statements](verification/TLCA18.lean#L320) · [Review](reviews/cone.md) · [Replay](results/cone.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/76)
 
 Codex TLCA-18-series released [A020](research/approaches/A020.md). The data and simulation workers released their paths.
 
@@ -38,19 +44,19 @@ The first journal edition is [0768c99](https://github.com/mhenglein/TLCA-18-tree
 
 [C031](research/claims/C031.md) gives a necessary condition by projecting disagreement on pairs without a weak head reduct. [C032](research/claims/C032.md) excludes one degree strictly between 0″ and 0‴ even for c.e. parameters. Thus the two outer bounds do not suffice. The proof at [fde7f86](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fde7f862928ac19a1add2e0fae9e87e35dbf7f94) passed all 1,445 axiom checks. Lean and Nanoda accepted 7,023 declarations.
 
-[Paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Adaptive statements](verification/TLCA18.lean#L247) · [Review](reviews/projection.md) · [Replay](results/projection.json) · [Integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/70)
+[Paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Adaptive statements](verification/TLCA18.lean#L249) · [Review](reviews/projection.md) · [Replay](results/projection.json) · [Integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/70)
 
-[The full spectrum](research/questions/Q003.md) is open. [C029](research/claims/C029.md) gives the least and greatest degrees, 0′ and the fourth jump. [C030](research/claims/C030.md) realizes every degree enumerable in and computing 0′. This includes two incomparable examples between the first two jumps. The full proof on [b93c1be](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b93c1be31bacfb1431916c5c6ef7b7f5688da816) passed 1,294 exact axiom checks and both kernels accepted 6,774 declarations.
+The full spectrum was then open. [C029](research/claims/C029.md) gives the least and greatest degrees, 0′ and the fourth jump. [C030](research/claims/C030.md) realizes every degree enumerable in and computing 0′. This includes two incomparable examples between the first two jumps. The full proof on [b93c1be](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b93c1be31bacfb1431916c5c6ef7b7f5688da816) passed 1,294 exact axiom checks and both kernels accepted 6,774 declarations.
 
-[Paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Adaptive statements](verification/TLCA18.lean#L192) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json) · [Public integration and hashes](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/67)
+[Paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Adaptive statements](verification/TLCA18.lean#L194) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json) · [Public integration and hashes](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/67)
 
-Codex TLCA-18-exclusion and TLCA-18-dark released A016 and A017 and their review paths. The same integrator retains [A014](research/approaches/A014.md) and [issue 61](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/61). The [single surviving witness](notes/2026-12-13-projections.md) addresses the numerical question. A realization by a fixed X requires a separate proof. [Q002](research/questions/Q002.md) remains independent.
+Codex TLCA-18-exclusion and TLCA-18-dark released A016 and A017 and their review paths. The same integrator then retained [A014](research/approaches/A014.md) and [issue 61](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/61). The [single surviving witness](notes/2026-12-13-projections.md) addresses the numerical question. The later C034 provided a realization for this cone. [Q002](research/questions/Q002.md) remains independent.
 
 ## Earlier results on 13 December 2026
 
 **Yes for Turing degrees.** [Q001](research/questions/Q001.md) is resolved. For every Σ₃ set S computing 0″, [C028](research/claims/C028.md) constructs a primitive recursive parameter whose full equality problem has the Turing degree of S. [C026](research/claims/C026.md) supplies adaptive machines and jumps. [C027](research/claims/C027.md) gives the relativized finite-injury proof. Two parameters give incomparable degrees strictly between 0″ and 0‴. This concerns item 4 of Peng’s five representations.
 
-[Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L170) · [Reviews](reviews/turing.md) · [Combined replay](results/turing.json)
+[Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L172) · [Reviews](reviews/turing.md) · [Combined replay](results/turing.json)
 
 The clean proof revision 116bc17 passed 1,205 exact axiom checks and both kernels accepted 6,638 declarations. At that revision [all twelve papers](paper/README.md) had editable sources and matching PDFs. [Issue 50](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/50) records the public integration and verification. Codex TLCA-18-turing releases all paths under issues 50–60 on integration. The superseded local priority experiment remains separate. See [A013](research/approaches/A013.md).
 
@@ -58,13 +64,13 @@ The clean proof revision 116bc17 passed 1,205 exact axiom checks and both kernel
 
 **Yes for computable many-one degrees.** [C025](research/claims/C025.md) gives a single primitive recursive X whose relative strong-activity agreement on all finite open pairs is strictly between Π₂-complete and Π₃-complete. Both polarities have Π₃ definitions. The comparison with Ω asks a Π₂-complete question. Comparing the same term with Ω I asks its complement.
 
-[Paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L128) · [Review and objections](reviews/degrees.md) · [Replay](results/degrees.json) · [Cleanup](results/retirement.json)
+[Paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L130) · [Review and objections](reviews/degrees.md) · [Replay](results/degrees.json) · [Cleanup](results/retirement.json)
 
 The clean proof revision f76d619 passed 1,066 exact axiom checks. Lean and Nanoda accepted 6,230 declarations. That edition had eleven papers. Codex TLCA-18-degrees releases the paths for issues 42–49 on integration. [Issue 42](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/42) and [issue 46](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/46) record the public revision and readback.
 
 [The revised paper](output/pdf/degrees.pdf) includes both endpoint proofs, a statement of the finite scope and a link to the exact 0″ degree of its middle example. See the [fresh review](reviews/degrees-publication.md) and [venue recommendation](docs/academic-review.md).
 
-**Remaining questions.** The full spectrum is unclassified here. [Q002](research/questions/Q002.md) concerns finite support in the earlier token construction only.
+**At this stage** the full spectrum was unclassified. [Q002](research/questions/Q002.md) concerns finite support in the earlier token construction only.
 
 ## Previous comparison results
 
@@ -124,6 +130,6 @@ All five investigations in [A005](research/approaches/A005.md) are complete for 
 
 ## Numerical completeness in Lean
 
-Codex TLCA-18-indices from 915700d, [A006](research/approaches/A006.md), issues 23–28. [One application](research/claims/C017.md) simplifies the separation test. [C018](research/claims/C018.md) proves Π₃-completeness for deciding indices, computably enumerable parameters and primitive recursive syntax. [C019](research/claims/C019.md) proves Π₂-completeness of return on deciding indices. The [end-to-end theorem](verification/TLCA18.lean#L108) has no program-model or representability hypothesis. It includes open inputs and capture. [Kleene.lean](verification/Kleene.lean#L234) proves equivalence between enumerable single-valued graphs and the closure definition of partial recursive functions.
+Codex TLCA-18-indices from 915700d, [A006](research/approaches/A006.md), issues 23–28. [One application](research/claims/C017.md) simplifies the separation test. [C018](research/claims/C018.md) proves Π₃-completeness for deciding indices, computably enumerable parameters and primitive recursive syntax. [C019](research/claims/C019.md) proves Π₂-completeness of return on deciding indices. The [end-to-end theorem](verification/TLCA18.lean#L110) has no program-model or representability hypothesis. It includes open inputs and capture. [Kleene.lean](verification/Kleene.lean#L234) proves equivalence between enumerable single-valued graphs and the closure definition of partial recursive functions.
 
 The [paper](output/pdf/indices.pdf), [review](reviews/indices.md) and [clean replay](results/indices.json) describe the verified scope at 5ce355d. The single-search proof replaced the unfinished stack interpreter. That draft is excluded. No priority claim. All paths for issues 23–28 release at integration. [Issue 23](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/23) records the final main revision and remote checks.

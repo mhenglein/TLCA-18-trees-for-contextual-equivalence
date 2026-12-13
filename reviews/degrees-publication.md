@@ -21,4 +21,4 @@ The same reader rechecked the changes at 5a2c4df and cleared the substantive obj
 
 ## Separate formal reading
 
-The [formal reader](turing.md) checked the earlier chain, all finite open inputs, the two higher-level matrices, and the new [manyOneContrast](../verification/TLCA18.lean#L143) against the original setting, independently of the paper reader. The oracle interpretation at 0″ now has a Lean proof. The claim of strict *Turing* inequalities uses a different X and a [different theorem](../verification/TLCA18.lean#L169). No unresolved mathematical objection was reported. See the [combined replay](../results/turing.json).
+The [formal reader](turing.md) checked the earlier chain, all finite open inputs, the two higher-level matrices, and the new [manyOneContrast](../verification/TLCA18.lean#L146) against the original setting, independently of the paper reader. The oracle interpretation at 0″ now has a Lean proof. The claim of strict *Turing* inequalities uses a different X and a [different theorem](../verification/TLCA18.lean#L172). No unresolved mathematical objection was reported. See the [combined replay](../results/turing.json).

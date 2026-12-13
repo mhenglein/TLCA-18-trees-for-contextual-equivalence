@@ -6,40 +6,24 @@
 
 ## Which Turing degrees can decidable X realize?
 
-**We have an exact answer for every degree comparable with 0″.** The comparison uses all finite pairs, including open terms. A primitive recursive X suffices in each positive case.
+**The full classification is now proved in Lean.** For the fourth observation, X specifies which arguments are allowed. The decision problem asks whether two finite terms give the same observation in every context. Free names may be captured. A Turing degree measures how hard this decision is when a computation can ask adaptive yes or no questions.
 
-- **At or below 0″**, exactly the degrees at or above 0′ occur. More generally, every degree computing 0′ and containing a difference of two sets enumerable in 0″ occurs.
-- **At or above 0″**, a degree occurs exactly when it has a representative F enumerable in a set G with 0″ ≤ₜ G ≤ₜ F and G enumerable in 0″. These are the 2-REA degrees relative to 0″.
+[Read the classification](output/pdf/hits.pdf) · [LaTeX](paper/hits.tex) · [Lean theorem](verification/TLCA18.lean#L461) · [Proof guide](research/claims/C037.md) · [Review](reviews/hits.md) · [Replay](results/hits.json)
 
-[Read the classification below 0″](output/pdf/tags.pdf) · [LaTeX](paper/tags.tex) · [Lean](verification/TLCA18.lean#L354) · [Review](reviews/tags.md) · [Replay](results/tags.json)
+A degree occurs exactly when it contains a set F with these three properties.
 
-[Read the classification above 0″](output/pdf/cone.pdf) · [LaTeX](paper/cone.tex) · [Lean](verification/TLCA18.lean#L332) · [Review](reviews/cone.md) · [Replay](results/cone.json)
+1. F computes the halting problem 0′.
+2. F decides a relation U that is a difference of two sets enumerable using 0″, the halting problem relative to 0′.
+3. F(i) holds exactly when some j satisfies U(i,j).
 
-**The minimum is 0′ and the maximum is the fourth jump.** Every degree enumerable in and computing 0′ occurs. These include two incomparable degrees strictly between 0′ and 0″. One pair of closed programs per halting question gives the same lower bound for every X, even without decidability.
+This includes degrees incomparable with 0″. We can choose X primitive recursive. Allowing any computably enumerable X gives the same spectrum. The proof repeats witnesses so that every infinite enumerable test of positions sees every witness. This avoids having to decide whether a test is finite.
 
-[Read the spectrum paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](verification/TLCA18.lean#L192) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json)
+### Consequences and earlier results
 
-**Some degrees strictly between 0″ and 0‴ occur, and others cannot occur.** We construct an omitted degree even for enumerable X. The key restriction is on pairs without a weak head form. On those pairs disagreement is a difference of two sets enumerable in 0″. The full problem can decide that restricted comparison.
-
-[Read the exclusion paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Lean](verification/TLCA18.lean#L247) · [Review](reviews/projection.md) · [Replay](results/projection.json)
-
-The numerical proof rewrites the necessary condition above 0″ using two successive enumerations. It gives at most one differing cell per row in the construction.
-
-[Read the two-enumeration paper](output/pdf/enumerations.pdf) · [LaTeX](paper/enumerations.tex) · [Lean](verification/TLCA18.lean#L290) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json)
-
-**The remaining question concerns degrees incomparable with 0″.** Any such degree that occurs must compute 0′ and bound another occurring degree incomparable with 0″ that contains a difference as above. The two degrees may coincide. The [new necessary condition](research/claims/C036.md) writes disagreement as the projection of a difference that disagreement itself can decide. We do not know if this suffices. [Exact question and plan](research/questions/Q003.md)
-
-[Read the new projection paper](output/pdf/mixed.pdf) · [LaTeX](paper/mixed.tex) · [Lean](verification/TLCA18.lean#L423) · [Review](reviews/mixed.md) · [Replay](results/mixed.json)
-
-## Earlier comparison results
-
-**Many-one reductions.** One fixed primitive recursive set X of allowed arguments puts contextual equality strictly between Π₂-complete and Π₃-complete problems on **all finite term pairs**, including open terms. Comparing a closed program against two different constants asks opposite questions. With adaptive queries this example has Turing degree exactly 0″.
-
-[Read the many-one paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L128) · [Reviews](reviews/degrees-publication.md) · [Review package](docs/academic-review.md)
-
-**Turing reductions.** Can a decidable X give a strict gap between 0″ and 0‴? **Yes.** Two choices even give incomparable degrees in this interval. For every Σ₃ set S computing 0″, one primitive recursive X gives the full equality problem the Turing degree of S. The full spectrum remains unclassified here.
-
-[Read the Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L170) · [Reviews](reviews/turing.md) · [Clean replay for both papers](results/turing.json)
+- At or below 0″, exactly the degrees from 0′ to 0″ occur. Above 0″, exactly the [relative 2-REA degrees](research/claims/C034.md) occur. The maximum is the fourth jump.
+- Strictly between 0″ and 0‴ there are [two incomparable examples](output/pdf/turing.pdf) and [a degree that cannot occur](output/pdf/projection.pdf).
+- With [many-one reductions](output/pdf/degrees.pdf), one fixed primitive recursive X puts equality strictly between Π₂-complete and Π₃-complete problems on all finite pairs. This example has Turing degree 0″. See the [review package](docs/academic-review.md).
+- Older articles describe the remaining questions at their dates. [C036](research/claims/C036.md) proves necessity and [C037](research/claims/C037.md) proves sufficiency. The separate [finite witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/82) stays open.
 
 ## Check the result
 
@@ -49,31 +33,32 @@ With Git, Python 3.11+ and [Lean 4.36.0](verification/lean-toolchain) on PATH, r
 python3 scripts/check_formal.py
 ```
 
-This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom sets](verification/axioms.json) and replays the export with Lean and Nanoda. See [clean reproduction](docs/reproduction.md). Build all PDFs with `python3 paper/build_tex.py` and [Tectonic](paper/README.md).
+This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom sets](verification/axioms.json) and replays the export with Lean and Nanoda. See [clean reproduction](docs/reproduction.md). Build the classification paper with `python3 paper/build_tex.py hits` or all PDFs with `python3 paper/build_tex.py` and [Tectonic](paper/README.md).
 
 ## Papers and sources
 
-| Read the PDF | Edit | Claims |
-| --- | --- | --- |
-| [Projecting contextual disagreement from pairs with a divergent term](output/pdf/mixed.pdf) | [LaTeX](paper/mixed.tex) | [C036](research/claims/C036.md) |
-| [The degrees of relative strong activity below the second jump](output/pdf/tags.pdf) | [LaTeX](paper/tags.tex) | [C035](research/claims/C035.md) |
-| [The Turing degrees of relative strong activity above the second jump](output/pdf/cone.pdf) | [LaTeX](paper/cone.tex) | [C034](research/claims/C034.md) |
-| [Two relative enumerations for contextual disagreement](output/pdf/enumerations.pdf) | [LaTeX](paper/enumerations.tex) | [C033](research/claims/C033.md) |
-| [An excluded Turing degree for contextual equality under relative strong activity](output/pdf/projection.pdf) | [LaTeX](paper/projection.tex) | [C031](research/claims/C031.md)–[C032](research/claims/C032.md) |
-| [Sharp bounds and first-jump degrees for relative strong activity](output/pdf/spectrum.pdf) | [LaTeX](paper/spectrum.tex) | [C029](research/claims/C029.md)–[C030](research/claims/C030.md) |
-| [An intermediate many-one degree for contextual equality](output/pdf/degrees.pdf) | [LaTeX](paper/degrees.tex) | [C025](research/claims/C025.md) |
-| [Intermediate Turing degrees for contextual equality](output/pdf/turing.pdf) | [LaTeX](paper/turing.tex) | [C026](research/claims/C026.md)–[C028](research/claims/C028.md) |
-| [The complexity of comparing lambda trees](output/pdf/trees.pdf) | [LaTeX](paper/trees.tex) | [C020–C024](research/claims/C020.md) |
-| [Two fixed tests for relative strong activity](output/pdf/two-tests.pdf) | [LaTeX](paper/two-tests.tex) | [C003–C006](research/claims/C003.md) |
-| [Which sets recover β-conversion?](output/pdf/classification.pdf) | [LaTeX](paper/classification.tex) | [C007–C009](research/claims/C007.md) |
-| [The complexity of recovering β-conversion](output/pdf/boundaries.pdf) | [LaTeX](paper/boundaries.tex) | [C010–C011](research/claims/C010.md) |
-| [When is one replacement enough?](output/pdf/sites.pdf) | [LaTeX](paper/sites.tex) | [C012](research/claims/C012.md) |
-| [Which lambda theories are representable?](output/pdf/representation.pdf) | [LaTeX](paper/representation.tex) | [C013](research/claims/C013.md) |
-| [A lower bound for every reduct](output/pdf/unification.pdf) | [LaTeX](paper/unification.tex) | [C014](research/claims/C014.md) |
-| [A closed term for the diagonal search](output/pdf/realizer.pdf) | [LaTeX](paper/realizer.tex) | [C015](research/claims/C015.md) |
-| [Closed programs for both directions](output/pdf/effective.pdf) | [LaTeX](paper/effective.tex) | [C016](research/claims/C016.md) |
-| [Which programs recover β-conversion?](output/pdf/indices.pdf) | [LaTeX](paper/indices.tex) | [C017–C019](research/claims/C017.md) |
+| Read the PDF | Edit | Claims | Evidence |
+| --- | --- | --- | --- |
+| [The Turing degrees of contextual equality for relative strong activity](output/pdf/hits.pdf) | [LaTeX](paper/hits.tex) | [C037](research/claims/C037.md) | [Lean](verification/TLCA18.lean#L461) · [Review](reviews/hits.md) · [Replay](results/hits.json) |
+| [Projecting contextual disagreement from pairs with a divergent term](output/pdf/mixed.pdf) | [LaTeX](paper/mixed.tex) | [C036](research/claims/C036.md) | [Lean](verification/TLCA18.lean#L425) · [Review](reviews/mixed.md) · [Replay](results/mixed.json) |
+| [The degrees of relative strong activity below the second jump](output/pdf/tags.pdf) | [LaTeX](paper/tags.tex) | [C035](research/claims/C035.md) | [Lean](verification/TLCA18.lean#L356) · [Review](reviews/tags.md) · [Replay](results/tags.json) |
+| [The Turing degrees of relative strong activity above the second jump](output/pdf/cone.pdf) | [LaTeX](paper/cone.tex) | [C034](research/claims/C034.md) | [Lean](verification/TLCA18.lean#L334) · [Review](reviews/cone.md) · [Replay](results/cone.json) |
+| [Two relative enumerations for contextual disagreement](output/pdf/enumerations.pdf) | [LaTeX](paper/enumerations.tex) | [C033](research/claims/C033.md) | [Lean](verification/TLCA18.lean#L292) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json) |
+| [An excluded Turing degree for contextual equality under relative strong activity](output/pdf/projection.pdf) | [LaTeX](paper/projection.tex) | [C031](research/claims/C031.md)–[C032](research/claims/C032.md) | [Lean](verification/TLCA18.lean#L249) · [Review](reviews/projection.md) · [Replay](results/projection.json) |
+| [Sharp bounds and first-jump degrees for relative strong activity](output/pdf/spectrum.pdf) | [LaTeX](paper/spectrum.tex) | [C029](research/claims/C029.md)–[C030](research/claims/C030.md) | [Lean](verification/TLCA18.lean#L194) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json) |
+| [An intermediate many-one degree for contextual equality](output/pdf/degrees.pdf) | [LaTeX](paper/degrees.tex) | [C025](research/claims/C025.md) | [Lean](verification/TLCA18.lean#L130) · [Review](reviews/degrees-publication.md) · [Replay](results/degrees.json) |
+| [Intermediate Turing degrees for contextual equality](output/pdf/turing.pdf) | [LaTeX](paper/turing.tex) | [C026](research/claims/C026.md)–[C028](research/claims/C028.md) | [Lean](verification/TLCA18.lean#L172) · [Review](reviews/turing.md) · [Replay](results/turing.json) |
+| [The complexity of comparing lambda trees](output/pdf/trees.pdf) | [LaTeX](paper/trees.tex) | [C020–C024](research/claims/C020.md) | [Lean](verification/Comparison.lean#L12) · [Review](reviews/trees.md) · [Replay](results/ber.json) |
+| [Two fixed tests for relative strong activity](output/pdf/two-tests.pdf) | [LaTeX](paper/two-tests.tex) | [C003–C006](research/claims/C003.md) | [Lean](verification/Universal.lean) · [Review](reviews/universal.md) · [Replay](results/universal.json) |
+| [Which sets recover β-conversion?](output/pdf/classification.pdf) | [LaTeX](paper/classification.tex) | [C007–C009](research/claims/C007.md) | [Lean](verification/TLCA18.lean#L87) · [Review](reviews/classification.md) · [Replay](results/classification.json) |
+| [The complexity of recovering β-conversion](output/pdf/boundaries.pdf) | [LaTeX](paper/boundaries.tex) | [C010–C011](research/claims/C010.md) | [Lean](verification/Complexity.lean) · [Review](reviews/boundaries.md) · [Replay](results/boundaries.json) |
+| [When is one replacement enough?](output/pdf/sites.pdf) | [LaTeX](paper/sites.tex) | [C012](research/claims/C012.md) | [Lean](verification/Branches.lean#L248) · [Review](reviews/sites.md) · [Replay](results/sites.json) |
+| [Which lambda theories are representable?](output/pdf/representation.pdf) | [LaTeX](paper/representation.tex) | [C013](research/claims/C013.md) | [Lean](verification/Representation.lean#L116) · [Review](reviews/representation.md) · [Replay](results/representation.json) |
+| [A lower bound for every reduct](output/pdf/unification.pdf) | [LaTeX](paper/unification.tex) | [C014](research/claims/C014.md) | [Lean](verification/ConsequencesX.lean#L121) · [Review](reviews/unify.md) · [Replay](results/unification.json) |
+| [A closed term for the diagonal search](output/pdf/realizer.pdf) | [LaTeX](paper/realizer.tex) | [C015](research/claims/C015.md) | [Lean](verification/UnboundedSearch.lean#L144) · [Review](reviews/realizer.md) · [Replay](results/realizer.json) |
+| [Closed programs for both directions](output/pdf/effective.pdf) | [LaTeX](paper/effective.tex) | [C016](research/claims/C016.md) | [Lean](verification/Effective.lean#L112) · [Review](reviews/effective.md) · [Replay](results/effective.json) |
+| [Which programs recover β-conversion?](output/pdf/indices.pdf) | [LaTeX](paper/indices.tex) | [C017–C019](research/claims/C017.md) | [Lean](verification/TLCA18.lean#L110) · [Review](reviews/indices.md) · [Replay](results/indices.json) |
 
-[Examples and earlier results](docs/guide.md) · [Sources](sources/README.md) · [Claim index](research/INDEX.md) · [State](STATE.md) · [PDF checks](results/papers.json)
+[How the classification developed](research/questions/Q003.md) · [Examples and earlier results](docs/guide.md) · [Sources](sources/README.md) · [Claim index](research/INDEX.md) · [State](STATE.md) · [PDF checks](results/papers.json)
 
 AI-assisted research using the [frontier research template](https://github.com/mhenglein/frontier-research-template). Credit Peng for the original solution.

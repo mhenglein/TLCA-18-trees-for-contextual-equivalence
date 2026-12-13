@@ -1036,10 +1036,10 @@
     {
       "id": "A014",
       "title": "The full degree spectrum",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A014.md",
-      "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test bounded witnesses for pure projections incomparable with 0″",
+      "owner": "Released",
+      "next_step": "Use C037 for any degree, including those incomparable with 0″",
       "depends_on": [
         "C001",
         "C003",
@@ -1071,7 +1071,11 @@
         "output/pdf/tags.pdf",
         "results/mixed.json",
         "paper/mixed.tex",
-        "output/pdf/mixed.pdf"
+        "output/pdf/mixed.pdf",
+        "verification/TLCA18.lean",
+        "results/hits.json",
+        "paper/hits.tex",
+        "output/pdf/hits.pdf"
       ],
       "reviews": [
         "reviews/spectrum.md",
@@ -1079,16 +1083,17 @@
         "reviews/enumerations.md",
         "reviews/cone.md",
         "reviews/tags.md",
-        "reviews/mixed.md"
+        "reviews/mixed.md",
+        "reviews/hits.md"
       ]
     },
     {
       "id": "Q003",
       "title": "Which Turing degrees can decidable X realize?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q003.md",
-      "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test bounded witnesses for pure projections incomparable with 0″",
+      "owner": "Released",
+      "next_step": "Use C037 for any degree, including those incomparable with 0″",
       "depends_on": [
         "A014",
         "C029",
@@ -1098,7 +1103,8 @@
         "C033",
         "C034",
         "C035",
-        "C036"
+        "C036",
+        "C037"
       ],
       "evidence": [
         "research/approaches/A014.md",
@@ -1116,9 +1122,15 @@
         "results/mixed.json",
         "paper/mixed.tex",
         "output/pdf/mixed.pdf",
-        "results/papers.json"
+        "results/papers.json",
+        "verification/TLCA18.lean",
+        "results/hits.json",
+        "paper/hits.tex",
+        "output/pdf/hits.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/hits.md"
+      ]
     },
     {
       "id": "A015",
@@ -1150,7 +1162,7 @@
       "status": "established",
       "path": "research/claims/C030.md",
       "owner": "Released",
-      "next_step": "Use in the full spectrum question Q003",
+      "next_step": "See C037 for the full spectrum",
       "depends_on": [
         "A015",
         "C001",
@@ -1178,7 +1190,7 @@
       "status": "established",
       "path": "research/claims/C029.md",
       "owner": "Released",
-      "next_step": "Use in the full spectrum question Q003",
+      "next_step": "See C037 for the full spectrum",
       "depends_on": [
         "A014",
         "C001",
@@ -1302,7 +1314,7 @@
       "status": "established",
       "path": "research/claims/C031.md",
       "owner": "Released",
-      "next_step": "Use the condition to test degrees in Q003",
+      "next_step": "See C037 for the full spectrum",
       "depends_on": [
         "A016",
         "C001",
@@ -1428,7 +1440,7 @@
       "status": "established",
       "path": "research/claims/C034.md",
       "owner": "Released",
-      "next_step": "Use with C035 in the full spectrum question",
+      "next_step": "See C037 for the full spectrum",
       "depends_on": [
         "A020",
         "C026",
@@ -1504,7 +1516,7 @@
       "status": "established",
       "path": "research/claims/C035.md",
       "owner": "Released",
-      "next_step": "Classify degrees incomparable with 0″ that lack a difference representative",
+      "next_step": "See C037 for the full spectrum",
       "depends_on": [
         "A021",
         "C026",
@@ -1573,7 +1585,7 @@
       "status": "established",
       "path": "research/claims/C036.md",
       "owner": "Released",
-      "next_step": "Test bounded witnesses for pure projections incomparable with 0″",
+      "next_step": "See C037 for the full spectrum",
       "depends_on": [
         "A022",
         "C026",
@@ -1601,10 +1613,10 @@
     {
       "id": "A023",
       "title": "Spread each witness over all infinite enumerable tests",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A023.md",
-      "owner": "Codex TLCA-18-hits",
-      "next_step": "Check the assembled theorem by independent readings and a clean replay",
+      "owner": "Released",
+      "next_step": "Use C037 for any degree, including those incomparable with 0″",
       "depends_on": [
         "A014",
         "C026",
@@ -1629,9 +1641,56 @@
         "verification/HitColor.lean",
         "verification/HitSplit.lean",
         "verification/HitResult.lean",
-        "verification/TLCA18.lean"
+        "verification/TLCA18.lean",
+        "results/hits.json",
+        "paper/hits.tex",
+        "output/pdf/hits.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/hits.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "The complete Turing degree spectrum",
+      "status": "established",
+      "path": "research/claims/C037.md",
+      "owner": "Released",
+      "next_step": "Keep bounded or unique witnesses as separate questions",
+      "depends_on": [
+        "A023",
+        "C026",
+        "C032",
+        "C034",
+        "C035",
+        "C036"
+      ],
+      "evidence": [
+        "verification/HitData.lean",
+        "verification/RibbonData.lean",
+        "verification/HitSupply.lean",
+        "verification/HitFrame.lean",
+        "verification/HitTwin.lean",
+        "verification/HitExposure.lean",
+        "verification/HitStable.lean",
+        "verification/HitShows.lean",
+        "verification/HitTrack.lean",
+        "verification/HitVisible.lean",
+        "verification/HitCompare.lean",
+        "verification/HitExamples.lean",
+        "verification/HitColor.lean",
+        "verification/HitSplit.lean",
+        "verification/HitResult.lean",
+        "verification/TLCA18.lean",
+        "results/hits.json",
+        "paper/hits.tex",
+        "output/pdf/hits.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/hits.md"
+      ]
     }
   ]
 }

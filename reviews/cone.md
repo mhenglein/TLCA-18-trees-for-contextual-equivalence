@@ -23,7 +23,7 @@ On a second paper-only reading, the reader explicitly withdrew the pulse objecti
 
 ## Independent formal reading
 
-The formal reader found no blocking defect. They checked the representative, complement and both adaptive directions of [the statements](../verification/TLCA18.lean#L318). Necessity chooses disagreement. The converse starts with an arbitrary representative satisfying the two relative enumerations. The many-one target is disagreement. The closed pair is visible in the witness. The degree equivalence is for all pairs.
+The formal reader found no blocking defect. They checked the representative, complement and both adaptive directions of [the statements](../verification/TLCA18.lean#L320). Necessity chooses disagreement. The converse starts with an arbitrary representative satisfying the two relative enumerations. The many-one target is disagreement. The closed pair is visible in the witness. The degree equivalence is for all pairs.
 
 The reader traced the primitive recursive supply, full beta and clock preservation, captured variables in both simulation and syntactic frames, unrestricted path extraction, finite refinement, and the per-context eventual parity test. They checked prefix bounds, position zero and nonunique surviving candidates. They found no hidden oracle in X or additional axiom. Their editorial requests were to retain Peng's credit, distinguish degree and representative, cite the projection result and keep the 0″ hypothesis explicit. Those distinctions occur in the abstract, first theorem and discussion of dependencies.
 

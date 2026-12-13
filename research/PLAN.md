@@ -89,3 +89,7 @@ For [Q003](questions/Q003.md), first test [issue 85](https://github.com/mhenglei
 [C036](claims/C036.md) proves the pure projection in [A022](approaches/A022.md). Next separate the selection problem from the cost of deciding arbitrary comparisons. Test whether the method of C035 can control replacements of whole sequences as in C034. Require an oracle procedure valid when F does not compute 0″. A result for finite rows alone would leave the necessity of the bound open.
 
 [A023](approaches/A023.md) tests a different route. Spread each witness over every infinite enumerable test by a coloring computable in 0′. Prove that every distinguishing test on a finite path is the intersection of a row with such a test. Include finite and empty tests in the oracle algorithm. This could eliminate the need to bound witness positions.
+
+## Complete classification
+
+[C037](claims/C037.md) completes [A023](approaches/A023.md) and [A014](approaches/A014.md). The full numerical condition is necessary and sufficient. The [two adaptive reductions](../verification/TLCA18.lean#L446) use the same primitive recursive parameter. [Q003](questions/Q003.md) is answered. Keep the possible strengthening to bounded or unique witnesses separate. It is unnecessary for this proof. Maintain editable LaTeX, matching archived sources and PDFs with every paper update under the [publication standard](../AGENTS.md#publication-standard-for-every-manuscript-and-revision).

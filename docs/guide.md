@@ -17,7 +17,7 @@ Fix an observation and compare two input terms. The level counts alternating blo
 
 The last result covers every computably enumerable X of normal forms containing I. Every computably enumerable X has the Π₄ upper bound. The levels hold for the corresponding [response tree equalities](../verification/Comparison.lean#L12) by Peng's theorem. Literal Berarducci equality and top agreement can differ on the same pair. [Endrullis, Hendriks and Bakhshi](https://arxiv.org/pdf/1207.0158#page=34) gave the earlier bounds for literal trees. No publication priority is claimed.
 
-[Reading a label](../research/claims/C023.md) is a separate question. Lean proves the two reductions to finding differing labels. The oracle algorithms and the use of Post's theorem are ordinary mathematics. [Which parameters recover β-conversion](../research/claims/C018.md) is also a different decision problem. [C025](../research/claims/C025.md) gives an intermediate many-one degree. [C026](../research/claims/C026.md) verifies that example’s exact Turing degree. [C028](../research/claims/C028.md) realizes two strict intermediate Turing degrees on all pairs. The full range remains open.
+[Reading a label](../research/claims/C023.md) is a separate question. Lean proves the two reductions to finding differing labels. The oracle algorithms and the use of Post's theorem are ordinary mathematics. [Which parameters recover β-conversion](../research/claims/C018.md) is also a different decision problem. [C025](../research/claims/C025.md) gives an intermediate many-one degree. [C026](../research/claims/C026.md) verifies that example’s exact Turing degree. [C028](../research/claims/C028.md) realizes two strict intermediate Turing degrees on all pairs. [C037](../research/claims/C037.md) gives the full range by a numerical criterion.
 
 ## Original question and verification
 
@@ -29,7 +29,7 @@ Take Ω, the term that repeats its own beta step. Both Ω and Ω I fail weak hea
 
 ## Follow-up · How much can one choice of X detect?
 
-[Four-page paper](../output/pdf/two-tests.pdf) · [Proofs in Lean](../verification/Universal.lean) · [Lower bound](../verification/Finite.lean) · [Independent checks](../reviews/universal.md) · [Rebuild the PDF](../paper/README.md)
+[Paper](../output/pdf/two-tests.pdf) · [Proofs in Lean](../verification/Universal.lean) · [Lower bound](../verification/Finite.lean) · [Independent checks](../reviews/universal.md) · [Rebuild the PDF](../paper/README.md)
 
 Let I = λx.x. The term I I reduces to I. Comparing two equal copies identifies them. Comparing a frozen syntax code with the term separates them. Each comparison uses one fixed, decidable set of closed terms in Peng’s relative activity trees.
 
@@ -44,7 +44,7 @@ The [fixed-test replay](../results/universal.json) checked 125 exact axiom sets 
 
 ## Exactly which sets X recover beta conversion?
 
-[Four-page paper](../output/pdf/classification.pdf) · [Theorem in Lean](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/TLCA18.lean#L70) · [Definitions and proof](../verification/Classification.lean) · [Review](../reviews/classification.md) · [Verification](../results/classification.json)
+[Paper](../output/pdf/classification.pdf) · [Theorem in Lean](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/TLCA18.lean#L70) · [Definitions and proof](../verification/Classification.lean) · [Review](../reviews/classification.md) · [Verification](../results/classification.json)
 
 For finite pure terms, including open inputs, relative strong activity gives exactly beta conversion if and only if X meets two conditions.
 
@@ -60,7 +60,7 @@ This follow-up uses Peng's framework. See [related work](../sources/README.md#cl
 
 ## How hard is recovery?
 
-[Index paper](../output/pdf/indices.pdf) · [End-to-end Lean theorem](../verification/TLCA18.lean#L108) · [Proof guide](../research/claims/C018.md) · [Review](../reviews/indices.md) · [Clean replay](../results/indices.json)
+[Index paper](../output/pdf/indices.pdf) · [End-to-end Lean theorem](../verification/TLCA18.lean#L110) · [Proof guide](../research/claims/C018.md) · [Review](../reviews/indices.md) · [Clean replay](../results/indices.json)
 
 The set of all terms (0 A) A, with 0 a free variable, recovers beta conversion. Its test makes [one literal comparison](../research/claims/C010.md) of two subtrees. A bottom-up finite state recognizer cannot work.
 
@@ -72,26 +72,26 @@ Under return, [one application](../research/claims/C017.md) suffices to test sep
 
 ## When is one replacement enough?
 
-[Three-page paper](../output/pdf/sites.pdf) · [Proof](../research/claims/C012.md) · [Finite thresholds](../verification/Branches.lean#L248) · [Unbounded example](../verification/Hierarchy.lean#L240) · [Review](../reviews/sites.md) · [Replay](../results/sites.json)
+[Paper](../output/pdf/sites.pdf) · [Proof](../research/claims/C012.md) · [Finite thresholds](../verification/Branches.lean#L248) · [Unbounded example](../verification/Hierarchy.lean#L240) · [Review](../reviews/sites.md) · [Replay](../results/sites.json)
 
 One site suffices in terms that can reach X. In actual members, every positive threshold occurs. One decidable X has no uniform finite bound. The [later Lean proof](../verification/UnboundedSearch.lean#L140) supplies the numerical representative used in the paper.
 
 ## Which other equalities can X represent?
 
-[Four-page paper](../output/pdf/representation.pdf) · [Criterion](../research/claims/C013.md) · [Obstructions](../verification/Obstructions.lean) · [Program transformations](../verification/Representation.lean#L116) · [Review](../reviews/representation.md) · [Replay](../results/representation.json)
+[Paper](../output/pdf/representation.pdf) · [Criterion](../research/claims/C013.md) · [Obstructions](../verification/Obstructions.lean) · [Program transformations](../verification/Representation.lean#L116) · [Review](../reviews/representation.md) · [Replay](../results/representation.json)
 
 No X gives beta-eta conversion, Böhm-tree equality or Lévy–Longo-tree equality by relative strong activity. The criterion for a beta-extending congruence uses a subset of its classes and a decision procedure on finite reduction graphs.
 
-The [two-page addendum](../output/pdf/effective.pdf) proves the [same equivalence for closed lambda programs](../research/claims/C016.md). [Lean](../verification/Effective.lean#L112) checks the program witnesses in both directions. The [review](../reviews/effective.md) distinguishes this result from the ordinary interpretation of decidability.
+The [technical addendum](../output/pdf/effective.pdf) proves the [same equivalence for closed lambda programs](../research/claims/C016.md). [Lean](../verification/Effective.lean#L112) checks the program witnesses in both directions. The [review](../reviews/effective.md) distinguishes this result from the ordinary interpretation of decidability.
 
 ## What must every recovering X contain?
 
-[Two-page paper](../output/pdf/unification.pdf) · [Proof](../research/claims/C014.md) · [Shared simulation](../verification/Simulation.lean#L34) · [Size bound](../verification/ConsequencesX.lean#L121) · [Review](../reviews/unify.md) · [Replay](../results/unification.json)
+[Paper](../output/pdf/unification.pdf) · [Proof](../research/claims/C014.md) · [Shared simulation](../verification/Simulation.lean#L34) · [Size bound](../verification/ConsequencesX.lean#L121) · [Review](../reviews/unify.md) · [Replay](../results/unification.json)
 
 For every n, some member of X has only reducts larger than n, each still containing a redex. One Lean proof now handles the two simulations for the classification and the uniform lower bound.
 
 ## One closed term for two proofs
 
-[Four-page paper](../output/pdf/realizer.pdf) · [Direct construction](../research/claims/C015.md) · [The two theorems together](../verification/UnboundedSearch.lean#L144) · [Review](../reviews/realizer.md) · [Replay](../results/realizer.json)
+[Paper](../output/pdf/realizer.pdf) · [Direct construction](../research/claims/C015.md) · [The two theorems together](../verification/UnboundedSearch.lean#L144) · [Review](../reviews/realizer.md) · [Replay](../results/realizer.json)
 
 The complexity lower bound and the unbounded replacement example both use one numerical search. Lean now proves that a closed lambda term implements that search, including failure on every input with no successful stage.

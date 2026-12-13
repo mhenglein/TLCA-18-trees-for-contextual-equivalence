@@ -14,7 +14,7 @@ The reader also requested the finite item-4 interpretation, the complement step 
 
 ## Formal audit
 
-A separate reader checked the Lean sources at 66518fd against the original, including [the public statements](../verification/TLCA18.lean#L191), both searches, support, the frame parser and the reduction to one halting question in each direction. This was a static review with no builds. The reader found no blocking mismatch. The proof files matched the clean proof revision.
+A separate reader checked the Lean sources at 66518fd against the original, including [the public statements](../verification/TLCA18.lean#L194), both searches, support, the frame parser and the reduction to one halting question in each direction. This was a static review with no builds. The reader found no blocking mismatch. The proof files matched the clean proof revision.
 
 * The lower reduction outputs closed pairs, including success at stage zero. It is independent of X. The input problem permits open terms and named capture. Mutual reduction suffices without assuming stability of X.
 * For enumerable X the third-jump enumeration is for disagreement. The bound on equality uses a fourth jump. A total computable characteristic function suffices, even if its running time has no specified bound.

@@ -58,9 +58,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: See C026–C028 for the verified realization and its limits
 
-- [A014: The full degree spectrum](../research/approaches/A014.md) (active)
-  - Owner: Codex TLCA-18-degrees-all
-  - Next: Test bounded witnesses for pure projections incomparable with 0″
+- [A014: The full degree spectrum](../research/approaches/A014.md) (completed)
+  - Owner: Released
+  - Next: Use C037 for any degree, including those incomparable with 0″
 
 - [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (completed)
   - Owner: Released
@@ -94,9 +94,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use C036 as the necessary condition for incomparable degrees
 
-- [A023: Spread each witness over all infinite enumerable tests](../research/approaches/A023.md) (active)
-  - Owner: Codex TLCA-18-hits
-  - Next: Check the assembled theorem by independent readings and a clean replay
+- [A023: Spread each witness over all infinite enumerable tests](../research/approaches/A023.md) (completed)
+  - Owner: Released
+  - Next: Use C037 for any degree, including those incomparable with 0″
 
 ## Claims
 
@@ -214,15 +214,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C029: Sharp universal bounds for the spectrum](../research/claims/C029.md) (established)
   - Owner: Released
-  - Next: Use in the full spectrum question Q003
+  - Next: See C037 for the full spectrum
 
 - [C030: Realizing degrees enumerable in and computing the first jump](../research/claims/C030.md) (established)
   - Owner: Released
-  - Next: Use in the full spectrum question Q003
+  - Next: See C037 for the full spectrum
 
 - [C031: Projecting disagreement on divergent pairs](../research/claims/C031.md) (established)
   - Owner: Released
-  - Next: Use the condition to test degrees in Q003
+  - Next: See C037 for the full spectrum
 
 - [C032: An omitted degree between the second and third jumps](../research/claims/C032.md) (established)
   - Owner: Released
@@ -234,15 +234,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C034: The spectrum above the second jump](../research/claims/C034.md) (established)
   - Owner: Released
-  - Next: Use with C035 in the full spectrum question
+  - Next: See C037 for the full spectrum
 
 - [C035: The lower cone and realization of differences](../research/claims/C035.md) (established)
   - Owner: Released
-  - Next: Classify degrees incomparable with 0″ that lack a difference representative
+  - Next: See C037 for the full spectrum
 
 - [C036: A projection of disagreement without an extra disjunct](../research/claims/C036.md) (established)
   - Owner: Released
-  - Next: Test bounded witnesses for pure projections incomparable with 0″
+  - Next: See C037 for the full spectrum
+
+- [C037: The complete Turing degree spectrum](../research/claims/C037.md) (established)
+  - Owner: Released
+  - Next: Keep bounded or unique witnesses as separate questions
 
 ## Experiments
 
@@ -258,6 +262,6 @@ No records yet.
   - Owner: Unassigned
   - Next: Test whether two different reduction schedules can require unbounded replacement indices
 
-- [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (open)
-  - Owner: Codex TLCA-18-degrees-all
-  - Next: Test bounded witnesses for pure projections incomparable with 0″
+- [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (resolved)
+  - Owner: Released
+  - Next: Use C037 for any degree, including those incomparable with 0″
