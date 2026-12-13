@@ -84,9 +84,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Keep the two simulation instances covered when guard conditions change
 
-- [C015: A closed term for the numerical search](../research/claims/C015.md) (conjectured)
+- [C015: A closed term for the numerical search](../research/claims/C015.md) (supported)
   - Owner: Codex TLCA-18-realizer
-  - Next: Assemble the bounded tests, prove the negative direction, then replay both applications
+  - Next: Reconstruct independently and check both applications in the combined export
 
 ## Experiments
 

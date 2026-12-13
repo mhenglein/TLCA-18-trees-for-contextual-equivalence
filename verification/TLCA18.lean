@@ -12,7 +12,7 @@ import Diagonal
 import Coding
 import Sites
 import Branches
-import Hierarchy
+import UnboundedSearch
 import Obstructions
 import Basis
 import Representation

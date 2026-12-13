@@ -52,7 +52,9 @@ def verify(root):
     modules = ("Universal", "Simulation", "Finite", "Classification", "ConsequencesX", "Labels",
                "Recognition", "Complexity", "Upper", "Levels", "Diagonal", "Coding",
                "Sites", "Branches", "Hierarchy",
-               "Obstructions", "Basis", "Representation", "TLCA18")
+               "Obstructions", "Basis", "Representation",
+               "Realizer", "DataFolds", "TermFolds", "SearchProgram", "UnboundedSearch",
+               "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

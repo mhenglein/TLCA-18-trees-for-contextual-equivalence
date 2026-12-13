@@ -393,10 +393,10 @@
     {
       "id": "C015",
       "title": "A closed term for the numerical search",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C015.md",
       "owner": "Codex TLCA-18-realizer",
-      "next_step": "Assemble the bounded tests, prove the negative direction, then replay both applications",
+      "next_step": "Reconstruct independently and check both applications in the combined export",
       "depends_on": [
         "C011",
         "C012"
@@ -404,7 +404,10 @@
       "evidence": [
         "verification/Realizer.lean",
         "verification/DataFolds.lean",
-        "verification/TermFolds.lean"
+        "verification/TermFolds.lean",
+        "verification/SearchProgram.lean",
+        "verification/UnboundedSearch.lean",
+        "verification/axioms.json"
       ],
       "reviews": []
     }
