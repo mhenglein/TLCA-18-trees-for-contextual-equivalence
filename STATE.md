@@ -7,3 +7,7 @@
 - The [preliminary route](research/approaches/A001.md) was abandoned before implementation. No original solution or publication priority claimed.
 
 Codex TLCA-18-verification integrated the verification records from base da98e99. The [integration issue](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/5) records the final main SHA, remote checks and path release. No follow-on research assigned.
+
+## Subsequent follow-up
+
+Codex TLCA-18-universal, base 03f605b, owns the follow-up [A003](research/approaches/A003.md) under issues 6–9. The fixed sets, strictness and finite exception proofs compile. Review and fresh replay pending.

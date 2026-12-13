@@ -1,4 +1,4 @@
-"""Rebuild Peng at a fixed revision and replay the upstream and scope proofs."""
+"""Rebuild Peng at a fixed revision and replay the upstream and local proofs."""
 import hashlib
 import json
 import os
@@ -49,8 +49,10 @@ def verify(root):
     lean = ("lake", "env", "lean", "-DwarningAsError=true")
     report = output(*lean, "Audit.lean")
     roots = output(*lean, "ExportRoots.lean").splitlines()
-    shutil.copyfile(HERE / "TLCA18.lean", root / "TLCA18.lean")
-    run(*lean, "-o", ".lake/build/lib/lean/TLCA18.olean", "TLCA18.lean")
+    for module in ("Universal", "Finite", "TLCA18"):
+        source = module + ".lean"
+        shutil.copyfile(HERE / source, root / source)
+        run(*lean, "-o", f".lake/build/lib/lean/{module}.olean", source)
     expected = json.loads((HERE / "axioms.json").read_text())
     local = [n for n in expected if n.startswith("TLCA18.")]
     (root / "Scope.lean").write_text("import TLCA18\n" + "".join(

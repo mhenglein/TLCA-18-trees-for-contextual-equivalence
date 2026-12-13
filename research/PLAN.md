@@ -9,3 +9,7 @@
 - Compare independent paper reconstruction and source review. Record dissent. Reproduce from clean Git, verify linked sources and remote checks. No new research unless a specific gap survives.
 
 This is a proof audit. No search bound or decision procedure applies.
+
+## Follow-up requested after the audit
+
+[A003](approaches/A003.md) studies fixed target sets and their limits as a separate question. The original verification and problem statement stay unchanged. Test the criteria in C003–C006 by formal proofs, two strictness examples and a uniform lower bound.

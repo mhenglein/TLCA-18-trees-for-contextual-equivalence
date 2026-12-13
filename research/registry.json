@@ -69,6 +69,85 @@
         "reviews/README.md",
         "reviews/scope.md"
       ]
+    },
+    {
+      "id": "A003",
+      "title": "Fixed target sets and their limits",
+      "status": "active",
+      "path": "research/approaches/A003.md",
+      "owner": "Codex TLCA-18-universal",
+      "next_step": "Review and replay",
+      "depends_on": [],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "One closed target set for reverse reduction",
+      "status": "supported",
+      "path": "research/claims/C003.md",
+      "owner": "Codex TLCA-18-universal",
+      "next_step": "Review and replay",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "verification/Universal.lean",
+        "verification/axioms.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "Equal copies characterize beta conversion",
+      "status": "supported",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA-18-universal",
+      "next_step": "Review and replay",
+      "depends_on": [
+        "C001",
+        "C003"
+      ],
+      "evidence": [
+        "verification/Universal.lean",
+        "verification/axioms.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C005",
+      "title": "All normal parameters miss a beta distinction",
+      "status": "supported",
+      "path": "research/claims/C005.md",
+      "owner": "Codex TLCA-18-universal",
+      "next_step": "Review and replay",
+      "depends_on": [
+        "C001",
+        "C004"
+      ],
+      "evidence": [
+        "verification/Universal.lean",
+        "verification/axioms.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C006",
+      "title": "Finite exceptions to normality still fail",
+      "status": "supported",
+      "path": "research/claims/C006.md",
+      "owner": "Codex TLCA-18-universal",
+      "next_step": "Review and replay",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "verification/Finite.lean",
+        "verification/axioms.json"
+      ],
+      "reviews": []
     }
   ]
 }

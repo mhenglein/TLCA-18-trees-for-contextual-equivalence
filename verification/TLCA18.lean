@@ -1,4 +1,6 @@
 import Interaction
+import Universal
+import Finite
 
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
