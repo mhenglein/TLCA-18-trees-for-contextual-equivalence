@@ -53,7 +53,7 @@ def verify(root):
                "Recognition", "Complexity", "Upper", "Levels", "Diagonal", "Coding",
                "Sites", "Branches", "Hierarchy",
                "Obstructions", "Basis", "Representation",
-               "Realizer", "DataFolds", "TermFolds", "SearchProgram", "UnboundedSearch",
+               "Realizer", "DataFolds", "TermFolds", "SearchProgram", "UnboundedSearch", "Effective",
                "TLCA18")
     for module in modules:
         source = module + ".lean"
