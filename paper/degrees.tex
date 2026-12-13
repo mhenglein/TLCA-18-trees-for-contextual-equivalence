@@ -402,9 +402,9 @@ searches. A true exposure stays witnessed at every larger stage.
 
 
 \vfill
-\sources{\prooflink{Kleene}{273}{Computable reductions}\sep
+\sources{\prooflink{Kleene}{260}{Computable reductions}\sep
 \prooflink{IndexTheorem}{29}{Complete representative}\sep \prooflink{RealPR}{109}{Realizers}\sep
-\prooflink{DegreeLimit}{30}{Root tests}\sep \prooflink{DegreeParity}{8}{Parity}}
+\prooflink{DegreeLimit}{31}{Root tests}\sep \prooflink{DegreeParity}{8}{Parity}}
 
 \notePage{Appendix C}{Why the lower endpoint is complete}
 
@@ -463,7 +463,7 @@ Symmetry gives \(E_Y=\bigcap_a R_a\), a \(\Pi_2\) relation. By rigidity
 \(L_0\,R_a\,L_{n+1}\) iff \(n+1\in B_a\). Taking all levels proves hardness.
 
 \vfill
-\sources{\prooflink{Spectrum}{9}{Eligibility}\sep \prooflink{Spectrum}{80}{Transitivity}\sep \prooflink{SpectrumParameter}{58}{Frame test}\sep
+\sources{\prooflink{Spectrum}{10}{Eligibility}\sep \prooflink{Spectrum}{87}{Transitivity}\sep \prooflink{SpectrumParameter}{58}{Frame test}\sep
 \prooflink{SpectrumParameter}{149}{All levels}\sep \prooflink{SpectrumResult}{25}{Token test}}
 
 \notePage{Appendix D}{Why the upper endpoint is complete}
@@ -508,8 +508,8 @@ expose a lambda and agree on reaching top. Add a second family of axioms
 Finally if two terms take independent finite weak-head prefixes to a related
 pair, relate the originals. This relation is symmetric by induction.
 Renaming and related substitution preserve the relation by induction. The added
-terms are closed and weak-head steps commute with substitution. In particular
-it respects capturing contexts.
+terms are closed and weak-head steps commute with substitution. Thus the relation is closed under related substitution and under filling any
+capturing context. This argument needs no transitivity of the relation.
 
 A lambda on one side forces a weak-head prefix to a lambda with related body
 on the other, by inspection of the rules. A weak-head step on one side keeps
