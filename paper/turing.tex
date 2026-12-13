@@ -1,0 +1,388 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{Intermediate Turing degrees for contextual equality}{6}{Intermediate Turing degrees}
+\newcommand{\prooflink}[3]{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/verification/#1.lean\#L#2}{#3}}
+\newcommand{\red}{\mathrel{\rightarrow_\beta^*}}
+\newcommand{\sa}{A_X}
+\newcommand{\Om}{\Omega}
+\newcommand{\pref}[2]{#1[0,#2)}
+\begin{document}
+\noteBody{11.45}{15.7}{6.2}
+\notePage{Result}{Intermediate Turing degrees\\for contextual equality}
+
+\highlight{\rmfamily}{12.25}{16.8}{ink}{%
+Can one decidable choice of allowed arguments give contextual equality a
+Turing degree strictly between the second and third jumps?
+Yes. Two such choices even give incomparable degrees.}
+
+\heading{Theorem\sep A realization result}
+
+Write \(E_X\) for the decision problem on all pairs of finite pure lambda terms
+defined below. Set \(B=0''\), the second Turing jump of the empty set.
+For every \(\Sigma_3\) set \(S\) with \(B\le_T S\) there is a primitive
+recursive parameter \(X\) such that
+\[
+                 S\ \le_{\rm m}\ E_X\ \le_T\ S .
+\]
+Here \(\le_{\rm m}\) uses one total computable translation preserving both
+answers. The relation \(\le_T\) allows arbitrary adaptive oracle decisions.
+We write \(<_T\) when the reverse reduction fails. There are primitive recursive
+\(X,Y\) for which
+\[
+        0'' <_T E_X <_T 0''',\qquad 0'' <_T E_Y <_T 0''',
+        \qquad E_X\not\le_T E_Y,\quad E_Y\not\le_T E_X .
+\]
+Each parameter is fixed for all inputs. This realizes every degree enumerable
+relative to \(B\) and above or equal to \(B\). We give no upper classification
+of the degrees of arbitrary parameters.
+
+\heading{Question and scope}
+
+Xuyang Peng solved the five finite tree representation questions in TLCA 18.
+We study the degree of the fourth equality as \(X\) varies. Write \(p\red q\)
+for finite beta reduction anywhere, including zero steps. Root activity means
+that every reduct can reach a redex at its root. Define
+\[
+ \sa(p)\ \Longleftrightarrow\
+   \exists r,a_1,\ldots,a_j\quad p\red r\,a_1\cdots a_j,\quad
+     r\mbox{ root-active},\quad a_i\in X\ (1\le i\le j),
+\]
+where \(j\ge0\). Then \(p\,E_X\,q\) means that \(\sa(C[p])\) and \(\sa(C[q])\)
+agree in every one-hole context. Close the hole under abstraction and application
+on either side. Plugging may capture free variables. Beta substitution avoids
+capture. We use finite terms up to bound renaming, including open terms.
+Use primitive recursive codes with total decoding and exact recovery on encoded
+inputs. By Peng's named-context theorem this gives the same decision problem
+as comparison of the corresponding first-visit trees.
+
+\heading{Proof idea}
+
+Make a sequence of closed terms whose observable bits are the desired set.
+Agreement forces a finite path of replacements. In a given context an edge can
+change the answer only at a detectable exposure of both its marks. Reading the
+finitely many bits on the path leaves a single \(\Pi_2\) question, even though
+the observer may copy the input. The last step uses a relativized
+Friedberg--Muchnik construction to supply the two sets.
+
+\vfill
+\sources{\source{https://tlca.di.unito.it/opltlca/problem18.pdf}{Original item 4}\sep
+\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Peng, Thm. 1.1}\sep
+\prooflink{TLCA18}{158}{Realization}\sep \prooflink{TLCA18}{169}{Strict inequalities}\sep
+\prooflink{TLCA18}{180}{Incomparable pair}}
+
+\noteBody{11.1}{15}{5.7}
+\notePage{Construction}{How to store a third-level bit}
+
+\heading{A numerical test}
+
+Write \(S(e)\) as \(\exists j\,\forall k\,\exists l\,F(e,j,k,l)\) for a primitive
+recursive \(F\). Include a positive computation witness in \(l\) to reduce a
+computable matrix to this case. Fix \(e\). For each candidate \(j\), start with
+row \(k=0\). At its stage \(s\), pulse if some \(l\le s\) passes the current row
+and advance by one row exactly on a pulse. A missing witness blocks all further
+pulses. Thus \(j\) pulses infinitely often precisely when every row passes.
+
+Use a primitive recursive pairing with projections bounded by its argument and
+\(\langle0,0\rangle=0\). At \(n=\langle j,s\rangle\) put \(d_n=j+1\) on a
+pulse and \(d_n=n+1\) otherwise. Then \(d_0=1\). A depth recurs infinitely
+often exactly when \(S(e)\) holds, since a default contributes to a given value
+at most once.
+
+\heading{A machine in pure terms}
+
+Let \(I=\lambda x.x\), \(K=\lambda x y.x\), \(J=\lambda x.x\,I\).
+Write \([P,h]\) for \(P\) applied to \(h\) copies of \(I\).
+Use Church programs \(f,g\) for the amounts
+\(a_n=\max(d_n-d_{n+1},0)\), \(b_n=\max(d_{n+1}-d_n,0)\).
+For Church successor \(s\) set
+\[
+ W=\lambda r t.f\,t\,K\,(g\,t\,J\,(r\,r\,(s\,t))),\qquad
+ P_n=W\,W\,(s^n\overline0),\qquad U_{e+1}=[P_0,1].
+\]
+The programs specialize uniform closed terms at \(\overline e\), so the syntax
+is primitive recursive in \(e\). The Lean driver carries a dummy row index.
+For \(h\le\min(d_n,d_{n+1})\) a nonempty weak-head run sends
+\([P_n,d_n-h]\) to \([P_{n+1},d_{n+1}-h]\). The bare \(P_n\) passes a root
+contraction. Each \(K\,u\,I\) removes an argument, each \(J\,u\) adds one.
+There are \(a_n+c\) inputs and \(b_n+c\) outputs for
+\(c=\min(d_n,d_{n+1})-h\). Church iteration proves the rule with any surplus
+\(c\), without evaluation under a binder. Page 6 gives the program details.
+
+\heading{Why relative activity reads exactly this bit}
+
+A top form is a variable, an abstraction or an application whose operator cannot
+reach a lambda. Root activity is equivalent to failure to reach top. A weak-head
+run passing infinitely many whole-term root contractions implies root activity
+by factorization (page 6). If all depths from stage \(n\) on are at least \(h\),
+the run with \(h\) outer arguments removed is infinite and cannot expose a
+lambda. Taking \(h=1\) from zero shows that the mark is a top application
+and cannot expose a lambda.
+
+If there is a least infinitely recurring \(h\), eventually all depths are at least
+\(h\). The residual run passes root contractions at every return to \(h\).
+Restoring \(h\) copies of \(I\) proves success for every \(X\) containing \(I\).
+Otherwise the depths tend to infinity. A witness with \(j\) arguments would
+retain that spine length in a common reduct with any later stage. Indeed the
+root-active head can never absorb an argument. Eventually \(j+1\) arguments
+can be removed leaving a residual that cannot reach a lambda. These applications
+persist in every reduct, so the head after stripping \(j\) is a top application,
+a contradiction. Thus \(\sa(U_{e+1})\) is exactly \(S(e)\).
+
+\vfill
+\sources{\prooflink{ActiveDepth}{110}{Recurrence}\sep \prooflink{ActiveMachine}{97}{Stack transition}\sep
+\prooflink{ActiveMachine}{150}{Activity}\sep \prooflink{MarkBank}{89}{Uniform sequence}}
+
+\notePage{All inputs}{A finite path controls every context}
+
+Put \(U_0=\Omega=(\lambda x.xx)(\lambda x.xx)\), whose answer is always yes.
+Call the \(U_i\) marks. Connect terms by a finite path of beta steps in either
+direction and replacements of \(U_i\) by \(U_j\) anywhere in the syntax.
+Allow empty paths. Connectivity \(D\) is a congruence under the syntax
+constructors. A certificate gives intermediate terms and, for a replacement,
+both indices and the common surrounding syntax. Checking is primitive recursive.
+Bounded parallel reductions may compress several beta steps.
+
+\heading{A fixed decidable parameter}
+
+Take \(H=\lambda r z.r\,r\) and \(K_t=\lambda^t.(H H)\) with vacuous binders.
+A contraction in the clock only advances it one tick. Let \(X\) contain \(I\)
+and all frames \(v_i\,v_j\,K_t\,p\,q\) with variable tags and a path certificate
+from \(p\) to \(q\) of code at most \(t\). Nothing in this finite check asks
+about \(S\). A frame reaches \(X\) exactly when \(p\,D\,q\). Its tags persist
+so it cannot reach \(I\). Advance the clock to realize a path. Conversely,
+a path for reduced payloads extends to the originals by beta edges.
+
+Every reduct of a member can return to \(X\), by this characterization and
+normality of \(I\). Thus \(\sa\) is beta invariant. Join a successful witness
+with the competing reduct by confluence. Its root-active head stays root-active
+and absorbs no arguments. Reduce the arguments independently back into \(X\).
+Since \(\sa(\Omega t)\) means \(t\) reaches \(X\), the context
+\(\Omega(v_0\,v_0\,K_0\,p\,[\,])\) proves \(p\,E_X\,q\Rightarrow p\,D\,q\).
+
+\heading{Exact change test for one replacement}
+
+For fixed marks \(U,V\), link identical variables, abstractions with linked
+bodies, applications with linked parts and any reduct of \(U\) with any reduct
+of \(V\). This includes the edge in any capturing context. Linked terms are
+connected and simulate reductions both ways (page 6). They therefore agree on
+whether they can expose a lambda. A linked mate of a hit in \(X\) can reach
+\(X\). In \(I\) or a frame outside its two payloads every subterm has a weak
+head form, whereas a closed marked reduct has none. Hence only payloads can
+change. Their links preserve connectivity by transitivity.
+
+Say \(p\) exposes \(U\) if \(p\red u\,a_1\cdots a_j\) for \(U\red u\) and
+\(a_i\in X\). This enumerable event forces \(\sa(p)=\sa(U)\). In fact
+\(\sa(u a)=\sa(u)\) if \(a\in X\) and \(u\) cannot reach a lambda.
+The application persists and cannot itself be root-active. Strip it from any
+witness or append it to one, then iterate and use beta invariance.
+
+For linked \(p,q\) the answers differ exactly when they expose \(U,V\)
+respectively and the mark bits differ. For necessity match a reduction to
+success and induct on its number of arguments. A marked link already exposes
+both. Otherwise strip the last application. Its argument has a mate reaching
+\(X\), so the opposite function must fail. Apply induction and restore the
+arguments, reducing to hits. At length zero the failing side can reach top.
+Match this reduction. A structural link would reflect the top form by lambda
+exposure, impossible on the root-active side. Thus the final link is marked.
+Reverse the orientation for the other direction. The exposure identity gives
+sufficiency.
+
+\vfill
+\sources{\prooflink{DegreePath}{31}{Paths}\sep \prooflink{MarkFrame}{41}{Frames}\sep
+\prooflink{MarkExposure}{47}{Exposure}\sep \prooflink{MarkExposure}{101}{Change test}\sep
+\prooflink{MarkExposure}{120}{Mark equality}}
+
+\notePage{Oracle bounds}{From one translation to a full decision}
+
+\heading{Lower bound and a worked example}
+
+Mark equality in all contexts is exactly equality of their bits, by the change
+test and the empty context. Hence \(e\mapsto(U_{e+1},\Omega)\) gives
+\(S\le_{\rm m}E_X\). For instance, choose a matrix whose first input \(e=0\)
+passes every test and whose next input \(e=1\) fails every test.
+The other inputs can still code any desired set by a shift.
+For \(e=0\), \(j=0\) pulses forever and depth one recurs. For \(e=1\),
+\(d_n=n+1\). The empty context gives the answers yes, no, yes along
+\(\Omega,U_2,U_1\). A context \((\lambda z.I)[\,]\) erases the mark and
+gives three negative answers. Both paths through those answers have even
+parity. Here \(\Omega I\) succeeds as well, since \(I\in X\).
+The closed term \(\Omega K\) fails, since \(K\) is normal and excluded.
+
+\heading{Upper bound on arbitrary open pairs}
+
+Use \(S\) to compute \(B\). First decide if a path exists, an enumerable
+question. With no path reject by page 3. Otherwise search for one valid path
+\(w\), and read the mark bits through its largest index from \(S\), supplying
+yes at zero. No bit for a new mark will be needed. For each context code \(c\)
+count changes modulo two on the plugged path. Beta edges contribute zero.
+On each replacement edge use the two fixed bits and search for its two
+exposures up to certificate bound \(s\). Even copying or erasure is covered
+by the link lemma. With the finite answer vector \(z\) as input,
+the parity \(p(w,z,c,s)\) is primitive recursive.
+
+For each \(c\) this bit stabilizes to endpoint disagreement. There are only
+finitely many searches. Every true exposure eventually appears and stays.
+Hence for the chosen path and correct vector, agreement is equivalent to
+\[
+            \forall c,h\quad \exists s\ge h\qquad p(w,z,c,s)=0 .
+\]
+For disagreement choose \(h\) after stabilization in a separating context.
+For agreement every tail contains a zero. The empty path has constant zero.
+This is one ordinary \(\Pi_2\) test on finite data, decidable by \(B\).
+The oracle procedure terminates on every input and proves \(E_X\le_T S\).
+No uniform stage across contexts is assumed.
+
+\heading{Which sets supply the bits?}
+
+A \(\Pi_2\) test \(\forall n\,\exists t\,R(n,t)\) is decidable by \(0''\).
+The first jump \(0'\) decides each inner search and its jump decides whether any row fails.
+Thus a \(\Sigma_3\) set is enumerable in \(0''\). Conversely if \(A\) is
+enumerable in \(D\) and \(D\) is enumerable in \(C\), write
+\(x\in A\) as \(\exists y\,[\langle x,y\rangle\notin V]\) with \(V\)
+enumerable in \(C\). Let \(y\) specify a prefix length and stage. Enumerate
+failure if at any later stage, including that stage, the finite test for \(A\)
+rejects the current approximation of that prefix of \(D\). Each prefix
+stabilizes, so a true test eventually passes permanently, and permanent
+success gives a true test. Page 6 defines the finite tests. Apply this twice
+with \(D=0''\) then \(D=0'\) to get \(\exists\forall\exists\) over a
+computable matrix. In particular it applies to the sets on page 5.
+
+\vfill
+\sources{\prooflink{TuringCompare}{73}{Lower}\sep \prooflink{TuringParity}{107}{Parity limit}\sep
+\prooflink{TuringCompare}{18}{Test}\sep \prooflink{TuringBound}{40}{Decision}\sep
+\prooflink{OracleHierarchy}{82}{Normal form}\sep \prooflink{TuringResult}{10}{Realization}}
+
+\notePage{Strictness}{Two incomparable sets over any oracle}
+
+\heading{A finite-injury argument}
+
+Fix an oracle \(B\). For a set \(D\), code \(B\oplus D\) by pairs, using the
+first component zero for \(B\) and anything else for \(D\). Let \(W_e^Z\) be
+the sets enumerable in oracle \(Z\) via the finite tests on page 6.
+We give a version of the Friedberg--Muchnik argument. Enumerate \(A,D\)
+in \(B\), meeting for every \(e\)
+\[
+      \overline A\ne W_e^{B\oplus D},\qquad
+      \overline D\ne W_e^{B\oplus A}.
+\]
+Give priority \(p=\langle b,e\rangle\) to the first requirement for \(b=0\)
+and the second otherwise. Smaller numbers have higher priority. Write \(L\)
+for the set on the left before complementation, \(R\) for the other set.
+
+Decode each stage \(s\) as a nested pair
+\((p,n,k,t,v)\), associating to the right. The last field makes every proposal
+recur arbitrarily late. Keep a list of stages that acted. At \(s\), put
+\(x=\langle p,n\rangle\) in \(L\) and record \(s\) if all three tests pass.
+
+\(\mathbf{1.}\) Each previous action at \(p\) was followed, before \(s\), by
+some action of higher priority. Such an action is called an injury.
+
+\(\mathbf{2.}\) The value \(x\) exceeds every earlier stage of higher priority
+that acted, including those that were themselves injured.
+
+\(\mathbf{3.}\) Program \(e\) accepts \(x\) with certificate \(t\) on the
+length \(k\) prefix of \(B\oplus R_s\), using entries strictly before \(s\).
+
+Checking the three tests is primitive recursive in the finite history and the
+first \(k\) bits of \(B\). Since \(k\le s\), the history through any given stage
+is computable in \(B\). No freshness test is required.
+
+\heading{Why the strategy works}
+
+Inductively there are only finitely many higher actions for each \(p\). After
+they stop, \(p\) can act at most once by test 1. If an action survives all
+later injuries, all later actions have lower priority, so they add only values
+greater than \(s\) by test 2. The action itself changes only \(L\). The prefix
+of length \(k\le s\) used in test 3 is therefore correct forever, since pair
+projections do not increase indices. Thus \(x\) is accepted and belongs to
+\(L\), meeting the requirement.
+
+Suppose instead that the enumerator is correct. Every \(p\)-action must then
+be injured. Let \(n\) exceed every higher action stage. Thus all \(p\)-actions
+are strictly before \(n\). The value \(\langle p,n\rangle\) cannot have
+entered \(L\), since only \(p\) can enter it and any such stage is at least
+\(n\). Correctness gives a finite accepting test \(k,t\) for this value.
+The finitely many bits of \(R_s\) needed by the test eventually stabilize.
+Schedule the proposal again after stabilization and stage \(n\). All three
+tests now pass, contradicting the bound on \(p\)-actions.
+
+Hence \(B\oplus A\) and \(B\oplus D\) are incomparable. A reduction would
+enumerate the missing complement. Both compute \(B\) and both are enumerable
+in \(B\), hence computable in \(B'\). Equality with either endpoint would
+make them comparable. Apply pages 2--4 with \(B=0''\) to each set.
+
+\vfill
+\sources{\prooflink{HistoryStage}{144}{Enumeration}\sep \prooflink{HistoryLimit}{35}{Finite injury}\sep
+\prooflink{HistoryLimit}{60}{Preservation}\sep \prooflink{HistoryDiagonal}{15}{Diagonalization}\sep
+\prooflink{OracleJump}{73}{Both strict bounds}}
+
+\noteBody{10.8}{14.4}{5.4}
+\notePage{Proof details}{Computations, reduction and sources}
+
+\heading{Why these are Turing jumps}
+
+An oracle machine stores a natural-number configuration. Its initial state, next
+query, update from state and answer, and output are primitive recursive.
+The next query can depend on every preceding answer. A decision requires an
+eventual yes or no for every input with no opposite output at any time.
+Stop at the first such output. Conversely freeze a halted state to satisfy this
+convention. Ordinary oracle tapes encode as finite configurations with primitive
+recursive steps. Conversely ordinary oracle machines implement these functions.
+This last machine-model identification is mathematical. Lean works directly
+with the configuration model.
+
+Let \(W_e^Z\) contain \(x\) if for some \(k,t\) the ordinary program \(e\)
+on \(x\) paired with the prefix \(\pref{Z}{k}\) returns one by stage \(t\).
+Code the jump \(Z'\) by \((e,x)\) for these successes. An adaptive run uses
+a finite prefix. Simulate it from a proposed prefix and reject a simulation
+querying outside it. Conversely scan increasing prefixes and times, testing all
+shorter prefixes as well. This gives an adaptive universal machine and one
+index for every adaptive acceptance program uniformly over all oracles.
+A decision is equivalent to two such enumerations, one for each answer.
+Finite queries to an intermediate decision procedure can be certified by
+giving a correct computation for each answer, which proves transitivity.
+The complement of the diagonal acceptance set cannot be enumerated in \(Z\),
+by running its proposed index on itself. This gives \(Z<_T Z'\).
+
+\heading{Details behind pages 2 and 3}
+
+Church primitive recursion iterates the pair of counter and value from the zero
+case. Composition uses application. For the pushing step, the induction
+predicate at \(m\) maps every surplus \(j\) to \(m+j\) copies of \(I\) on
+the given continuation. For popping it maps \(m+j\) to \(j\) before the push.
+Zero is the initial continuation, and the two successor cases are the \(J,K\)
+equations on page 2. Weak-head factorization puts any reachable lambda on the
+deterministic weak-head path. For a top application it exposes an application
+whose operator reduces to the blocked one. Confluence implies that the earlier
+operator was already blocked. Thus a top prefix rules out later root contractions.
+
+Related substitutions preserve links by induction. Lift the substitution at a
+binder by fixing the new variable and raising old images. Renaming preserves
+links by the same induction and closed marked reducts stay fixed. A step in a
+mark is matched by stuttering. For an external root contraction the other
+operator must be a lambda too, since no mark can expose one. Substitute related
+arguments and use structural induction for steps below the root. This handles
+copying, erasure and capture.
+
+\heading{Credit and verification}
+
+X. Peng, \source{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{First-Visit Trees}, 12 December 2026,
+Theorem 1.1 and discussion after Theorem 3.6. Our
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/output/pdf/trees.pdf}{activity construction}, p. 3, supplies the row driver.
+Our \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/output/pdf/degrees.pdf}{many-one paper}, pp. 2--4, uses frames with root bits.
+There \(I\) is excluded and the middle degree is exactly \(0''\) under Turing reduction.
+Including \(I\) lets this paper use relative activity bits instead.
+
+A. A. Muchnik, Dokl. Akad. Nauk SSSR 108 (1956), 194--197, and
+R. M. Friedberg, \source{https://doi.org/10.1073/pnas.43.2.236}{PNAS 43 (1957), 236--238}.
+See A. Marks, \source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=88}{Computability theory} (2024),
+Theorems 16.7 and 24.1. The finite arguments here are checked in Lean 4.36.0.
+The \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/sources/README.md}{source notes} distinguish earlier work and external identifications.
+
+\vfill
+\sources{\prooflink{OracleMachine}{127}{Adaptive decisions}\sep
+\prooflink{OracleMachine}{170}{Halting}\sep \prooflink{OracleMachine}{186}{Empty oracle}\sep
+\prooflink{OracleJump}{50}{Jump strictness}\sep \prooflink{DegreeLink}{55}{Substitution}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence}{Reproduce}}
+\end{document}
