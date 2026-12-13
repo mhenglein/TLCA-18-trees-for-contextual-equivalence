@@ -8,27 +8,40 @@ open Index
 
 variable {A B D : Pred}
 
-theorem jumpCE (B : Pred) : CE B (jump B) := by
-  let f := fun p : Nat × List Nat × Nat =>
-    decide (sim (L p.1) (pair (R p.1) (code p.2.1)) p.2.2 = 2)
-  refine ⟨f,?_,fun x => by simp [jump,accept,f]⟩
-  exact (programs.simulate P.self.fst.leftN (P.self.fst.rightN.pairing P.self.snd.fst.encode)
+def universalTest (p : Nat × List Nat × Nat) :=
+  decide (sim (L p.1) (pair (R p.1) (code p.2.1)) p.2.2 = 2)
+
+theorem universalP : P universalTest :=
+  (programs.simulate P.self.fst.leftN (P.self.fst.rightN.pairing P.self.snd.fst.encode)
     P.self.snd.snd).test (P.const 2)
 
-theorem index (a : CE B A) : ∃ e, ∀ x, A x ↔ accept B e x := by
-  obtain ⟨f,h,v,r⟩ := ce_iff.mp a
+theorem jumpCE (B : Pred) : CE B (jump B) :=
+  ⟨_,universalP,fun x => by simp [jump,accept,universalTest]⟩
+
+theorem compile {f : Test Nat} (h : P f) :
+    ∃ e, ∀ B x, (∃ k, f (x,prefixOf B k) = true) ↔ accept B e x := by
   obtain ⟨e,t⟩ := (computes_iff _).mp h.unary.computable
   have run (x : Nat) (l : List Nat) : Run e (pair x (code l)) (code (f (x,l))) := by
     change Run e (code (x,l)) _
     simpa only [recover] using t (code (x,l))
-  refine ⟨e,fun x => ⟨fun d => ?_,?_⟩⟩
-  · obtain ⟨k,u⟩ := r x d
+  refine ⟨e,fun B x => ⟨?_,?_⟩⟩
+  · rintro ⟨k,u⟩
     have w := run x (prefixOf B k)
-    rw [u k (Nat.le_refl _)] at w
+    rw [u] at w
     exact ⟨k,exactRun.mpr w⟩
   · rintro ⟨k,s,y⟩
     have w : Run e (pair x (code (prefixOf B k))) 1 := exactRun.mp ⟨s,y⟩
-    exact v x k ((codeBit _).mp (deterministic (run _ _) w))
+    exact ⟨k,(codeBit _).mp (deterministic (run _ _) w)⟩
+
+theorem index (a : CE B A) : ∃ e, ∀ x, A x ↔ accept B e x := by
+  obtain ⟨f,h,v,r⟩ := ce_iff.mp a
+  obtain ⟨e,z⟩ := compile h
+  refine ⟨e,fun x => Iff.trans ?_ (z B x)⟩
+  constructor
+  · intro u
+    obtain ⟨k,w⟩ := r x u
+    exact ⟨k,w k (Nat.le_refl _)⟩
+  · rintro ⟨k,u⟩; exact v x k u
 
 theorem CE.leJump (a : CE B A) : Reduces A (jump B) := by
   obtain ⟨e,v⟩ := index a
