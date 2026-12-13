@@ -63,7 +63,9 @@ def verify(root):
                "BerHard", "BerUpper", "BerSound", "ActiveDepth", "ActiveStack",
                "ActiveMachine", "ActiveSync", "ActiveHard", "ActiveBound", "EnumerableActivity",
                "OracleLabels", "Spectrum", "SpectrumCodes", "SpectrumParameter", "SpectrumResult",
-               "Comparison", "TLCA18")
+               "Comparison", "DegreePath", "DegreeLink", "DegreeFrame", "DegreeExposure",
+               "DegreeLimit", "DegreeParity", "DegreeUpper", "DegreeStrict", "DegreeResult",
+               "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

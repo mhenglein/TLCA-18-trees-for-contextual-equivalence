@@ -18,6 +18,7 @@ import Basis
 import Effective
 import Kleene
 import Comparison
+import DegreeResult
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
 open Interaction
@@ -109,5 +110,33 @@ theorem classical_index_complete :
         ∃ t, Steps Beta M t ∧ Steps Beta N t) := by
   rw [Index.Kleene.eq₃]
   exact index_complete
+
+/-- The decision problem on all codes, using ordinary beta and named capture. -/
+def agreementAt (x : T → Bool) :=
+  Ber.AtPair (agrees (Active (fun t => x t = true)))
+
+theorem agreement_eq (x : T → Bool) :
+    agreementAt x = Degree.Problem x ∧
+    agreementAt x = Ber.AtPair (Ber.treeEq (.active (fun t => x t = true))) := by
+  constructor
+  · exact funext fun _ => propext (compare _ _ _)
+  · exact funext fun _ => propext (relative _ _ _)
+
+/-- All three degrees are realized by decidable relative observations.
+The middle problem and its complement are both at most Π₃. -/
+theorem intermediate :
+    ∃ x y : T → Bool, Index.P x ∧ Index.P y ∧
+      Index.Kleene.Complete₂ (agreementAt x) ∧
+      Degree.Strict (agreementAt x) (agreementAt y) ∧
+      Degree.Strict (agreementAt y) (agreementAt (fun _ => false)) ∧
+      Index.Kleene.Complete₃ (agreementAt (fun _ => false)) ∧
+      Index.Pi₃ (agreementAt y) ∧ Index.Pi₃ (Degree.negation (agreementAt y)) := by
+  obtain ⟨x,y,a,b,h,_,_,k⟩ := Degree.threeParameters
+  obtain ⟨z,p,c,d,e⟩ := Degree.intermediate
+  obtain ⟨i,j⟩ := e _ _ h k
+  refine ⟨x,z,a,p,?_⟩
+  rw [Index.Kleene.eq₂,Index.Kleene.eq₃,(agreement_eq x).1,(agreement_eq z).1,
+    (agreement_eq (fun _ => false)).1]
+  exact ⟨h,i,j,k,c,d⟩
 
 end TLCA18
