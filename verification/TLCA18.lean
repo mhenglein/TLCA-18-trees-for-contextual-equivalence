@@ -21,9 +21,9 @@ import Comparison
 import GenericCover
 import SeriesControls
 import PairedDegree
+import TaggedControls
 namespace TLCA18
 open Interaction
-
 /-- Ordinary finite beta steps in every position. -/
 def success (P : T → Prop) (t : T) := ∃ u, Steps Beta t u ∧ P u
 
@@ -348,5 +348,74 @@ theorem upperCone {S : Oracle.Pred} (d : Oracle.Adaptive Oracle.second S) :
     refine ⟨x,((p.comp Index.P.self.decode).encode.num.computable),?_⟩
     rw [(agreement_eq x).1]
     exact ⟨a.trans ((Oracle.ofManyOne m).trans (Oracle.Reduces.refl _).flip),t.trans b⟩
+
+/-- The components of the difference need not be computable in F.
+The reduction to disagreement is many-one. -/
+theorem realizeDifference {F : Oracle.Pred} (a : Oracle.Adaptive (Oracle.jump Oracle.zero) F)
+    (d : Divergent.Difference Oracle.second F) :
+    ∃ x : T → Bool, Index.P x ∧ Index.ManyOne F (Oracle.neg (agreementAt x)) ∧
+      Oracle.Adaptive F (agreementAt x) ∧ Oracle.Adaptive (agreementAt x) F := by
+  simp only [Oracle.adaptive_iff] at a ⊢
+  obtain ⟨x,p,m,b⟩ := Tagged.realize a d
+  refine ⟨x,p,?_⟩
+  rw [(agreement_eq x).1]
+  exact ⟨m,(Oracle.ofManyOne m).trans (Oracle.Reduces.refl _).flip,b⟩
+
+/-- Membership of a Turing degree in the spectrum. -/
+def Occurs (S : Oracle.Pred) :=
+  ∃ x : T → Bool, Index.Computable (fun n => Index.code (x (Index.read n))) ∧
+    Oracle.Adaptive S (agreementAt x) ∧ Oracle.Adaptive (agreementAt x) S
+
+theorem differenceDegree {S F : Oracle.Pred}
+    (a : Oracle.Adaptive (Oracle.jump Oracle.zero) S)
+    (b : Oracle.Adaptive S F) (c : Oracle.Adaptive F S)
+    (d : Divergent.Difference Oracle.second F) : Occurs S := by
+  simp only [Occurs,Oracle.adaptive_iff] at a b c ⊢
+  obtain ⟨x,p,m,t⟩ := Tagged.realize (a.trans b) d
+  refine ⟨x,(p.comp Index.P.self.decode).encode.num.computable,?_⟩
+  rw [(agreement_eq x).1]
+  exact ⟨b.trans ((Oracle.ofManyOne m).trans (Oracle.Reduces.refl _).flip),t.trans c⟩
+
+/-- Below the second jump, occurrence is equivalent to computing the first jump. -/
+theorem lowerCone {S : Oracle.Pred} (d : Oracle.Adaptive S Oracle.second) :
+    Occurs S ↔ Oracle.Adaptive (Oracle.jump Oracle.zero) S := by
+  constructor
+  · rintro ⟨x,_,_,g⟩
+    exact Oracle.adaptive_iff.mpr ((Oracle.adaptive_iff.mp
+      (universalFirst (fun p => x p = true))).trans (Oracle.adaptive_iff.mp g))
+  · intro a
+    have r := Oracle.adaptive_iff.mpr (Oracle.Reduces.refl S)
+    exact differenceDegree a r r (Tagged.easy (Oracle.adaptive_iff.mp d).1)
+
+/-- Any occurring degree outside the lower cone bounds an occurring
+degree outside that cone represented by a difference. -/
+theorem escapingSubdegree {S : Oracle.Pred} (h : Occurs S)
+    (d : ¬ Oracle.Adaptive S Oracle.second) :
+    ∃ U, Divergent.Difference Oracle.second U ∧ Occurs U ∧
+      Oracle.Adaptive (Oracle.jump Oracle.zero) U ∧ Oracle.Adaptive U S ∧
+      ¬ Oracle.Adaptive U Oracle.second := by
+  obtain ⟨x,e,f,g⟩ := h
+  simp only [Oracle.adaptive_iff] at d f g ⊢
+  have flip := (Oracle.Reduces.refl (Oracle.neg (agreementAt x))).flip
+  rw [Divergent.doubleNeg] at flip
+  obtain ⟨U,b,k,v,z⟩ := Tagged.subdegree (projectionBound e)
+    (fun r => d (f.trans (flip.trans r)))
+  have l := Oracle.adaptive_iff.mpr (Oracle.Reduces.refl U)
+  exact ⟨U,k,differenceDegree (Oracle.adaptive_iff.mpr b) l l k,b,v.trans g.flip,z⟩
+
+/-- Minimal among degrees above the first jump escaping the lower cone.
+Equivalence with the representative U is by the two displayed reductions. -/
+theorem minimalOutside {S : Oracle.Pred} (a : Oracle.Adaptive (Oracle.jump Oracle.zero) S)
+    (d : ¬ Oracle.Adaptive S Oracle.second)
+    (m : ∀ U, Oracle.Adaptive (Oracle.jump Oracle.zero) U → Oracle.Adaptive U S →
+      ¬ Oracle.Adaptive U Oracle.second → Oracle.Adaptive S U) :
+    Occurs S ↔ ∃ U, Divergent.Difference Oracle.second U ∧
+      Oracle.Adaptive S U ∧ Oracle.Adaptive U S := by
+  constructor
+  · intro h
+    obtain ⟨U,k,_,b,z,y⟩ := escapingSubdegree h d
+    exact ⟨_,k,m U b z y,z⟩
+  · rintro ⟨U,k,b,c⟩
+    exact differenceDegree a b c k
 
 end TLCA18

@@ -1444,6 +1444,37 @@
       "reviews": [
         "reviews/cone.md"
       ]
+    },
+    {
+      "id": "A021",
+      "title": "A normal marker on the permanent argument spine",
+      "status": "active",
+      "path": "research/approaches/A021.md",
+      "owner": "Codex TLCA-18-tags",
+      "next_step": "Audit the finite endpoint test, the lower cone and the subdegree consequence",
+      "depends_on": [
+        "A014",
+        "C026",
+        "C028",
+        "C031",
+        "C034"
+      ],
+      "evidence": [
+        "verification/TaggedSpine.lean",
+        "verification/TaggedRoute.lean",
+        "verification/TaggedFrame.lean",
+        "verification/TaggedExposure.lean",
+        "verification/TaggedStable.lean",
+        "verification/TaggedShows.lean",
+        "verification/TaggedTrack.lean",
+        "verification/TaggedEvidence.lean",
+        "verification/TaggedCompare.lean",
+        "verification/TaggedData.lean",
+        "verification/TaggedControls.lean",
+        "research/PLAN.md",
+        "verification/TLCA18.lean"
+      ],
+      "reviews": []
     }
   ]
 }

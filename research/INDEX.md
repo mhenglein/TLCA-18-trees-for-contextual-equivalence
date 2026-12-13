@@ -86,6 +86,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use the exact classification in C034
 
+- [A021: A normal marker on the permanent argument spine](../research/approaches/A021.md) (active)
+  - Owner: Codex TLCA-18-tags
+  - Next: Audit the finite endpoint test, the lower cone and the subdegree consequence
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

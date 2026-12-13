@@ -2,6 +2,8 @@
 
 ## Active on 13 December 2026
 
+[012c0a5](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/012c0a5f38f3a8c836d346f6a4d505c56c1599cb) integrated C034. Both public checks passed. Codex TLCA-18-tags holds the [A021](research/approaches/A021.md) comparison attempt, [issue 81](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/81). The local development includes the endpoint certificate and the lower cone statements. These await clean replay and review. No complete degree classification is claimed.
+
 [C034](research/claims/C034.md) proves an exact classification of the degrees computing 0″. They occur for decidable X precisely when they are 2-REA relative to 0″. The proof gives a primitive recursive realization. At [0cbe141](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/0cbe141ca01f3207a39e2e40e65f0a167b8e7f79) the 1,647 axiom checks passed. Both kernels verified 7,325 declarations.
 
 [Paper](output/pdf/cone.pdf) · [LaTeX](paper/cone.tex) · [Adaptive statements](verification/TLCA18.lean#L318) · [Review](reviews/cone.md) · [Replay](results/cone.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/76)

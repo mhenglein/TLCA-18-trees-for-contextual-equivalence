@@ -78,7 +78,10 @@ def verify(root):
                "SeriesPath", "SeriesCodes", "SeriesFrame", "SeriesExposure", "SeriesWrap",
                "SeriesParity", "SeriesCompare", "SeriesRefine", "SeriesSelect", "SeriesData",
                "SeriesTapes", "SeriesMirror", "SeriesMirrorTest", "SeriesMirrorActive",
-               "SeriesResult", "SeriesControls", "TLCA18")
+               "SeriesResult", "SeriesControls",
+               "TaggedSpine", "TaggedRoute", "TaggedFrame", "TaggedExposure", "TaggedStable",
+               "TaggedShows", "TaggedTrack", "TaggedEvidence", "TaggedCompare", "TaggedData",
+               "TaggedControls", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)
