@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-18-degrees-all
   - Next: Prove universal bounds and test realizations beyond C028
 
+- [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (active)
+  - Owner: Codex TLCA-18-degrees-all
+  - Next: Verify the two directed tests and oracle bound
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)
@@ -175,6 +179,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C028: Realizing Σ₃ degrees above or equal to the second jump](../research/claims/C028.md) (established)
   - Owner: Released
   - Next: Classify further degrees beyond this interval
+
+- [C029: Sharp universal bounds for the spectrum](../research/claims/C029.md) (supported)
+  - Owner: Codex TLCA-18-degrees-all
+  - Next: Verify the endpoints and limits of the universal reduction
+
+- [C030: Realizing degrees enumerable in and computing the first jump](../research/claims/C030.md) (supported)
+  - Owner: Codex TLCA-18-degrees-all
+  - Next: Complete independent review and clean replay
 
 ## Experiments
 

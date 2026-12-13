@@ -1066,6 +1066,68 @@
         "research/approaches/A014.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A015",
+      "title": "Fixed targets and groups of rigid tokens",
+      "status": "active",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex TLCA-18-degrees-all",
+      "next_step": "Verify the two directed tests and oracle bound",
+      "depends_on": [
+        "A014",
+        "C003",
+        "C024",
+        "C026"
+      ],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C030",
+      "title": "Realizing degrees enumerable in and computing the first jump",
+      "status": "supported",
+      "path": "research/claims/C030.md",
+      "owner": "Codex TLCA-18-degrees-all",
+      "next_step": "Complete independent review and clean replay",
+      "depends_on": [
+        "A015",
+        "C001",
+        "C026",
+        "C027"
+      ],
+      "evidence": [
+        "verification/PairedLink.lean",
+        "verification/PairedList.lean",
+        "verification/PairedFrame.lean",
+        "verification/PairedDegree.lean",
+        "verification/TLCA18.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C029",
+      "title": "Sharp universal bounds for the spectrum",
+      "status": "supported",
+      "path": "research/claims/C029.md",
+      "owner": "Codex TLCA-18-degrees-all",
+      "next_step": "Verify the endpoints and limits of the universal reduction",
+      "depends_on": [
+        "A014",
+        "C001",
+        "C003",
+        "C022",
+        "C026",
+        "C030"
+      ],
+      "evidence": [
+        "verification/AllBoundsCycle.lean",
+        "verification/AllBounds.lean",
+        "verification/TLCA18.lean"
+      ],
+      "reviews": []
     }
   ]
 }

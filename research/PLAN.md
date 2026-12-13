@@ -53,3 +53,5 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 ## Full Turing spectrum
 
 [A014](approaches/A014.md) covers the classification requested after Q001. Prove the uniform necessary bounds, test realization in and across the remaining intervals and keep [Q003](questions/Q003.md) open until the independent characterization has been proved in both directions. Publish each reviewed milestone as editable LaTeX with matching PDF and clean proof evidence.
+
+[A015](approaches/A015.md) tests the first interval with frozen targets. [Issue 67](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/67) covers separate review and verification for C029 and C030. [Issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) records the permanent journal style and standalone LaTeX package for all papers. Complete the ongoing investigation before changing earlier manuscripts. Use journal style for new articles.

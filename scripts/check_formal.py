@@ -69,7 +69,8 @@ def verify(root):
                "OracleHierarchy", "OracleMachine", "TuringBound",
                "HistoryStage", "HistoryLimit", "HistoryDiagonal",
                "MarkFrame", "MarkExposure", "MarkBank", "TuringParity", "TuringCompare",
-               "TuringResult", "TuringContrast", "TLCA18")
+               "TuringResult", "TuringContrast", "AllBoundsCycle", "AllBounds",
+               "PairedLink", "PairedList", "PairedFrame", "PairedDegree", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

@@ -18,8 +18,8 @@ import Basis
 import Effective
 import Kleene
 import Comparison
-import TuringContrast
-/-! Scope checks for Xuyang Peng's Interaction.main and subsequent degree results. -/
+import AllBounds
+import PairedDegree
 namespace TLCA18
 open Interaction
 
@@ -183,6 +183,61 @@ theorem turingIncomparable :
       ¬ Oracle.Adaptive (agreementAt x) (agreementAt y) ∧
       ¬ Oracle.Adaptive (agreementAt y) (agreementAt x) := by
   obtain ⟨x,y,a,b,h⟩ := PathOracle.incomparable
+  refine ⟨x,y,a,b,?_⟩
+  simp only [(agreement_eq x).1,(agreement_eq y).1,Oracle.adaptive_iff]
+  exact h
+
+/-- The first jump reduces to every comparison, independently of X. -/
+theorem universalFirst (X : T → Prop) :
+    Oracle.Adaptive (Oracle.jump Oracle.zero) (Ber.AtPair (agrees (Active X))) := by
+  have h : agrees (Active X) = NamedEquiv (SA X) :=
+    funext fun _ => funext fun _ => propext (compare _ _ _)
+  rw [h,Oracle.adaptive_iff]
+  exact Spectrum.firstBound X
+
+/-- Full computable membership, with no time bound or stability condition. -/
+theorem spectrumBounds (x : T → Bool)
+    (h : Index.Computable (fun n => Index.code (x (Index.read n)))) :
+    Oracle.Adaptive (Oracle.jump Oracle.zero) (agreementAt x) ∧
+    Oracle.CE Oracle.third (Oracle.neg (agreementAt x)) ∧
+    Oracle.Adaptive (agreementAt x) (Oracle.jump Oracle.third) := by
+  simp only [(agreement_eq x).1,Oracle.adaptive_iff]
+  exact Spectrum.necessary h
+
+theorem spectrumEndpoints :
+    (∃ x, Index.P x ∧ Oracle.Adaptive (Oracle.jump Oracle.zero) (agreementAt x) ∧
+      Oracle.Adaptive (agreementAt x) (Oracle.jump Oracle.zero)) ∧
+    (let y := fun p : T => decide (p = ident)
+     Index.P y ∧ Oracle.Adaptive (agreementAt y) (Oracle.jump Oracle.third) ∧
+       Oracle.Adaptive (Oracle.jump Oracle.third) (agreementAt y)) := by
+  obtain ⟨x,h,d,e⟩ := Paired.belowSecond (Oracle.Reduces.refl (Oracle.jump Oracle.zero)).1 (Oracle.Reduces.refl _)
+  constructor
+  · refine ⟨x,h,?_⟩
+    simp only [(agreement_eq x).1,Oracle.adaptive_iff]
+    exact ⟨d,e⟩
+  · refine ⟨Index.P.self.test (Index.P.const ident),?_⟩
+    have z : agreementAt (fun p => decide (p = ident)) = Spectrum.decision (fun p => p = ident) := by
+      rw [(agreement_eq _).1]
+      simp only [Degree.Problem,Spectrum.relation,Spectrum.decision,decide_eq_true_eq]
+    simp only [z,Oracle.adaptive_iff]
+    exact Spectrum.atFourth
+
+/-- Every degree enumerable in and computing the first jump occurs. -/
+theorem realizeFirst {S : Nat → Prop} (h : Oracle.CE (Oracle.jump Oracle.zero) S)
+    (d : Oracle.Adaptive (Oracle.jump Oracle.zero) S) :
+    ∃ x : T → Bool, Index.P x ∧ Oracle.Adaptive S (agreementAt x) ∧
+      Oracle.Adaptive (agreementAt x) S := by
+  obtain ⟨x,a,b,c⟩ := Paired.belowSecond h (Oracle.adaptive_iff.mp d)
+  refine ⟨x,a,?_⟩
+  simp only [(agreement_eq x).1,Oracle.adaptive_iff]
+  exact ⟨b,c⟩
+
+theorem firstIncomparable :
+    ∃ x y : T → Bool, Index.P x ∧ Index.P y ∧
+      Paired.Inside (agreementAt x) ∧ Paired.Inside (agreementAt y) ∧
+      ¬ Oracle.Adaptive (agreementAt x) (agreementAt y) ∧
+      ¬ Oracle.Adaptive (agreementAt y) (agreementAt x) := by
+  obtain ⟨x,y,a,b,h⟩ := Paired.incomparable
   refine ⟨x,y,a,b,?_⟩
   simp only [(agreement_eq x).1,(agreement_eq y).1,Oracle.adaptive_iff]
   exact h
