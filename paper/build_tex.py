@@ -12,7 +12,6 @@ PDF = HERE.parent / "output" / "pdf"
 
 def build(source: Path, cached: bool) -> None:
     target = PDF / source.with_suffix(".pdf").name
-    pages = source.read_text().count(r"\notePage{")
     with tempfile.TemporaryDirectory(prefix="TLCA-18-tex-", dir=PDF) as folder:
         args = ["tectonic", "--keep-logs", "--outdir", folder]
         if cached:
@@ -23,10 +22,13 @@ def build(source: Path, cached: bool) -> None:
         if result.returncode:
             raise SystemExit(result.stdout)
         log = (Path(folder) / source.with_suffix(".log").name).read_text()
+        output = re.search(r"Output written on [^\n]+\(([1-9][0-9]*) pages?,", log)
         errors = [s for s in log.splitlines()
-                  if re.search(r"Overfull |Missing character:|undefined references", s)]
-        if not pages or f"({pages} pages," not in log or errors:
-            raise SystemExit(f"{source.name}: check {pages} pages and layout\n" + "\n".join(errors))
+                  if re.search(r"Overfull |Missing character:|undefined (references|citations)"
+                               r"|(?:Citation|Reference) .* undefined|multiply defined", s)]
+        if not output or errors:
+            raise SystemExit(f"{source.name}: check output and layout\n" + "\n".join(errors))
+        pages = int(output[1])
         (Path(folder) / target.name).replace(target)
     print(f"{target.name}  {pages} pages", flush=True)
 

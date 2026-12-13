@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\red}{\mathrel{\to_\beta^*}}
+\newcommand{\wh}{\mathrel{\to_{\mathrm{wh}}^*}}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\jj}{0^{(4)}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b93c1be31bacfb1431916c5c6ef7b7f5688da816/verification/#1.lean\#L#2}{\texttt{#3}}}
+\title{Sharp bounds and first-jump degrees for\\relative strong activity}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Which Turing degrees can equality in every context have when the
+allowed arguments of a strongly active term form a decidable set?
+The least degree is \(0'\) and the greatest is \(\jj\).
+Every degree enumerable in and computing \(0'\) occurs, including
+two incomparable degrees strictly between \(0'\) and \(0''\).
+For the lower bound we reduce halting to mutual reduction of two
+closed programs that disagree on divergence for every choice of
+allowed arguments. For realization we encode one unreduced target
+in a context. Its size bounds all the oracle queries about groups
+of interchangeable terms, even when intermediate reducts are
+arbitrarily large. The results are formalized in Lean. The full
+degree spectrum remains open.
+\end{abstract}
+
+\section{The question and the results}
+
+Dezani-Ciancaglini, Severi and de Vries asked for five representations
+of contextual equivalence by trees \cite{tlca}. Peng gave first-visit
+trees for all five finite observations \cite[Theorem 1.1]{peng}.
+We study the computational cost of equality for the fourth of them.
+Throughout, a term is a finite, possibly open, pure untyped lambda term
+up to renaming of bound variables. Write \(P\red Q\) for zero or more
+beta contractions, allowed anywhere, with capture-avoiding substitution.
+
+\begin{definition}\label{def:problem}
+A term \(R\) is \emph{root-active} if every reduct of \(R\) can reduce
+to a redex at the root. Fix a set \(X\) of terms. Write \(A_X(P)\)
+if \(P\red R\,U_1\cdots U_k\) for a root-active \(R\) and \(U_i\in X\).
+The case \(k=0\) imposes no membership test.
+Define
+\[
+  E_X(P,Q)\quad\Longleftrightarrow\quad
+  \forall C\ \bigl(A_X(C[P])\leftrightarrow A_X(C[Q])\bigr).
+\]
+A context is a hole, \(\lambda x.C\), \(C\,M\) or \(M\,C\), where
+\(M\) is fixed. Plugging can bind free names. Neither plugging nor
+observation requires a closed result.
+\end{definition}
+
+This is the finite interpretation of item 4. The relative form in
+Severi and de Vries \cite[Definition 5(8)]{sdv} is precisely the
+displayed spine, built from a root-active head by appending zero
+or more permitted arguments. In particular
+\(\Omega=(\lambda x.xx)(\lambda x.xx)\) qualifies at \(k=0\). Definition~7(3) there also allows strongly
+convergent reduction. For finite inputs and sets of finite targets
+\(X\subseteq\Lambda_{\mathrm{fin}}\), possibly infinite
+in cardinality, Peng's finite-parameter bridge
+\cite[Proposition 2.4]{peng} gives the same test. Unfold the finitely
+many spine applications. A coinductive reduction to a finite
+argument collapses to a finite reduction by induction on that
+argument. The interpretation of the coinductive semantics is external
+to our degree proof. An additional finite reachability prefix as
+in the problem sheet is absorbed by transitivity.
+
+We identify a relation with the set of codes of pairs satisfying it.
+Use de Bruijn indices with a fixed numbering of free names, a primitive
+recursive bijection \(\langle i,j\rangle\) of pairs with numbers,
+and primitive recursive projections \(L,R\). All codes decode. For
+example, encode a variable \(i\) by \(\langle 0,i\rangle\), an
+abstraction with body code \(b\) by \(\langle 1,b\rangle\), and an
+application with child codes \(a,b\) by \(\langle a+2,b\rangle\).
+The Cantor pairing with first component as offset has these properties.
+Write \(\#P\) for a code and \(|P|\) for the number of syntax nodes.
+
+The jump of a set is its oracle halting problem. We use \(\le_T\) for
+adaptive Turing reducibility and \(\le_m\) for computable many-one
+reducibility. A degree is enumerable in \(B\) if it contains a set
+computably enumerable (c.e.) relative to \(B\). It computes \(B\)
+if \(B\) is Turing reducible to a representative.
+
+\begin{theorem}\label{thm:bounds}
+One primitive recursive map on numbers reduces \(0'\) to \(E_X\)
+on closed pairs simultaneously for every \(X\).
+If \(X\) is c.e., the complement of \(E_X\) is c.e. in \(0'''\).
+Among decidable parameters the minimum degree is \(0'\) and the
+maximum is \(\jj\).
+\end{theorem}
+
+\begin{theorem}\label{thm:real}
+For each \(\Pi^0_2\) set \(S\) computing \(0'\) there is a primitive
+recursive characteristic function for \(X\) such that
+\(S\le_m E_X\le_T S\).
+Consequently every degree enumerable in and computing \(0'\) occurs.
+\end{theorem}
+
+\begin{corollary}\label{cor:strict}
+There are two primitive recursive parameters giving incomparable
+degrees strictly between \(0'\) and \(0''\).
+\end{corollary}
+
+\begin{proof}
+Relativize the Friedberg--Muchnik theorem \cite{friedberg,muchnik,marks}
+to \(B=0'\). It gives sets \(U,V\) c.e.\ in \(B\) for which
+\(B\oplus U\) and \(B\oplus V\) are incomparable. Both joins compute
+\(B\) and are c.e.\ in \(B\). Equality with either endpoint of the
+interval from \(B\) to its jump would contradict incomparability.
+Apply \cref{thm:real} to their \(\Pi^0_2\) complements, which have
+the same degrees. The formalization includes the relative priority
+argument \cite{turing}.
+\end{proof}
+
+\section{A lower bound independent of the parameter}
+
+If two terms reduce to each other then they agree for every \(X\).
+Indeed, each reduction can be performed inside any fixed context.
+Reduction in just one direction is insufficient. Put
+\(I=\lambda x.x\) and
+\(X=\{I\,I\}\). The context \(\Omega\,[\,]\) succeeds on \(I\,I\)
+and fails on its reduct \(I\). In general,
+\begin{equation}\label{eq:channel}
+ A_X(\Omega\,P)\quad\Longleftrightarrow\quad
+ \exists U\in X\quad P\red U .
+\end{equation}
+Every reduct has the same outer application with operator \(\Omega\).
+This operator is root-active and cannot become an abstraction, so the
+outer application cannot itself be root-active.
+
+We use weak-head reduction, which contracts the head redex on the
+left spine without entering an argument or abstraction. Its reflexive
+transitive closure is denoted by \(\wh\). We recall the precise facts
+used to relate such computations to unrestricted reduction.
+
+\begin{lemma}\label{lem:run}
+If a weak-head run contracts the root infinitely often, its initial
+term is root-active. If a weak-head run has, for arbitrarily large \(n\), a
+state \(V_n\,I\cdots I\) with \(n\) pending arguments and \(V_n\)
+unable to reduce to an abstraction, the initial term fails \(A_X\)
+for every \(X\).
+\end{lemma}
+
+\begin{proof}
+By weak-head factorization \cite{peng}, a finite reduction factors
+into a weak-head prefix followed by internal reductions preserving
+the outer constructor and, for an application, reducing its two
+children separately. A variable, an abstraction, or an application
+whose operator cannot reach an abstraction cannot subsequently reach
+a root redex. If any of these forms is reachable, one occurs on the
+weak-head run. In the application case a lambda reduct of the earlier
+operator would persist under reduction by confluence. Conversely
+a term outside these three forms can reach a root redex. This proves
+the first assertion and shows that an infinite weak-head run cannot
+reach an abstraction by any finite reduction.
+
+For the second assertion, an active reduct with \(k\) arguments gives
+a list of length \(k\) by the following recursion. At a root-active
+term take the empty list. Otherwise follow a weak-head prefix to
+an application, record its outermost argument and recurse on the
+operator. Factor the reduction to the active reduct to obtain each
+prefix. At the base use invariance of root activity under reduction,
+which follows from confluence and persistence of the three forms.
+The list persists under later weak-head steps. Indeed weak-head
+prefixes are comparable, and once the recorded application appears
+its operator cannot reach a lambda, by induction from the base.
+Thus all further steps are in that operator. At a displayed state
+of the lemma such a list has length at least \(n\), since each of
+the \(n\) outer applications must be recorded. Taking \(n>k\) is
+impossible.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \cref{thm:bounds}]
+Fix a primitive recursive test \(g(e,n)\) with \(e\in 0'\) exactly
+when some stage \(n\) passes. Use its closed Church realizer \(F_e\),
+with the input numeral for \(e\) supplied, and let \(s\) realize
+successor. The Boolean \(F_e\,k\) selects one of two closed branches
+by weak-head reduction when \(k\) represents \(n\). Use the terms
+\(k_0=\overline{0}\), \(k_{n+1}=s\,k_n\), \(K=\lambda x y.x\) and
+\(D=\lambda x.x\,I\). Write \(J(k,t)=k\,K\,(\overline{0}\,D\,t)\).
+On a stack with \(n\) pending identities, \(J(k_n,t)\) discards
+exactly those identities and yields \(t\), by Church iteration.
+
+Form two closed programs, with \(F_e\) abbreviated to \(F\),
+\begin{align*}
+ p&=\lambda a b k.\ F\,k\,(b\,a\,b\,\overline{0})\,
+                         (a\,a\,b\,(s\,k)),\\
+ q&=\lambda a b k.\ F\,k\,
+   \bigl(J(k,a\,a\,b\,\overline{0})\bigr)\,(b\,a\,b\,(s\,k)\,I).
+\end{align*}
+Let \(P_n=p\,p\,q\,k_n\) and \(Q_n=(q\,p\,q\,k_n)\,I^n\),
+where \(I^n\) denotes \(n\) successive arguments. At a failing
+stage both advance to their next state. At a passing stage \(P_n\wh Q_0\)
+and \(Q_n\wh P_0\). Hence any first passing stage gives mutual reduction
+of \(P_0,Q_0\).
+
+Suppose no stage passes. In each \(P_n\) round the first two
+contractions supply \(p,q\) inside the operator. The third consumes
+\(k_n\) at the root of the whole term. Writing \(V_n=q\,p\,q\,k_n\),
+the other run has the form
+\[
+ Q_0=V_0\wh V_1\,I\wh (V_2\,I)\,I
+                  \wh ((V_3\,I)\,I)\,I\wh\cdots .
+\]
+The bare computation \(V_n\wh V_{n+1}\,I\) continues forever
+for every \(n\). By factorization, \(V_n\) cannot reduce to an
+abstraction. From \(V_1\,I\) onward every contraction in the run
+is strictly inside the operator. For every \(n\), \(V_n\) has a reduct
+\(V_{n+1}\,I\) that cannot reach a root redex even by unrestricted
+reduction. Thus \(V_n\) is not root-active. Invariance of root
+activity under reduction rules out every root-active reduct of
+\(Q_0=V_0\), settling \(k=0\). The growing stack and \cref{lem:run} rule
+out every finite \(k>0\) as well. The empty context separates the
+two initial terms for every \(X\). Their codes are primitive
+recursive in \(e\), since only its numeral varies.
+\end{proof}
+
+\section{Freezing a target}
+
+We now prove \cref{thm:real}. The main difficulty is the upper
+reduction. Knowing the answers for special test pairs does not give
+a procedure for arbitrary terms. We arrange that any successful
+comparison must supply two finite matches, each against an
+\emph{unreduced} endpoint of the input.
+
+Fix a primitive recursive Boolean matrix \(f\) with
+\[
+ S(i)\ \Longleftrightarrow\ \forall r\,\exists s\ f(i,r,s)=1.
+\]
+Write \(S_n(i)\) for the test restricted to \(r<n\). Thus \(S_n\)
+is uniformly c.e., \(S_0=\Nat\) and \(S=\bigcap_n S_n\).
+
+\begin{definition}
+Let \(N_j=\lambda x_1\ldots x_j.I\) and \(T_j=\Omega\,N_j\).
+Call \(T_j\) a token in group \(L(j)\). For \(B\subseteq\Nat\)
+let \(M_B\) be generated by matching identical variables and by
+the following rules on de Bruijn terms.
+\[
+ \frac{p\,M_B\,q}{\lambda.p\,M_B\,\lambda.q}
+ \qquad
+ \frac{p\,M_B\,q\quad u\,M_B\,v}{p\,u\,M_B\,q\,v}
+ \qquad
+ \frac{L(i)=L(j)\in B}{T_i\,M_B\,T_j}
+\]
+Define \(D_B(p,q)\) to mean \(\exists v\ (q\red v\ \land\ p\,M_B\,v)\).
+The first argument is the fixed target.
+\end{definition}
+
+\begin{lemma}\label{lem:match}
+Matching is an equivalence, is preserved by filling the same
+capturing context, and simulates reduction in both directions.
+If \(p\,M_B\,q\) and \(B\cap[0,|p|)\subseteq B'\), then
+\(p\,M_{B'}\,q\).
+\end{lemma}
+
+\begin{proof}
+Reflexivity and symmetry follow by induction. A normal term matches
+only itself, since no token is normal. The two normal children of
+\(\Omega\) likewise force its match to be itself. Therefore a token
+can match only itself or a token in the same permitted group.
+This proves transitivity whenever one of two consecutive matches
+uses the last rule at its root. In the other cases compose the
+matches of the children.
+
+The tokens are closed. Hence renaming preserves the relation, and
+substituting pointwise matching terms for variables in matching
+terms preserves it too. Under a binder lift both substitutions,
+using renaming for the older variables. Filling a context follows by
+induction, including the renaming of free names at the hole.
+For a beta contraction outside a swapped token, contract the
+corresponding redex on the other side and use substitution for its
+body. A token cannot be the function abstraction at such a redex.
+Inside a token the only contraction reproduces the same token.
+Iteration proves simulation. It also transfers root activity.
+Match any reduct on the other side, use root activity on this side,
+and match the reduction to a root redex back. A root redex can
+only match another root redex.
+
+Finally, every use of the last rule in a derivation has \(T_i\)
+as a subterm of \(p\). Its group has index
+\(L(i)\le i<|T_i|\le |p|\). The same derivation thus works under
+\(B'\).
+\end{proof}
+
+\begin{corollary}\label{cor:cut}
+For every \(p,q\), \(D_S(p,q)\) holds if and only if \(D_{S_n}(p,q)\)
+holds for all \(n\).
+\end{corollary}
+
+\begin{proof}
+The forward implication uses \(S\subseteq S_n\).
+For each \(i<|p|\) outside \(S\), choose a failing row. Choose one
+\(n\) strictly above all the chosen rows, or zero if none were chosen.
+Then \(S_n\cap[0,|p|)\subseteq S\).
+Apply \cref{lem:match} to a witness at this single level.
+We need no algorithm for finding this \(n\).
+\end{proof}
+
+\subsection{A primitive recursive parameter}
+
+Choose \(H=\lambda a z.a\,a\) and \(K_k=\lambda z_1\ldots z_k.H\,H\).
+The only change possible in \(K_k\) is to advance to \(K_{k+1}\).
+For each \(n\), enumerate \(M_{S_n}\) by an increasing sequence
+\(B_{n,k}\) of finite sets of pairs, primitive recursive in both
+indices. Start with the empty set. At step \(s+1\) retain earlier
+pairs, add the identical variable pair numbered \(s\), and apply the
+abstraction and application rules once to the preceding set. Decode
+\(s\) as a triple \((i,j,w)\). Add \((T_i,T_j)\) if their group
+indices agree and every required row for that group has a witness
+at most \(w\). This last test is bounded. Each permitted token pair
+appears since only finitely many witnesses are needed at level \(n\).
+Induction on derivations proves exhaustiveness.
+
+Write \(v_i\) for a free variable of index \(i\). Use the frame
+\[
+ F(n,j,k,u,q)=v_n\,v_j\,K_k\,u\,q.
+\]
+Include this term in \(X\) exactly when
+\((\operatorname{decode}(j),q)\in B_{n,k}\). Include no other terms.
+The spare field \(u\) is unrestricted. The test parses the frame,
+checks the exact clock shape and looks up a finite list. It is
+primitive recursive even when the decoded target is open.
+For \(j=\#p\),
+\begin{equation}\label{eq:frame}
+ \exists t\in X\quad F(n,j,k,u,q)\red t
+ \quad\Longleftrightarrow\quad D_{S_n}(p,q).
+\end{equation}
+Indeed the two variable indices cannot change, and the clock,
+\(u\) and \(q\) reduce independently. Conversely take a witnessing
+reduct of \(q\) and advance the clock until the pair has appeared.
+
+\begin{theorem}\label{thm:exact}
+For this parameter and every pair of terms,
+\[
+ E_X(p,q)\quad\Longleftrightarrow\quad D_S(p,q)\land D_S(q,p).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose \(E_X(p,q)\). For every \(n\) test the context
+\(\Omega\,F(n,\#p,0,I,[\,])\). By \cref{eq:channel,eq:frame}
+it succeeds on \(p\) by reflexivity. Its success on \(q\) gives
+\(D_{S_n}(p,q)\). Apply \cref{cor:cut} and exchange the endpoints.
+
+Conversely a match under \(S\) carries membership in \(X\) to
+reachability of \(X\). Indeed, a frame cannot be a token at any
+of the applications along its variable-headed spine. Its two
+indices are fixed, as is its clock, since the two copies of \(H\)
+are normal and \(H\,H\) is not a token. The final field changes to
+an \(M_S\)-partner. As \(S\subseteq S_n\), transitivity preserves
+its match with the decoded target at level \(n\).
+Equation~\eqref{eq:frame} supplies the required reachability.
+
+Now assume \(D_S(p,q)\) via \(q\red v\). In any context \(C\)
+we have \(C[q]\red C[v]\) and \(C[p]\,M_S\,C[v]\).
+Simulate a successful reduction of \(C[p]\) from \(C[v]\).
+In the resulting active form the root-active base transfers by
+\cref{lem:match}. At every appended argument the match must be
+structural. The final argument of a token is the abstraction
+\(N_j\). Every term of \(X\) is an application. Reduce each matching argument to a member of \(X\) as
+just proved. This gives success on \(C[q]\). The other directed
+condition gives the reverse implication.
+\end{proof}
+
+\begin{example}
+Take \(p=T_{\langle i,0\rangle}\), \(q=T_{\langle i,1\rangle}\).
+Both have only themselves as reducts, so \(E_X(p,q)\) is exactly
+\(S(i)\). If row 7 is the first failure, levels 0 through 7 allow
+this swap but level 8 separates the tokens. With the same target
+\(p\), the source \((\lambda x.q)\,Z\) can reduce to \(q\) for
+any \(Z\). Its unreduced outer redex cannot match \(p\).
+When \(S(i)\) holds, the source therefore reduces to a match for
+\(p\), while no reduct of \(p\) matches the source. This illustrates
+why one must test both directions in \cref{thm:exact}.
+\end{example}
+
+\begin{proof}[Proof of \cref{thm:real}]
+The token example is a primitive recursive reduction. For the
+converse, read the first \(|p|\) bits of \(S\). Freeze the resulting
+finite set of permitted indices as \(B\). By \cref{lem:match},
+\(D_S(p,q)\) and \(D_B(p,q)\) are equivalent. With \(B\) supplied
+as ordinary data, enumerate all finite reductions from \(q\) and
+test their endpoints against \(p\). The test is recursive by
+structural descent. The first jump decides whether this search
+succeeds. By assumption \(S\) computes that jump. Repeat with \(p,q\)
+exchanged and use \cref{thm:exact}. The computation makes no
+assumption on the size of any reached term.
+
+If a set is c.e.\ in \(0'\), its complement is \(\Pi^0_2\)
+by Post's theorem \cite[Theorem 16.7]{marks}. Complementation
+preserves Turing degree, so the result applies to that representative.
+\end{proof}
+
+\section{The upper bound and its scope}
+
+\begin{proof}[Completion of the proof of \cref{thm:bounds}]
+For c.e.\ \(X\), guess a reduction, the spine it reaches and
+enumeration witnesses for membership of the finitely many arguments.
+Root activity is \(\Pi^0_2\), by quantifying over finite reductions
+and finite extensions to root redexes. Thus \(A_X\) is uniformly
+\(\Sigma^0_3\). An oracle for \(0'''\) decides the two tests for any
+specified context. Enumerate contexts until they disagree. This
+enumerates \(\overline{E_X}\) in \(0'''\), so \(\jj\) decides \(E_X\).
+
+For the upper endpoint we use the established comparison theorem
+\cite{trees} that \(E_{\{I\}}\) is \(\Pi^0_4\)-complete under
+computable many-one reductions. Its hypotheses are finite terms,
+named contexts and a normal target set containing \(I\), with
+enumerability for the upper bound. The proof uses the numerical
+four-quantifier definition independently of the jump calculations
+here. In brief, a row
+\(\exists j\,\forall k\,\exists l\,g(j,k,l)\) is encoded by a
+closed term with a varying stack of identities. Some positive
+depth recurs exactly on true rows. If none recurs, depths tend to
+infinity and \cref{lem:run} applies. At a least recurring depth
+the permanently pending identities sit above a root-active term.
+A stream of these terms can be compared with a fixed stream by
+projection for failure and a contextual simulation for success.
+The cited theorem supplies that simulation on arbitrary contexts.
+The complement of \(\jj\) is \(\Pi^0_4\) by Post's theorem.
+One query followed by negation gives the claimed lower reduction
+for this endpoint. For the other endpoint take \(0'\), c.e.\ in
+itself, in \cref{thm:real}.
+\end{proof}
+
+\subsection{Related work and remaining questions}
+
+The comparison with a fixed partner has an antecedent in Scott's
+construction reported by Honsell and Ronchi Della Rocca
+\cite[\S5]{scott}. Their representation uses equality in a given
+lambda theory. Here the numerical tag fixes a syntactic target.
+The classical degree results for sensible lambda theories
+\cite{bbkv} concern theories identifying all unsolvable terms.
+Our grouped construction distinguishes \(\Omega\) from \(\Omega I\)
+by \cref{eq:channel}, since \(I\) cannot reach a frame.
+It need not respect beta conversion.
+
+A separate construction \cite{turing} realizes every degree
+enumerable in and computing \(0''\). Neither theorem describes
+all degrees in the corresponding interval. For a full classification
+one must decide which degrees computing \(0'\) with a representative
+c.e.\ in \(0'''\) occur. This includes the issue of degrees
+incomparable with intermediate jumps. Our finite bound uses the
+fixed target. It does not establish compactness for relations that
+allow both endpoints to reduce before comparison.
+
+\section{Formal verification and reproducibility}
+
+The formal development uses Lean 4.36.0 and Peng's
+\href{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{pinned sources}.
+An adaptive machine stores a natural-number configuration, computes
+the next query from it and updates it using the reply. Both decisions
+must terminate. Equivalence to enumerating both answers from finite
+oracle prefixes is proved in
+\lean{OracleMachine}{127}{adaptive\_iff}. The formal argument
+includes the required conversions between numerical predicates and
+jumps, and the relative priority proof
+\lean{HistoryDiagonal}{60}{injury}. The upper endpoint invokes the
+proved \lean{EnumerableActivity}{172}{identityComplete}.
+The finite reading in \cref{def:problem} is used throughout.
+No claim here concerns parameters on infinite terms.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declaration at the proof revision\\
+\midrule
+Two closed searches & \lean{AllBoundsCycle}{75}{dichotomySearch}\\
+Uniform coding & \lean{AllBounds}{28}{uniformLower}\\
+Bounds and endpoints & \lean{TLCA18}{199}{spectrumBounds},
+ \lean{TLCA18}{207}{spectrumEndpoints}\\
+Finite support and cutoff & \lean{PairedLink}{31}{support},
+ \lean{PairedFrame}{34}{cutoff}\\
+\Cref{thm:exact} & \lean{PairedFrame}{174}{characterized}\\
+Realization and strictness & \lean{TLCA18}{226}{realizeFirst},
+ \lean{TLCA18}{235}{firstIncomparable}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From a clean checkout of the
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/tree/b93c1be31bacfb1431916c5c6ef7b7f5688da816}{proof revision},
+with Git, Python 3.11 or later, Lean and Lake installed, run
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+Use a fresh output directory. The checker fetches the pinned proof,
+compares exact axiom lists and replays the exported declarations
+with Lean and Nanoda. The permitted axioms are propositional
+extensionality, classical choice and quotient soundness.
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematical constructions, Lean proofs,
+writing and internal review. This working paper has not undergone
+external peer review.
+
+\begin{thebibliography}{10}
+\bibitem{bbkv}
+H.~Barendregt, J.~Bergstra, J.~W. Klop and H.~Volken.
+\href{https://doi.org/10.2307/2271947}{Degrees of sensible lambda theories}.
+\emph{Journal of Symbolic Logic} 43(1), 1978.
+
+\bibitem{tlca}
+M.~Dezani-Ciancaglini, P.~Severi and F.-J.~de Vries.
+\href{https://tlca.di.unito.it/opltlca/problem18.pdf}{Trees for contextual equivalences}.
+TLCA List of Open Problems, problem 18, item 4, 2014 edition.
+
+\bibitem{friedberg}
+R.~M. Friedberg.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC528418/}{Two recursively enumerable sets of incomparable degrees of unsolvability}.
+\emph{PNAS} 43, 236--238, 1957.
+
+\bibitem{scott}
+F.~Honsell and S.~Ronchi Della Rocca.
+\href{https://doi.org/10.1016/0022-0000\%2892\%2990040-P}{An approximation theorem for topological lambda models and the topological incompleteness of lambda calculus}.
+\emph{Journal of Computer and System Sciences} 45(1), 49--75, 1992.
+
+\bibitem{marks}
+A.~Marks.
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf}{\emph{Computability theory}}.
+Lecture notes, 25 February 2024, \S\S15--16 and 24.
+
+\bibitem{muchnik}
+A.~A. Muchnik.
+On the unsolvability of the problem of reducibility in the theory of
+algorithms. \emph{Doklady Akademii Nauk SSSR} 108(2), 194--197, 1956.
+
+\bibitem{peng}
+X.~Peng.
+\href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus}.
+Manuscript and Lean sources, 12 December 2026.
+
+\bibitem{sdv}
+P.~Severi and F.-J.~de Vries.
+\href{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf}{Order structures on B\"ohm-like models}.
+CSL, 2005.
+
+\bibitem{trees}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/263971ed6035615084944c08621e0355d1337163/output/pdf/trees.pdf}{The complexity of comparing lambda trees}.
+Companion manuscript, 13 December 2026, pp.~3--4 and appendices.
+
+\bibitem{turing}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/263971ed6035615084944c08621e0355d1337163/output/pdf/turing.pdf}{Intermediate Turing degrees for contextual equality}.
+Companion manuscript, 13 December 2026.
+\end{thebibliography}
+\end{document}
