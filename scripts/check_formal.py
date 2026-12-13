@@ -70,7 +70,10 @@ def verify(root):
                "HistoryStage", "HistoryLimit", "HistoryDiagonal",
                "MarkFrame", "MarkExposure", "MarkBank", "TuringParity", "TuringCompare",
                "TuringResult", "TuringContrast", "AllBoundsCycle", "AllBounds",
-               "PairedLink", "PairedList", "PairedFrame", "PairedDegree", "TLCA18")
+               "PairedLink", "PairedList", "PairedFrame", "PairedDegree",
+               "DivergentFloor", "DivergentTests", "DivergentClosure", "DivergentEquality",
+               "DivergentCodes", "DivergentCost", "DivergentEnumeration", "DivergentProjection",
+               "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

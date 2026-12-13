@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: See C030 for the two directed tests
 
+- [A016: Pairs without weak head forms](../research/approaches/A016.md) (active)
+  - Owner: Codex TLCA-18-dark
+  - Next: Test whether disagreement here is a difference of two sets enumerable in the second jump
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

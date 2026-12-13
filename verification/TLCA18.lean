@@ -18,7 +18,7 @@ import Basis
 import Effective
 import Kleene
 import Comparison
-import AllBounds
+import DivergentProjection
 import PairedDegree
 namespace TLCA18
 open Interaction
@@ -241,5 +241,29 @@ theorem firstIncomparable :
   refine ⟨x,y,a,b,?_⟩
   simp only [(agreement_eq x).1,(agreement_eq y).1,Oracle.adaptive_iff]
   exact h
+
+/-- A necessary computability-theoretic condition on disagreement. -/
+theorem projectionBound {x : T → Bool}
+    (h : Index.Computable (fun n => Index.code (x (Index.read n)))) :
+    Divergent.Projects (Oracle.neg (agreementAt x)) := by
+  rw [(agreement_eq x).1]
+  exact Divergent.projects (Spectrum.decidableCE h)
+
+/-- Each realizable degree outside the lower cone of the second jump
+computes a difference of two sets c.e. in that jump which escapes it too. -/
+theorem lowerDifference {x : T → Bool}
+    (h : Index.Computable (fun n => Index.code (x (Index.read n))))
+    (d : ¬ Oracle.Adaptive (agreementAt x) Oracle.second) :
+    ∃ U, Divergent.Difference Oracle.second U ∧ Oracle.Adaptive U (agreementAt x) ∧
+      ¬ Oracle.Adaptive U Oracle.second := by
+  have w : ¬ Oracle.Reduces (Oracle.neg (agreementAt x)) Oracle.second := by
+    intro a
+    apply d
+    apply Oracle.adaptive_iff.mpr
+    have k := a.flip
+    rwa [Divergent.doubleNeg] at k
+  obtain ⟨U,u,r,t⟩ := (projectionBound h).below w
+  exact ⟨U,u,Oracle.adaptive_iff.mpr (r.trans (Oracle.Reduces.refl _).flip),
+    fun g => t (Oracle.adaptive_iff.mp g)⟩
 
 end TLCA18

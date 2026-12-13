@@ -1156,6 +1156,25 @@
       "reviews": [
         "reviews/spectrum.md"
       ]
+    },
+    {
+      "id": "A016",
+      "title": "Pairs without weak head forms",
+      "status": "active",
+      "path": "research/approaches/A016.md",
+      "owner": "Codex TLCA-18-dark",
+      "next_step": "Test whether disagreement here is a difference of two sets enumerable in the second jump",
+      "depends_on": [
+        "A014",
+        "C001",
+        "C022",
+        "C026",
+        "C029"
+      ],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
     }
   ]
 }
