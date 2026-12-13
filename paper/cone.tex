@@ -260,8 +260,14 @@ and remove \(r\leq\min(d_n,d_{n+1})\) outer arguments. With
 \begin{equation}\label{eq:move}
  Q_n I^{a+h}\ \wh\ Q_{n+1} I^{b+h}.
 \end{equation}
-The bare \(Q_n\) first exposes a root redex on its time argument.
-Then the \(a\) iterations of \(K\) consume the first \(a\) arguments
+With \(\nu_n=S^n\overline{0}\), the bare \(Q_n\) first exposes
+a root redex on its time argument, giving
+\[
+ Q_n\wh f_-\,x\,\nu_n\,K\,\bigl(f_+\,x\,\nu_n\,J\,Q_{n+1}\bigr).
+\]
+The two counts act as Church iterators
+\(\overline m=\lambda f z.f^m(z)\) on their respective arguments.
+The \(a\) iterations of \(K\) consume the first \(a\) arguments
 by \(K\,V\,I\wh V\). The \(b\) iterations of \(J\) add \(b\)
 arguments by \(J\,V\wh V I\). Both identities hold with any
 unchanged suffix, by induction on the iterations. In particular the
@@ -465,9 +471,12 @@ the right side is identical. This covers \(I\).
 
 No tape reduct can be a clock. Joining it with the unfolding would
 give a later clock whose body has the form in \cref{eq:inversion}.
-The common reduct is an abstraction, so cannot be \(Z_0=H H\),
-even when the original clock was \(Z_0\). A clock with one binder
-has body \(H H\), and one with more binders has a lambda body. Both are impossible. A cell reduct cannot be a
+The common reduct is an abstraction. If the clock starts at
+\(Z_0=H H\), the first step must be \(Z_0\to_\beta Z_1\).
+At \(Z_1\) the body \(H H\) has operator \(H\), an abstraction,
+whereas the body in \cref{eq:inversion} has operator \(c\,C'\).
+With more binders the clock body itself is an abstraction.
+Thus no clock works. A cell reduct cannot be a
 clock either, since the clock reaches an abstraction. Therefore a
 clock on the left retains its outer binders and its final application
 on the right. Both occurrences of \(H\) are normal, so the clock
@@ -595,10 +604,15 @@ For a certificate satisfying several step tests, use the cell test
 first, then beta, then safe exchange. Query the finitely many cell
 bits in the chosen path using \(F\).
 
-Freeze the path and these bits. Decode every natural number as
-a list of constructors, with tags 0 and 1 for application on each
-side and \(a+2\) for binding \(a\). All codes denote contexts,
-and all named contexts are covered. For a coded context \(c\) and stage
+Freeze the path and these bits. Decode context code zero as the
+hole. At \(1+\pair{\pair{a,u},v}\) apply a constructor to the
+context of code \(v\). Tags \(a=0,1\) place the hole-bearing
+context on the left or right of an application with fixed term of
+code \(u\). A tag \(a=b+2\) binds \(b\) and ignores \(u\).
+Term codes \(\pair{0,n},\pair{1,n},\pair{k+2,n}\) denote index
+\(n\), abstraction over term \(n\), and application of term \(k\)
+to term \(n\), respectively. Recursive calls use smaller numbers.
+All codes denote contexts and all named contexts are covered. For a coded context \(c\) and stage
 \(s\), compute a parity \(p(c,s)\). Beta and safe tape steps
 contribute zero by \cref{lem:frame,lem:safe}. For a cell step whose
 two bits differ, count one if both exposure searches in

@@ -97,7 +97,7 @@
     "paper/tlca18.sty": "533ac4adfc7de750b470be0e767679c6b0cff8817b55dae20946cce27127bc87",
     "paper/build_tex.py": "9693db2d2eddb82f69273fe33a96edc0a8dfd517e3ef903a0265aad063278ce9",
     "paper/package.py": "b2048bc589bfb06eaa73395c199797b98f53ca7f97fd5605f3f107483d656cdc",
-    "output/TLCA-18-sources.zip": "b768ca4cb714929e2b6ba167a448d1e927dbc8341d1e9ef826134905eab6a09c"
+    "output/TLCA-18-sources.zip": "4bd2a8b638f303d47956e930d743d6cbd946d3d73ab1ee9aeb610da25850fa02"
   },
   "papers": {
     "boundaries": {
@@ -123,8 +123,8 @@
       "links": 40,
       "distinct_urls": 40,
       "sha256": {
-        "paper/cone.tex": "bc37df436d89ee23488bad18e3cafc867fee555678ae592145f450de7f9b1906",
-        "output/pdf/cone.pdf": "d931205ee5436d8834bbe381aaa0aedbcdc41ed93f6aed9d8ecd01b0bbbe6633"
+        "paper/cone.tex": "02ca5c6dc5148e52b63b25dbb0577ebb4299d5d05454fae25a740da600f9feaa",
+        "output/pdf/cone.pdf": "d0cad140c61c29a111efea18c05103820faa281d23957702dfb92b09cb34cf79"
       }
     },
     "degrees": {
