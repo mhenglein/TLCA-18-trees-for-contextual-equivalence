@@ -67,6 +67,20 @@
       "commit": "167fe0b1164c5ee13d58063b324ec1ab07c62fe1",
       "papers": "projection",
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "578ec2b6fbe0ce62a2e3a765b3a1365c667adfe3",
+      "papers": "all fourteen journal articles",
+      "source": "output/TLCA-18-sources.zip",
+      "archive_sha256": "b5d7b17530fcd43a069bdc4ba2050c647eb98e589ee44269fbf41d0d8c78bc0b",
+      "pages": 94,
+      "internal_links": 251,
+      "external_annotations": 525,
+      "distinct_external_targets": 434,
+      "distinct_addresses": 207,
+      "previous_distinct_targets": 422,
+      "omitted_targets": 0,
+      "byte_comparison": "PASS"
     }
   ],
   "shared": {
