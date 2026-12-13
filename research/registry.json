@@ -314,15 +314,19 @@
     {
       "id": "C012",
       "title": "Number of replacement sites",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C012.md",
       "owner": "Codex TLCA-18-sites",
-      "next_step": "Decide the one-site question for literal members",
+      "next_step": "Recheck the unbounded witness, paper and clean replay",
       "depends_on": [
-        "A005"
+        "C007",
+        "C011"
       ],
       "evidence": [
-        "research/approaches/A005.md"
+        "verification/Sites.lean",
+        "verification/Branches.lean",
+        "verification/Hierarchy.lean",
+        "verification/axioms.json"
       ],
       "reviews": []
     },

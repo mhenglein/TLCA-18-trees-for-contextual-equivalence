@@ -72,9 +72,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Keep the lambda-definability and index coding boundary explicit
 
-- [C012: Number of replacement sites](../research/claims/C012.md) (conjectured)
+- [C012: Number of replacement sites](../research/claims/C012.md) (supported)
   - Owner: Codex TLCA-18-sites
-  - Next: Decide the one-site question for literal members
+  - Next: Recheck the unbounded witness, paper and clean replay
 
 - [C013: Other lambda theories](../research/claims/C013.md) (conjectured)
   - Owner: Codex TLCA-18 integration

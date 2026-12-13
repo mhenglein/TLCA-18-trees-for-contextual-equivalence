@@ -10,6 +10,9 @@ import Upper
 import Levels
 import Diagonal
 import Coding
+import Sites
+import Branches
+import Hierarchy
 
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
