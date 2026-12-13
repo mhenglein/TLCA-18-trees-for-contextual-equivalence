@@ -1236,6 +1236,26 @@
       ]
     },
     {
+      "id": "A019",
+      "title": "Two enumerations above the second jump",
+      "status": "active",
+      "path": "research/approaches/A019.md",
+      "owner": "Codex TLCA-18-unique",
+      "next_step": "Check both implications, review and replay",
+      "depends_on": [
+        "C026",
+        "C031"
+      ],
+      "evidence": [
+        "verification/UniqueRows.lean",
+        "verification/UniqueChoice.lean",
+        "verification/UniqueTower.lean",
+        "verification/UniqueControls.lean",
+        "verification/TLCA18.lean"
+      ],
+      "reviews": []
+    },
+    {
       "id": "C031",
       "title": "Projecting disagreement on divergent pairs",
       "status": "established",

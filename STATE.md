@@ -2,6 +2,10 @@
 
 ## Active on 13 December 2026
 
+[A019](research/approaches/A019.md) tests a unique witness and two successive relative enumerations as equivalent forms of the projection condition for disagreement that computes 0″. [Issue 74](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/74) and [issue 75](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/75) cover this numerical question. The local Lean files require clean replay and review. Neither equivalence would imply realizability by a decidable X.
+
+The published journal edition is [0768c99](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/0768c99da234574e905c08f853c3d6072da85fe6). Rebuilding the standalone archive at [578ec2b](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/578ec2b6fbe0ce62a2e3a765b3a1365c667adfe3) reproduced all fourteen PDFs.
+
 [The exclusion milestone](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/6fe08140576c045d51fd2e63017d821ee700740b) is on main. Both GitHub checks passed. [A018](research/approaches/A018.md) covers the journal edition of all fourteen articles. The [source archive](output/TLCA-18-sources.zip), [review](reviews/journal.md) and [hashes](results/papers.json) accompany the [paper index](paper/README.md). The publication changes leave the proof inputs and scope unchanged. On integration the three publication worktrees release their paths. [Issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) records the public revision and readback.
 
 [C031](research/claims/C031.md) gives a necessary condition by projecting disagreement on pairs without a weak head reduct. [C032](research/claims/C032.md) excludes one degree strictly between 0″ and 0‴ even for c.e. parameters. Thus the two outer bounds do not suffice. The proof at [fde7f86](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fde7f862928ac19a1add2e0fae9e87e35dbf7f94) passed all 1,445 axiom checks. Lean and Nanoda accepted 7,023 declarations.

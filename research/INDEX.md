@@ -78,6 +78,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Maintain the source archive with future revisions
 
+- [A019: Two enumerations above the second jump](../research/approaches/A019.md) (active)
+  - Owner: Codex TLCA-18-unique
+  - Next: Check both implications, review and replay
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

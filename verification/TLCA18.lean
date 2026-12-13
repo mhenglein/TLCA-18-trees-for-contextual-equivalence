@@ -19,6 +19,7 @@ import Effective
 import Kleene
 import Comparison
 import GenericCover
+import UniqueControls
 import PairedDegree
 namespace TLCA18
 open Interaction
@@ -283,5 +284,32 @@ theorem excludedDegree :
   exact Generic.exclude (Divergent.projects d) ⟨z.1.flip,z.2.trans (by
     have k := (Oracle.Reduces.refl (Oracle.neg (Spectrum.decision X))).flip
     rwa [Divergent.doubleNeg] at k)⟩
+
+/-- Numerical equivalences for the projection restriction. These do
+not assert that a parameter can realize every such degree. -/
+theorem projectionForms {F : Oracle.Pred} (d : Oracle.Adaptive Oracle.second F) :
+    (Divergent.Projects F ↔ UniqueRows.Single Oracle.second F) ∧
+    (Divergent.Projects F ↔
+      ∃ G, Oracle.Adaptive Oracle.second G ∧ Oracle.CE Oracle.second G ∧
+        Oracle.Adaptive G F ∧ Oracle.CE G F) := by
+  have b := Oracle.adaptive_iff.mp d
+  refine ⟨UniqueRows.singleIff b,?_⟩
+  simp only [Oracle.adaptive_iff]
+  exact UniqueRows.twoStepsIff b
+
+/-- Disagreement is enumerable in a lower oracle which is itself
+enumerable in the second jump. No relation between the two enumerations
+is assumed beyond the reductions in the conclusion. -/
+theorem twoEnumerations {x : T → Bool}
+    (h : Index.Computable (fun n => Index.code (x (Index.read n))))
+    (d : Oracle.Adaptive Oracle.second (agreementAt x)) :
+    ∃ G, Oracle.Adaptive Oracle.second G ∧ Oracle.CE Oracle.second G ∧
+      Oracle.Adaptive G (agreementAt x) ∧ Oracle.CE G (Oracle.neg (agreementAt x)) := by
+  have a := (Oracle.Reduces.refl (agreementAt x)).flip
+  have b := (Oracle.Reduces.refl (Oracle.neg (agreementAt x))).flip
+  rw [Divergent.doubleNeg] at b
+  obtain ⟨G,i,e,r,t⟩ := (UniqueRows.twoStepsIff
+    ((Oracle.adaptive_iff.mp d).trans b)).mp (projectionBound h)
+  exact ⟨G,Oracle.adaptive_iff.mpr i,e,Oracle.adaptive_iff.mpr (r.trans a),t⟩
 
 end TLCA18

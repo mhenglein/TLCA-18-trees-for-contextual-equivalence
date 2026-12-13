@@ -65,3 +65,7 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 ## Publication and future revisions
 
 [A018](approaches/A018.md) covers the fourteen articles at the completed proof checkpoint. Follow the [permanent publication rules](../AGENTS.md#publication-standard-for-every-manuscript-and-revision). Keep the editable sources, standalone archive, PDF paths, links to declarations and reproducible checks together. Refresh the archive for any change in the sources. Keep the spectrum question separate.
+
+## Numerical condition in the upper interval
+
+[A019](approaches/A019.md) tests whether a disagreement problem computing 0″ meets the projection condition exactly when it can be built by two successive relative enumerations from 0″. Test an equivalent single-witness form, including tail queries. Keep the realization problem and the cases without access to 0″ open.
