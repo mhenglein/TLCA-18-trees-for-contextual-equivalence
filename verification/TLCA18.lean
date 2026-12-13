@@ -17,7 +17,7 @@ import Obstructions
 import Basis
 import Effective
 import Kleene
-
+import Comparison
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
 open Interaction

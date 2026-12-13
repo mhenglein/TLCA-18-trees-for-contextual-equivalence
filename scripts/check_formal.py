@@ -57,7 +57,13 @@ def verify(root):
                "Numeric", "Arithmetic", "Course", "ListCodes", "TermCodes", "TreeRec",
                "BetaCodes", "DiagonalCodes", "FrameCodes", "Waves", "Bounds", "ClockCodes",
                "NormalForms", "IndexSets", "ApplicationTest", "Completeness", "Schemes",
-               "Certificates", "SingleSearch", "IndexTheorem", "Kleene", "TLCA18")
+               "Certificates", "SingleSearch", "IndexTheorem", "Kleene",
+               "BerTree", "BerEvents", "BerLaws", "BerRun", "BerStream",
+               "BerBound", "RealPR", "TopSync", "TopCodes", "TopResult",
+               "BerHard", "BerUpper", "BerSound", "ActiveDepth", "ActiveStack",
+               "ActiveMachine", "ActiveSync", "ActiveHard", "ActiveBound", "EnumerableActivity",
+               "OracleLabels", "Spectrum", "SpectrumCodes", "SpectrumParameter", "SpectrumResult",
+               "Comparison", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)
