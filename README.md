@@ -2,7 +2,7 @@
 
 **Can a tree capture each of the five ways to compare pure lambda terms in every context?** Yes. Xuyang Peng proved the five finite cases of [TLCA 18](https://tlca.di.unito.it/opltlca/problem18.pdf). We checked his [paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against the original open terms and capturing contexts.
 
-[Read the comparison paper](output/pdf/trees.pdf) · [LaTeX](paper/trees.tex) · [Lean](verification/Comparison.lean) · [Original scope and limits](research/claims/C001.md)
+[Read the comparison paper](output/pdf/trees.pdf) · [LaTeX](paper/trees.tex) · [Lean](verification/Comparison.lean) · [Original scope and limits](research/claims/C001.md) · [Download all 14 LaTeX sources](https://raw.githubusercontent.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/main/output/TLCA-18-sources.zip) · [Build the papers](paper/README.md#build)
 
 ## Which Turing degrees can decidable X realize?
 

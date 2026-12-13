@@ -1,225 +1,293 @@
-% Compile with Tectonic or XeLaTeX. See paper/README.md.
-\documentclass{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{tlca18}
-\note{A closed term for the diagonal search}{4}{Relative strong activity}
+
+\emergencystretch=3em
+\newcommand{\whred}{\mathrel{\to_{\mathrm{wh}}^{*}}}
+\newcommand{\betared}{\mathrel{\to_{\beta}^{*}}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Church}[1]{\overline{#1}}
+\newcommand{\Z}{Z}
+\newcommand{\Rep}{\mathcal{R}}
+
+\title{A closed term for the diagonal search}
+\author{}
+\date{13 December 2026}
 
 \begin{document}
-\noteBody{11.4}{16.2}{7.5}
+\maketitle
 
-\notePage{An explicit representation proof}{A closed term for the diagonal search}
+\begin{abstract}
+We construct, in the pure lambda calculus, one closed term realizing the
+unbounded finite-stage search used in the complexity and replacement-site
+arguments for TLCA Problem 18.  For the checked stage predicate \(B(x,k)\),
+the term \(U\) satisfies \(U\,\Church{x}\betared Z\) exactly when some stage
+\(k\) passes.  If no stage passes, no finite reduction of \(U\,\Church{x}\)
+reaches an abstraction.  The construction is verified in Lean from a weak-head
+loop, closure under represented data, and a syntax fold with capture-avoiding
+substitution.  The proof constructs the required representative directly.
+\end{abstract}
 
-As a warm-up, use the stage test x = k. Start at k = 0 and try successive stages. For x = 2 the
-first two tests fail and the third returns true. With a different program using constant false,
-every stage fails. A proof about the chosen strategy alone would leave open the possibility that
-some other reduction reaches a result.
+\section{The representation problem}
 
-\heading{Theorem}
+As a small example, let a stage test be \(B(x,k)\equiv (x=k)\).  Starting at
+\(k=0\), input \(x=2\) fails twice and succeeds at the third stage.  A different
+test that is constantly false fails forever.  It is not enough to analyse one
+chosen reduction schedule: another reduction could in principle reach a result.
 
-Fix the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Coding.lean\#L79}{finite stage test} B(x,k) on page 4. There is a closed pure lambda term U such that, for every natural x,
-U C(x) reduces to Z exactly if some natural k has B(x,k) true. Here C(x) is the canonical Church
-numeral \(\lambda\)f.\(\lambda\)z.f iterated x times on z, and Z = C(0). When no stage succeeds it
-cannot even reduce to an abstraction. We use finite \(\beta\)-reduction at any position, including
-below a lambda.
+\begin{theorem}[Closed realizer of the search]\label{thm:realizer}
+Fix the finite stage predicate \(B(x,k)\) of \cref{sec:search}.
+There is a closed pure lambda term \(U\) such that, for every natural number
+\(x\),
+\[
+ U\,\Church{x}\betared Z
+ \quad\Longleftrightarrow\quad
+ \exists k\in\Nat\; B(x,k),
+\]
+where \(\Church{x}=\lambda f.\lambda z.f^x z\) and
+\(Z=\Church{0}=\lambda f.\lambda z.z\).  If no stage succeeds, then
+\(U\,\Church{x}\) cannot reduce to an abstraction.
+\end{theorem}
 
-One U discharges the same premise in the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/output/pdf/boundaries.pdf}{complexity lower bound} and in the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/output/pdf/sites.pdf}{unbounded replacement example}. The original proofs use the
-standard representation of partial recursive functions. Here we build a representative of just this
-search in Lean.
+The reduction is finite, may occur at any position including below a lambda,
+and uses ordinary capture-avoiding substitution.  The same \(U\) discharges the
+representation premise in the complexity lower bound and in the unbounded
+replacement example.  The earlier argument invoked a general
+lambda-definability theorem \cite{diagonal}. We build the required
+instance directly, using Peng's weak head factorization \cite{peng}.
 
-\heading{The loop}
+\section{The weak-head loop}\label{sec:loop}
 
-Let F be a closed term implementing B. Given closed representations x and k, F x k must select its
-true or false branch by deterministic weak head steps. Let S implement successor. Pages 2–4
-construct these programs. A weak head step contracts the root or steps in the function position.
+Let \(F\) be a closed term implementing \(B\), and let \(S\) implement
+successor.  A weak-head step contracts the root or steps in the function
+position of the left spine.  Define
+\[
+\begin{aligned}
+ W&=\lambda w.\lambda x.\lambda k.
+       F\,x\,k\,Z\,(w\,w\,x\,(S\,k)),\\
+ U&=\lambda x.W\,W\,x\,Z.
+\end{aligned}
+\]
+Let \(d(0)=Z\) and \(d(k+1)=S\,d(k)\).  Round \(k\) is
+\(W\,W\,\Church{x}\,d(k)\).
 
-\highlight{\sffamily\bfseries}{12}{18}{accent}{%
-W = \(\lambda\)w.\(\lambda\)x.\(\lambda\)k. F x k Z (w w x (S k))\\
-U = \(\lambda\)x. W W x Z}
+\begin{lemma}[Round behavior]\label{lem:round}
+Three weak-head contractions transform round \(k\) into
+\[
+ F\,\Church{x}\,d(k)\,Z\,(W\,W\,\Church{x}\,d(k+1)).
+\]
+If \(B(x,k)\) holds, the term reaches \(Z\); otherwise it reaches exactly the
+next round.
+\end{lemma}
 
-U C(x) enters round 0 in one step. Write d(0) = Z and d(k+1) = S d(k). By induction d(k) represents
-k. Round k is W W C(x) d(k). Three head contractions give F C(x) d(k) Z (W W C(x) d(k+1)). This
-takes head steps to Z if B(x,k) holds, and to exactly round k+1 otherwise. If any stage succeeds,
-induction on its distance from the current stage gives a finite path to Z. Earlier success only
-shortens it.
+\begin{proof}
+The Boolean specification of \(F\) selects the first branch on a true stage
+and the second branch on a false stage.  The definitions of \(d(k)\) and
+successor give the numeral invariant by induction.  A successful stage gives a
+finite path to \(Z\), and a success found earlier only shortens the path.
+\end{proof}
 
-\heading{Why a failed search never produces a lambda}
+\begin{proof}[Proof of the positive direction of \cref{thm:realizer}]
+The initial term enters round zero by one weak-head step.  Apply
+\cref{lem:round} until the first successful stage.
+\end{proof}
 
-Call a term live if some finite weak head path takes it to a round of the failing run. A live term
-can take a head step to another live term. Use the first step of the path, or start the next round
-if the path is empty. Since a weak head step is unique, every finite head reduct stays live. An
-abstraction has no such step. Yet \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L104}{Peng’s factorization lemma} says that any full reduction to an abstraction entails a
-weak head path to an abstraction. The abstraction reached may have a different body. Either way it
-cannot be live.
+\section{Failed search and factorization}\label{sec:failed}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L42}{unfoldCycle}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L53}{forever}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L88}{roundStep}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L96}{find}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L128}{delayed}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L132}{empty}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L140}{searchTerm}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L144}{both applications}\sep
-\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/CoreRed.lean\#L96}{H.det}\sep
-\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{X. Peng, First-Visit Trees (2026)}}
+Assume all stages fail.  Call a term live when some finite weak-head path takes
+it to a round of the failing run.  A live term can take a head step to another
+live term: use the first step of the path, or start the next round if the path
+is empty.  Weak-head reduction is deterministic, so every finite head reduct
+remains live.  An abstraction has no such step.
 
-\notePage{Finite programs}{How to verify a representation}
+\begin{lemma}[No abstraction on failure]\label{lem:no-lambda}
+If no stage passes, no finite \(\beta\)-reduct of \(U\,\Church{x}\) is an
+abstraction.
+\end{lemma}
 
-For each type A, write R(a,p) when term p represents a value a of A. Require R(a,p) whenever p
-reaches q by weak head steps and R(a,q). Write Real(a) if R(a,p) for some closed p. For a function f
-from A to B, R(f,t) means R(f(a),t p) for every a of A and every closed p with R(a,p). At Boolean
-type R(b,t) means that for all closed u and v, t u v takes weak head steps to u if b is true, and to
-v otherwise.
+\begin{proof}
+By the weak-head factorization lemma, any full reduction to an abstraction
+entails a weak-head path to an abstraction, although the body of the final
+abstraction need not be the body of the first one.  This contradicts liveness:
+every finite weak-head reduct of the initial term remains a live round, while an
+abstraction cannot be live.
+\end{proof}
 
-\heading{Composition, pairing and binding}
+Since \(Z\) is itself an abstraction, \cref{lem:no-lambda} proves the negative direction:
+if the term reduced to \(Z\), it would first reduce to an abstraction and hence
+contradict the lemma.
 
-Application of two closed representatives implements application of the values. \(\lambda\)x.x
-implements identity, \(\lambda\)x.\(\lambda\)y.x implements constants, and
-\(\lambda\)f.\(\lambda\)g.\(\lambda\)x.f x (g x) combines two functions pointwise. A pair of values
-is represented by a term taking weak head steps to \(\lambda\)k.k u v for closed representatives u
-and v. Select either component by applying the corresponding Boolean. To turn a function h on pairs
-into one on two arguments use \(\lambda\)x.\(\lambda\)y.h (\(\lambda\)k.k x y). Closedness makes
-substitution under these binders literal.
+\section{Represented data and finite programs}\label{sec:represented}
 
-These rules suffice for the finite expressions below. Replace a pair of inputs by a single argument
-with two projections, then combine applications pointwise. A proof tactic selects the rules by
-syntax. Each application of a rule is checked by Lean. This constructs an existence proof without
-assuming that every mathematical function is a program.
+For a represented type \(A\), write \(\Rep(a,p)\) when the closed term \(p\)
+represents \(a\).  Representation is stable under weak-head expansion:
+whenever \(p\whred q\) and \(\Rep(a,q)\), also \(\Rep(a,p)\).  Write
+\(\operatorname{Real}(a)\) when some closed term represents \(a\).
 
-\heading{Folds}
+For a function \(f:A\to B\), a closed term \(t\) represents \(f\) when
+\(\Rep(f(a),t\,p)\) for every \(a\) and every closed \(p\) representing \(a\).
+At Boolean type, \(t\) represents \(b\) when, for all closed alternatives \(u,v\),
+it weak-head reduces to \(u\) for true and to \(v\) for false.
 
-At natural number type R(n,p) requires R(f iterated n times on a, p s z) for every represented type
-D, function f from D to D and start a of D with closed representatives s and z. Church numerals meet
-this condition by induction. Successor adds one application. Iterating on pairs (index, value) gives
-primitive recursion, hence addition, multiplication and equality.
+\subsection{Composition, pairing, and binding}
 
-For every D, represented combiner c from A and D to D and start z in D, a list program applied to
-their closed representatives must represent the right fold. The empty list is
-\(\lambda\)c.\(\lambda\)z.z. Given closed codes u and v of head and tail, the cons code
-\(\lambda\)c.\(\lambda\)z.c u (v c z) works by the function rule twice. The identity program exposes
-the fold. A map is this fold with the empty output and the combiner that prefixes each transformed
-element. For filtering, use the predicate to select the prefixed or unchanged list.
+Application composes closed representatives.  The identity and constant
+functions are represented by \(\lambda x.x\) and
+\(\lambda x.\lambda y.x\).  Pointwise combination is represented by
+\(\lambda f.\lambda g.\lambda x.f\,x\,(g\,x)\).  A pair of values is represented
+by a term reducing to \(\lambda k.k\,u\,v\); Boolean selectors extract a
+component.  A function on pairs is curried by
+\(\lambda x.\lambda y.h\,(\lambda k.k\,x\,y)\).  Closedness makes substitution
+under these binders literal.
 
-For primitive recursion, start at (0,z) and send (i,a) to (i+1,f i a). Induction gives the stage and
-the desired value. For equality, a zero first input tests the other for zero. A successor rejects
-zero and otherwise compares the two predecessors.
+These rules suffice for the finite expressions below.  Pair inputs, projections,
+pointwise application, abstraction, and folds are assembled by selecting the
+corresponding rule by syntax.  Each rule is checked by Lean; no claim that every
+mathematical function has a program is made.
 
-All these specifications are preserved by head expansion. A head path in the function lifts through
-any number of arguments, and the output relation is preserved by expansion. For a Boolean or pair
-simply concatenate head paths.
+\subsection{Natural numbers and folds}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L10}{Model}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L18}{Real}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L53}{Real.combine}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L86}{Real.curry}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L199}{numeral}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/DataFolds.lean\#L54}{Real.natRec}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/DataFolds.lean\#L86}{Real.foldL}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L22}{Real.tree}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L120}{Real.below}}
+At natural-number type, \(\Rep(n,p)\) requires that applying \(p\)
+to any represented step and initial value at any represented type give
+a representative of the result
+of iterating a represented function \(n\) times on a represented start value.
+Church numerals satisfy this by induction, successor adds one application, and
+iteration on pairs \((\text{index},\text{value})\) gives primitive recursion,
+addition, multiplication, and equality.
 
-\notePage{Open syntax as data}{Substitution and one-step reduction}
+For a represented combiner \(c\) and start \(z\), the empty list is
+\(\lambda c.\lambda z.z\), and a cons code is
+\(\lambda c.\lambda z.c\,u\,(v\,c\,z)\).  Folding gives list maps and filters:
+map uses an empty output and a combiner that prefixes the transformed element;
+filter selects either the prefixed or unchanged list.  Primitive recursion starts
+at \((0,z)\) and maps \((i,a)\) to \((i+1,f(i,a))\).  Equality tests zero
+against zero and compares predecessors otherwise.  All specifications are
+preserved by head expansion, since a head path in the function lifts through
+arguments and output representations are stable.
 
-An open term is finite syntax. The program representing that syntax is closed. For example, the
-variable with index 7 can be stored using the numeral C(7). No evaluation of that free variable
-occurs.
+\section{Open syntax as data}\label{sec:syntax}
 
-\heading{Syntax fold}
+The program handles open terms as finite syntax.  For example,
+variable index \(7\) is stored by \(\Church{7}\).  For any represented type \(D\),
+provide a variable handler \(v:\Nat\to D\), a lambda handler \(D\to D\), and an
+application handler \(D\times D\to D\).  A syntax code must represent its fold
+under every closed representation of these handlers.
 
-For any represented type D, supply three handlers. The variable handler takes a number to D, the
-lambda handler takes D to D, and the application handler takes two values of D to D. For every
-choice of closed programs v,l,a for them, a code p for a term must make p v l a represent its fold
-in D.
+For a variable \(i\), use
+\(\lambda v.\lambda l.\lambda a.v\,\Church{i}\).  For a lambda body code \(p\),
+use \(\lambda v.\lambda l.\lambda a.l\,(p\,v\,l\,a)\); for an application
+with codes \(p,q\), use \(\lambda v.\lambda l.\lambda a.a\,(p\,v\,l\,a)\,(q\,v\,l\,a)\).
+Three head contractions and the function rule verify each code by structural
+induction.  Folding into a pair of syntax and result retains both child terms
+and computed values.
 
-For a variable i use \(\lambda\)v.\(\lambda\)l.\(\lambda\)a.v C(i). For a lambda with body code p
-use \(\lambda\)v.\(\lambda\)l.\(\lambda\)a.l (p v l a). For an application with codes p and q use
-\(\lambda\)v.\(\lambda\)l.\(\lambda\)a.a (p v l a) (q v l a). Three head contractions followed by
-the function rule verify each code. Thus every finite term has a closed code by structural
-induction. Folding into pairs of syntax and a result makes both the original child terms and their
-computed values available.
+\subsection{Environments and substitution}
 
-\heading{Environments beneath binders}
+Use de Bruijn indices with zero for the nearest binder.  To rename by \(r\),
+fold into functions of \(r\).  Under a lambda lift \(r\) by fixing zero and
+sending \(i+1\) to \(r(i)+1\); raise shifts every free index by one.
 
-Use de Bruijn indices with zero for the nearest binder. To rename by r, fold into functions of r. A
-variable i becomes variable r(i). Rename both children of an application. At a lambda rename its
-body by the lift taking zero to zero and i+1 to r(i)+1, then restore the lambda. Write raise for
-renaming each free index by successor.
+Substitution by \(\sigma\) returns \(\sigma(i)\) at variable \(i\), acts on
+both children of an application, and under a binder uses the lifted environment
+that maps zero to variable zero and \(i+1\) to \(\operatorname{raise}(\sigma(i))\).
+Instantiation of \((\lambda.b)\,u\) is the special case sending zero to \(u\)
+and \(i+1\) to variable \(i\).  These definitions keep new bound occurrences
+fixed and prevent capture.
 
-Substitution by \(\sigma\), a function from numbers to terms, returns \(\sigma\)(i) at variable i.
-It acts on both children of an application. Under a lambda, use the substitution sending zero to
-variable zero and i+1 to raise(\(\sigma\)(i)). Both lifted environments are programs by primitive
-recursion. Instantiation at the redex (\(\lambda\).b) u is one special case of this substitution. In
-b, send zero to u and i+1 to variable i. This removes one binder. The definitions keep new bound
-occurrences fixed and prevent capture of the substituted free indices.
+\subsection{All one-step reducts}
 
-\heading{Enumerating all one-step reducts}
+A variable has no reducts.  Under a lambda, wrap each body reduct.  At an
+application, include reductions in either child and, when the function is a
+lambda, add the root contraction using the substitution program above.  The
+three cases are exhaustive.  Structural induction proves that every listed
+step is valid and every valid step is listed; this is a finite syntax fold with
+rebuilt children and the substitution operations.
 
-A variable has none. Under a lambda wrap each body step in a lambda. At an application, include all
-steps of either child, keeping the other fixed. Add the root contraction just described when the
-function is a lambda. These three cases exhaust the ordinary \(\beta\)-rules. Inductively every
-listed step is valid and each valid step is listed. This is a syntax fold with rebuilt children,
-finite lists and the substitution programs above.
+\section{The exact finite search}\label{sec:search}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L33}{Real.varCode}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L42}{Real.lamCode}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L51}{Real.appCode}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L120}{Real.below}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L93}{Real.rename}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L107}{Real.subst}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L142}{Real.next}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Upper.lean\#L19}{Upper.step}}
+Write \(\Om=(\lambda x.x\,x)(\lambda x.x\,x)\).
+Pair numbers by \(\langle a,b\rangle=(a+b)^2+a\).  Encode a variable, lambda,
+and application by \(3i\), \(3b+1\), and \(3\langle a,b\rangle+2\), respectively.
+Encode an empty list by zero and a cons by one plus a pair.  The pairing intervals
+are disjoint, and no decoding procedure is needed.
 
-\notePage{The exact test}{Finite derivations as data}
+Start with no terms and the empty equation list.  At stage \(n+1\), retain the
+old pool, add variable \(n\), all lambdas over old terms, all applications of
+old terms, and prefix each old list by each old pair.  If the old pools have
+\(u\) terms and \(v\) lists, the next lengths are
+\[
+  1+2u+u^2,\qquad v(1+u^2).
+\]
+Finite syntax and list induction gives coverage at a finite stage.
 
-\heading{Pools and codes}
+Fix syntax \(t\) and a designated equation \(e\).  At each stage retain old
+conclusions and add the following finite set of consequences, all using old
+premises: identities and one-step reductions; symmetry, lambda wrapping,
+componentwise application, and transitive composition; and, for each old list
+containing \(e\), say \(G\), the generator
+\[
+  \Om Z = \Om\bigl(t\,\Church{\operatorname{code}(t,G)}\bigr).
+\]
+If \(e\) is already an old conclusion, add every pair of old terms.  New
+conclusions may leave the current syntax pool.  With \(c\) old conclusions, \(r\)
+old one-step reductions, \(u\) old terms and \(v\) old lists, the next list has
+at most \(3c+2c^2+u+r+v+u^2\) entries, counting repeats.
 
-Start with no terms and just the empty list of equations. For stage n+1 retain all entries from
-stage n. Add variable n and all lambdas and applications built from old terms. Prefix each old list
-by each pair of old terms. If the old pools have u terms and v lists, the new lengths are
-1+2u+u\textsuperscript{2} and v(1+u\textsuperscript{2}), counting repeats. Structural induction
-covers all terms and lists, taking the maximum of the child stages.
+Define \(B(x,k)\) by testing all stage-\(k\) term/list pairs whose joint code is
+\(x\), and accepting exactly when some equation in the list occurs in its own
+system by stage \(k\).  A missing code is false.  Any finite witness fits by
+taking the maximum of its input and proof stages.  Syntax folds implement each
+round, primitive recursion repeats \(k\) rounds, and finite disjunction checks
+all candidates.  Thus a closed \(F\) on representations of \(x,k\) selects
+exactly the branch for \(B(x,k)\), completing the construction of \(U\).
 
-Pair a and b by (a+b)\textsuperscript{2}+a. At fixed sum s the codes lie between
-s\textsuperscript{2} and s\textsuperscript{2}+s, strictly below (s+1)\textsuperscript{2}, and
-determine a. Code a variable, lambda or application by three times the index, child code or paired
-child codes, plus tag 0, 1 or 2 respectively. An equation is a pair of term codes. An empty list has
-code 0 and a cons code is one plus the pair of head and tail codes. Write code(t,L) for the pair of
-the term and list codes. These folds are injective by induction. No decoding is needed.
+\section{Verification and reproducibility}\label{sec:verification}
 
-\heading{One finite round of inference}
+The Lean scope is the stated representation relation, weak-head loop, finite
+data combinators, open syntax fold, de Bruijn renaming and substitution, exact
+one-step enumeration, and the finite search predicate.  It constructs the
+closed representative and proves both directions of the search
+theorem, including failure against unrestricted reduction.
 
-Fix syntax t and a designated equation e. Start with no conclusions. At stage n+1 retain the old
-conclusions and make just the following additions, all from stage n.
+\begin{flushleft}
+\begin{description}
+  \item[Loop and failure.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L42}{\texttt{unfoldCycle}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L53}{\texttt{forever}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L88}{\texttt{roundStep}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L96}{\texttt{find}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L128}{\texttt{delayed}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L132}{\texttt{empty}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L140}{\texttt{searchTerm}}.
+  \item[Represented data.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L10}{\texttt{Model}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L18}{\texttt{Real}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L53}{\texttt{Real.combine}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L86}{\texttt{Real.curry}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Realizer.lean\#L199}{\texttt{numeral}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/DataFolds.lean\#L54}{\texttt{Real.natRec}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/DataFolds.lean\#L86}{\texttt{Real.foldL}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L22}{\texttt{Real.tree}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L120}{\texttt{Real.below}}.
+  \item[Syntax, substitution, and steps.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L33}{\texttt{Real.varCode}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L42}{\texttt{Real.lamCode}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L51}{\texttt{Real.appCode}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L93}{\texttt{Real.rename}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L107}{\texttt{Real.subst}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/TermFolds.lean\#L142}{\texttt{Real.next}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Upper.lean\#L19}{\texttt{Upper.step}}.
+  \item[Finite search.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/SearchProgram.lean\#L90}{\texttt{Real.rules}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/SearchProgram.lean\#L95}{\texttt{Real.facts}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/SearchProgram.lean\#L111}{\texttt{Real.search}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Coding.lean\#L99}{\texttt{Represents}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Coding.lean\#L83}{\texttt{searchCode}}.
+  \item[External factorization.] \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L104}{Peng's factorization lemma}, \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/CoreRed.lean\#L96}{determinism}, and \href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Peng's paper}.
+  \item[The search and its applications.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Coding.lean\#L79}{stage test},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/output/pdf/boundaries.pdf}{complexity lower bound},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/output/pdf/sites.pdf}{unbounded replacement example},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/UnboundedSearch.lean\#L144}{applications of the search}.
+\end{description}
+\end{flushleft}
 
-• For each term in the old pool add its equation with itself and with each one-step reduct. Add the
-reverse and the lambda wrapping of each old conclusion. For every two old conclusions add
-componentwise application and, if the middle terms match, their transitive composite.
+The relevant inputs are pinned to revision \texttt{ccc3fa4}; its exact-axiom
+manifest is \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/axioms.json}{available online}.  Reproduction requires Git, Python 3.11 or later, and Lean 4.36.0.  Run
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+This command includes the exact axiom audit and kernel replay.
 
-• For each old list G containing e add \(\Omega\) Z = \(\Omega\) (t C(code(t,G))), with \(\Omega\) =
-(\(\lambda\)x.x x)(\(\lambda\)x.x x). This constructs syntax without running t. If e is an old
-conclusion, also add every pair of terms from the old pool. New conclusions can leave the pool. With
-c old conclusions and r steps listed from the old terms, the new list has at most
-3c+2c\textsuperscript{2}+u+r+v+u\textsuperscript{2} entries.
+\paragraph{Disclosure.}
+AI systems assisted with mathematical constructions, Lean development,
+writing and internal review. This manuscript has not undergone external
+peer review.
 
-\heading{Selecting the result}
+\begin{thebibliography}{9}
+\bibitem{tlca18}
+M. Dezani-Ciancaglini, P. Severi, and F.-J. de Vries,
+\emph{Trees for contextual equivalences}, TLCA problem 18, 2014 edition.
+\newblock \href{https://tlca.di.unito.it/opltlca/problem18.pdf}{Problem sheet}.
 
-B(x,k) tests all terms t and lists L from pool k with code(t,L) = x. It accepts exactly if some e in
-L occurs by stage k in its own system for t. A missing code gives false. Any finite witness fits at
-the maximum of its input and proof stages. Folds implement each finite round, primitive recursion
-runs k rounds, and finite disjunction tests the candidates. Hence a closed F on any representations
-of x and k selects exactly the branch for B(x,k), as required on page 1.
+\bibitem{peng}
+X. Peng, \emph{First-Visit Trees for Contextual Equivalence in the Lambda Calculus}, 2026.
+\newblock \href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Paper}.
 
-\highlight{\sffamily}{10.4}{14}{muted}{%
-At revision ccc3fa4 run python3 scripts/check\_formal.py for the exact axiom audit and both kernel
-checks. The numerical classification of program indices is a separate mathematical argument.}
+\bibitem{diagonal}
+\emph{The complexity of recovering \(\beta\)-conversion}, 2026.
+\newblock \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/research/claims/C011.md}{Proof notes}.
+\end{thebibliography}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/SearchProgram.lean\#L90}{Real.rules}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/SearchProgram.lean\#L95}{Real.facts}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/SearchProgram.lean\#L111}{Real.search}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Coding.lean\#L99}{Represents}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/Coding.lean\#L83}{searchCode}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/research/claims/C011.md}{The diagonal construction}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/ccc3fa46b018024f8377a0791d09834d46e65d97/verification/axioms.json}{Axiom manifest}}
 \end{document}

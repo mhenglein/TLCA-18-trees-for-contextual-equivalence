@@ -1,36 +1,41 @@
-% Compile with Tectonic or XeLaTeX. See paper/README.md.
-\documentclass{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{tlca18}
-\note{An intermediate many-one degree for contextual equality}{9}{An intermediate many-one degree}
-\newcommand{\prooflink}[3]{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/verification/#1.lean\#L#2}{#3}}
+\newcommand{\prooflink}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/verification/#1.lean\#L#2}{#3}}
 \newcommand{\red}{\mathrel{\rightarrow_\beta^*}}
 \newcommand{\Rt}{\mathop{\rm Root}}
 \newcommand{\mx}{\mathbin{<_{\rm m}}}
 \newcommand{\sa}{A_X}
+\title{An intermediate many-one degree for contextual equality}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\noteBody{11.55}{16.1}{7}
-
-\notePage{Result}{An intermediate many-one degree\\for contextual equality}
-
-\highlight{\rmfamily}{12.3}{16.9}{ink}{%
+\maketitle
+\begin{abstract}
 A decidable choice of allowed arguments can make comparison strictly harder than a
 \(\Pi_2\)-complete problem and strictly easier than a \(\Pi_3\)-complete one.
-The key is to count changes of answer along a finite proof, in each context separately.}
+The key is to count changes of answer along a finite proof, in each context separately.
+We prove the strict bounds on all finite open pairs in Lean.
+Allowing adaptive oracle queries gives this example degree \(0''\).
+\end{abstract}
 
-\heading{Theorem\sep One fixed parameter, all pairs}
+\section{One fixed parameter for all pairs}\label{sec:result}
 
+\begin{theorem}\label{thm:main}
 Write \(E_X\) for relative strong-activity agreement. There are primitive recursive sets
 \(Y,X\) of finite pure lambda terms with
 \[
              E_Y \ \mx\ E_X \ \mx\ E_{\emptyset}.
 \]
 The endpoints are \(\Pi_2\)-complete and \(\Pi_3\)-complete respectively. Both \(E_X\)
-and its complement lie in \(\Pi_3\). Here \(A\mx B\) means a total computable map
+and its complement lie in \(\Pi_3\).
+\end{theorem}
+Here \(A\mx B\) means a total computable map
 \(f\) satisfies \(n\in A\) if and only if \(f(n)\in B\), with no such map back.
 We use the arithmetical hierarchy, with alternating number quantifiers over a computable
 matrix, starting universally for \(\Pi_n\).
 
-\heading{What the observer sees}
+\subsection{What the observer sees}
 
 Write \(P\red Q\) for zero or more finite beta steps anywhere. A term \(R\) is
 root-active if every reduct can reach a redex at its root. Equivalently, it has no top
@@ -44,12 +49,11 @@ terms up to bound renaming by natural numbers. The grammar for contexts allows
 a hole, binding over a context, and application with the context on either side.
 We use finite reachability throughout. No closure property of \(X\) is assumed.
 
-Xuyang Peng's first-visit trees solve the five finite representation problems of TLCA 18.
+Xuyang Peng's first-visit trees \cite[Theorem 1.1]{peng} solve the five finite representation problems of TLCA 18 \cite{tlca}.
 His fourth equality is exactly \(E_X\). We study its complexity as \(X\) varies.
-We construct the middle parameter on pages 2–4. Appendices C and D prove the endpoints.
+We construct the middle parameter in \cref{sec:construction,sec:replacement,sec:strict}. The arguments in \cref{sec:lower,sec:upper} prove the endpoints.
 
-\heading{Example\sep Two comparisons ask opposite questions}
-
+\begin{example}[Opposite comparisons]\label{ex:two}
 Let \(I=\lambda x.x\), \(\Omega=(\lambda x.xx)(\lambda x.xx)\).
 For a fixed \(\Pi_2\)-complete set \(S\), we build closed terms \(M_n\) such that
 \[
@@ -60,19 +64,11 @@ The empty context already distinguishes the two constants. Every reduct of
 \(\Omega\) is the same root redex. Every reduct of \(\Omega I\) is \(\Omega I\)
 itself, a top form with a permanent argument \(I\) excluded by our \(X\).
 The main issue is to control comparison on all other pairs.
+\end{example}
 
-\vfill
-\sources{\source{https://tlca.di.unito.it/opltlca/problem18.pdf}{Problem 18, item 4}\sep
-\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Peng, Theorem 1.1}\sep
-\prooflink{SpectrumResult}{43}{Lower endpoint}\sep \prooflink{BerHard}{45}{Upper endpoint}\\
-\source{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf\#page=6}{Severi and de Vries, Def. 5(8)}\sep
-\prooflink{TLCA18}{118}{Ordinary beta and Peng's trees}\sep
-\prooflink{TLCA18}{127}{Main theorem in Lean}\sep \prooflink{DegreeResult}{63}{Two comparisons}}
+\section{What a finite path certifies}\label{sec:construction}
 
-\noteBody{11.45}{15.55}{6.3}
-\notePage{Construction}{What a finite path certifies}
-
-\heading{A sequence of closed terms}
+\subsection{A sequence of closed terms}
 
 Take \(S(n)\) of the form \(\forall j\,\exists k\,F(n,j,k)\) with \(F\) primitive
 recursive. A computable matrix can be put in this form by including a computation
@@ -100,6 +96,11 @@ A true pulse selects the first branch, so \(P_t I\) reaches
 \(P_{t+1}\) and leaves the argument \(I\) pending. Both rounds reach
 \(P_{t+1}I\).
 
+\begin{lemma}\label{lem:mark}
+The term \(M_n\) cannot reach an abstraction. It is root-active
+exactly when \(n\in S\).
+\end{lemma}
+\begin{proof}
 If \(n\in S\), the whole term contracts at its root infinitely often. Thus
 \(M_n\) is root-active. Weak-head factorization would expose any reachable top
 form along this run, after which a root redex is impossible.
@@ -108,10 +109,11 @@ If \(n\notin S\), take \(t\) after the last pulse, or zero if there were none.
 Now \(P_t\) alone contracts at its root in every round. Hence \(P_t\) is
 root-active and cannot expose an abstraction. So \(M_n\red P_t I\), a top form.
 Thus \(M_n\) is not root-active in this case. In neither case can it reach
-an abstraction (see the appendix). Let
-\(U_0=\Omega,\ U_1=\Omega I,\ U_{n+2}=M_n\). Call these terms marks.
+an abstraction (see \cref{sec:binding}).
+\end{proof}
+Let \(U_0=\Omega,\ U_1=\Omega I,\ U_{n+2}=M_n\). Call these terms marks.
 
-\heading{A decidable test for finite paths}
+\subsection{A decidable test for finite paths}
 
 Join terms by a path of beta reductions in either direction and replacements of one
 mark by another anywhere in the syntax. Allow the empty path. Connectivity \(D_0\)
@@ -131,12 +133,7 @@ even when the clock is an argument. Define \(X\) to contain
 exactly the terms \(v_i\,v_j\,K_t\,P\,Q\) with variable tags and a valid path
 certificate from \(P\) to \(Q\) of code at most \(t\). No member is closed.
 
-\vfill
-\sources{\prooflink{DegreeResult}{20}{Machines}\sep \prooflink{BerRun}{18}{Recurring contractions}\sep
-\prooflink{RealPR}{135}{Boolean programs}\sep \prooflink{DegreePath}{31}{Paths}\sep
-\prooflink{DegreePath}{122}{Verifier}\sep \prooflink{Complexity}{24}{Clock}\sep \prooflink{DegreeFrame}{40}{Parameter}}
-
-\notePage{Replacement lemma}{When can one edge change the answer?}
+\section{When can one edge change the answer?}\label{sec:replacement}
 
 Write \(W(P)\) for reachability of \(X\). A frame \(v_i\,v_j\,K_t\,P\,Q\)
 satisfies \(W\) exactly when \(P\,D_0\,Q\). Given a path, advance the clock until its code fits. Conversely, a reduct keeps
@@ -153,7 +150,7 @@ It succeeds on \(P\). Thus \(P\,E_X\,Q\) implies \(P\,D_0\,Q\).
 For closed terms \(\sa\) is just root activity, since every outer argument of a
 closed reduct is closed.
 
-\heading{Tracking a single replacement}
+\subsection{Tracking a single replacement}
 
 Fix marks \(U,V\). Link identical variables, link under abstraction and application,
 and link any reduct of \(U\) to any reduct of \(V\). This covers a replacement after
@@ -171,7 +168,7 @@ every subterm admits a weak head form, whereas a closed marked reduct admits non
 The linked payloads stay connected by transitivity. The frame test allows
 a larger clock for their new path.
 
-\heading{Exposure lemma}
+\subsection{Exposure lemma}
 
 Say \(p\) exposes \(U\) if \(p\red u\,A_1\cdots A_j\) with \(U\red u\)
 and all \(A_i\in X\). Then \(\sa(p)\) equals \(\Rt(U)\). Indeed, if \(u\) can never become
@@ -180,9 +177,12 @@ The outer application persists in every reduct. It cannot itself be root-active,
 so a successful reduct must already have a successful function. Conversely
 append \(A\) to any successful reduct of \(u\). Iterate and use beta invariance.
 
+\begin{lemma}\label{lem:expose}
 For linked \(p,q\), the answers differ exactly
 when they expose \(U,V\) respectively and the two root bits differ.
+\end{lemma}
 
+\begin{proof}
 For necessity match a reduction to a witness. Induct on its argument count.
 With a last argument, unless the whole term is marked, the
 other side has a matching application and its argument can reach \(X\).
@@ -192,13 +192,10 @@ reduction. A structural link would reflect that top form, since reaching an
 abstraction is preserved. Hence the pair is marked. Restore the stripped
 arguments, reducing them to hits. This proves necessity and the first assertion
 gives sufficiency. In particular two marks agree in every context exactly when
-their root bits agree, proving the example on page 1.
+their root bits agree, proving \cref{ex:two}.
+\end{proof}
 
-\vfill
-\sources{\prooflink{DegreeFrame}{64}{Frame test}\sep \prooflink{DegreeLink}{90}{Simulation}\sep
-\prooflink{DegreeExposure}{86}{Exposure lemma}\sep \prooflink{DegreeExposure}{103}{Mark equality}}
-
-\notePage{Strictness}{A uniform bound over all contexts}
+\section{A uniform bound over all contexts}\label{sec:strict}
 
 Fix any valid path from \(P\) to \(Q\) and plug each vertex into the same context \(C\).
 The parity of the number of edges where the answer changes is precisely the
@@ -207,9 +204,9 @@ through \(\Omega I\) back to \(\Omega\) changes twice in the empty context and
 zero times in \((\lambda z.I)[\,]\). Both give even parity. The count is over edges,
 even when a context duplicates an input.
 
-\heading{Two finite bounds}
+\subsection{Two finite bounds}
 
-Beta edges contribute zero. On a replacement edge use the exposure lemma.
+Beta edges contribute zero. On a replacement edge use \cref{lem:expose}.
 Exposure is computably enumerable. Search certificates up to \(s\) for both
 exposures. For each mark write its root bit as \(\forall a\,\exists b\,R(a,b)\),
 where \(a\) tests a finite reduction and \(b\) witnesses a further root redex.
@@ -227,21 +224,25 @@ writing \(\delta(C)\) for actual disagreement, the order is
          \quad p(C,k,s)=\delta(C).
 \]
 
-Agreement requires a path \(w\) and, for each valid path \(l\), context \(C\) and bound \(h\),
+Write \(V(l)\) for validity of a path code and \(p_l\) for its parity.
+For every code \(l\), context \(C\) and bound \(h\), agreement requires
 \[
-       \exists k\ge h\ \exists t\ \forall s\ge t\quad p(C,k,s)=0.
+ \exists w\ \exists k\ge h\ \exists t\ \forall s\ge t\quad
+ V(w)\land(\neg V(l)\lor p_l(C,k,s)=0).
 \]
-Disagreement requires, for every valid path and every \(h\),
+For every code \(l\) and bound \(h\), disagreement requires
 \[
-       \exists C\ \exists k\ge h\ \exists t\ \forall s\ge t\quad p(C,k,s)=1.
+ \exists C\ \exists k\ge h\ \exists t\ \forall s\ge t\quad
+ \neg V(l)\lor p_l(C,k,s)=1.
 \]
-With no path this is vacuous. Both tests are \(\Pi_3\).
-Choose \(w\) in the existential block after \(l,C,h\). Compute parity on \(l\)
-alone. For either converse take \(h\) at the threshold of a fixed valid \(l\).
+Without a valid path, agreement fails and disagreement holds vacuously.
+Both tests are \(\Pi_3\). The witness \(w\) never enters the parity
+calculation. For either converse take \(h\) at the threshold of a fixed valid \(l\).
 This works because the threshold is independent of \(C\).
 
-\heading{Why both inequalities are strict}
+\subsection{Why both inequalities are strict}
 
+\begin{proof}[Conclusion of the proof of \cref{thm:main}]
 Let \(e\in d(A)\) iff every output of program \(e\) on input \(e\) lies in \(A\).
 Divergence passes vacuously. This preserves \(\Pi_2\) and \(\Pi_3\) by adding
 the output and run certificate to the first universal block.
@@ -250,28 +251,53 @@ For such a map \(f\) with program index \(e\), totality and determinism give
 \(e\in d(A)\) iff \(f(e)\in A\), contradicting the reduction.
 
 If \(E_X\le_{\rm m} E_Y\), then \(E_X\le_{\rm m} S\) by completeness of \(S\).
-Page 1 gives \(\overline S\le_{\rm m} S\). Complement both sides using the same
-map. Now \(d(S)\le_{\rm m} S\le_{\rm m}\overline S\), a contradiction.
+The second comparison of \cref{ex:two} reduces \(\overline S\) to
+\(E_X\). Composing gives \(\overline S\le_{\rm m}S\), so the same map
+reduces \(S\) to \(\overline S\). Now \(d(S)\le_{\rm m} S\le_{\rm m}\overline S\), a contradiction.
 If \(E_X\) were \(\Pi_3\)-hard, \(d(\overline{E_X})\) would reduce to \(E_X\),
-also impossible. The forward reductions follow from the first comparison on
-page 1 and the \(\Pi_3\) upper bound, by completeness of \(S\) and the endpoints.
+also impossible. The forward reductions follow from the first comparison in \cref{ex:two} and the \(\Pi_3\) upper bound, by completeness of \(S\) and the endpoints.
+\end{proof}
 
-Both polarities in \(\Pi_3\) put \(E_X\) in \(\Delta_3\). By Post's theorem and
+\begin{corollary}
+The Turing degree of \(E_X\) is \(0''\).
+\end{corollary}
+\begin{proof}
+Both polarities in \(\Pi_3\) put \(E_X\) in \(\Delta_3\). By Post's theorem \cite{marks} and
 \(\Pi_2\)-hardness its Turing degree is \(0''\), the lower endpoint's degree.
-See \prooflink{TLCA18}{143}{the formal proof} and page 9.
+See \prooflink{TLCA18}{143}{the formal proof} and \cref{sec:verification}.
+We recall the two directions at level three. A set enumerable in the second jump is
+\(\Sigma_3\) by two finite-prefix approximations. Conversely a \(\Sigma_3\)
+test searches for a successful \(\Pi_2\) instance using that jump. Both
+polarities allow a decision by dovetailing. The complement of the second jump
+is \(\Pi_2\), so hardness also gives the reverse Turing reduction.
+\end{proof}
 
-\vfill
-\sources{\prooflink{DegreeParity}{52}{Path limit}\sep \prooflink{DegreeUpper}{48}{Both matrices}\sep
-\prooflink{DegreeStrict}{27}{Diagonal}\sep \prooflink{DegreeStrict}{84}{Strictness}\sep
-\source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Marks, Thm. 16.7}}
+\section{Related work and scope}\label{sec:related}
 
-\noteBody{10.8}{14.4}{5.3}
-\notePage{Appendix A}{Binding, residuals and exposure}
+The question here is how comparison changes when the allowed arguments vary.
+The five tree representations are due to Xuyang Peng. For the fourth observation
+his full abstraction theorem transfers our bounds to equality of his trees.
+Our proof works directly with terms, so an expert can check the reduction
+without an algorithm for producing infinite trees. We allow open arguments,
+arbitrary capture on plugging and pure untyped contexts only. Our construction
+does not classify all decidable parameters.
 
-\heading{Reading the original observation}
+Barendregt, Bergstra, Klop and Volken \cite{bbkv} study degrees of lambda theories identifying
+all unsolvables. In our example both \(\Omega\) and \(\Omega I\) are unsolvable
+but have different answers. Endrullis, Hendriks and Bakhshi \cite{ehb} prove complexity
+results for other observations and for literal tree equality. We use the stream
+method for the upper endpoint. The intermediate degree uses a different device.
+A finite path lists all marks whose root bits can matter, even before the context
+is known. The exposure search may depend on that context.
 
-Item 4 uses a fixed set \(X\). In Severi and de Vries, Definition 5(8) gives the
-shape on page 1, with no closedness condition on the arguments. In the finite
+\appendix
+
+\section{Binding, residuals and exposure}\label{sec:binding}
+
+\subsection{Reading the original observation}
+
+Item 4 uses a fixed set \(X\). In Severi and de Vries \cite{sdv}, Definition 5(8) gives the
+shape in \cref{sec:result}, with no closedness condition on the arguments. In the finite
 reading of Definition 7(3), first reaching their set and then reaching that
 shape amounts to one finite reduction, by composition and the empty reduction.
 This is exactly Peng's \(\mathrm{SA}\ X\). His context grammar uses named capture.
@@ -288,14 +314,19 @@ many outer applications. Each argument reduction to a finite tree has a finite
 witness by induction on that tree. The remaining finite predecessor of the head
 is root-active by Peng's definition. Conversely embed a finite witness.
 The transfinite interpretation is conditional on external mathematics.
-Czajka's Corollary 6.6 identifies coinductive and strongly convergent
+Czajka's Corollary 6.6 \cite{czajka} identifies coinductive and strongly convergent
 reduction. Lemma 5.22 and Theorem 5.46 relate the finite predecessor test
 to infinitary root activity. The degree theorem uses finite reduction only.
 
-\heading{Two details behind the simulation}
+\subsection{Two details behind the simulation}
 
-Lemma. If \(p\) reaches top by any finite beta reduction, a finite prefix of
-its deterministic weak-head run already reaches top. Weak-head reduction contracts
+\begin{lemma}\label{lem:factor}
+If \(p\) reaches top by any finite beta reduction, a finite prefix of
+its deterministic weak-head run already reaches top.
+\end{lemma}
+
+\begin{proof}
+Weak-head reduction contracts
 a root redex if present, otherwise steps only in the operator of an application.
 Use Peng's \texttt{Red.factor}. For \(p\red q\) it gives a weak-head prefix
 ending in \(u\) and a residual reduction from \(u\) to \(q\) preserving the
@@ -310,14 +341,15 @@ would join that lambda with \(f\), giving a lambda reduct of \(f\). Thus
 This proves the lemma. Conversely if root activity fails, some reduct can
 never reach a whole-term redex. It is top, since in the application case
 a lambda reduct of its operator would give such a redex.
+\end{proof}
 
 In the pulse machine every round has a nonempty weak-head prefix. Infinitely
 many root contractions contradict the lemma's conclusion for any proposed top
 reduct. After the last pulse apply the same argument to the bare program.
 Its permanent application to \(I\) cannot join an abstraction. This proves
-both alternatives of page 2 under arbitrary finite reduction.
+both alternatives of \cref{sec:construction} under arbitrary finite reduction.
 
-For fixed \(U,V\), let \(L\) be the least link relation on page 3.
+For fixed \(U,V\), let \(L\) be the least link relation in \cref{sec:replacement}.
 If \(p\,L\,q\) and substitutions send every index to linked terms, the substituted
 terms are linked. Induct on the derivation. Variables use the hypothesis and
 applications use both premises. Under a binder map the new index to itself and
@@ -325,21 +357,14 @@ raise the old images by one. Raising preserves links by the same constructor
 induction, fixing closed marked reducts. In the mark case substitution fixes
 both sides. This proves the beta case even with copying. Filling a context uses
 the same renaming on both inputs and reflexivity on all fixed subterms. The
-exposure induction on page 3 decreases the length of the successful argument
+exposure induction in \cref{sec:replacement} decreases the length of the successful argument
 list. At length zero, a linked top application reflects a blocked function by
 matching reductions to a lambda. A linked variable or abstraction is already
 top on both sides. Only the mark rule can break this reflection.
 
-\vfill
-\sources{\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L189}{Peng, named contexts}\sep
-\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L91}{Factorization}\sep
-\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Infinitary.lean\#L143}{Finite arguments}\sep \prooflink{BerRun}{8}{Top forms}\sep
-\prooflink{DegreeLink}{55}{Substitution}\sep \prooflink{DegreeExposure}{50}{Reflection}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/research/claims/C002.md}{C002 and scope}}
-\noteBody{11.05}{15.1}{6}
-\notePage{Appendix B}{Programs and exact quantifiers}
+\section{Programs and exact quantifiers}\label{sec:programs}
 
-\heading{Programs, coding and a complete source}
+\subsection{Programs, coding and a complete source}
 
 Use any effective pairing with primitive recursive projections and code finite syntax
 by tagged lists or trees with primitive recursive folds. Use total decoding, assigning
@@ -351,12 +376,12 @@ One may take \(S\) to be totality of ordinary partial recursive programs. Haltin
 input \(j\) has a primitive recursive witness, a bounded run. Given
 \(\forall j\,\exists k\,F(n,j,k)\), generate the program on \(j\) searching for
 the first such \(k\), with \(n\) inserted as a constant. This proves completeness.
-The same coding lets us use the program for any total reduction on page 4.
+The same coding lets us use the program for any total reduction in \cref{sec:strict}.
 The formal proof uses a different complete representative, the index test for
 a total Boolean parameter whose accepted terms can always return after reduction.
 Only completeness is needed.
 
-For page 2, represent numbers by Church iterators \(\overline n f x=f^n x\), pairs
+For \cref{sec:construction}, represent numbers by Church iterators \(\overline n f x=f^n x\), pairs
 by \(\lambda c.c\,a\,b\) and booleans by the two projections.
 Zero, successor and projections have direct closed programs, and composition is
 application under abstraction. For recursion from \(g\) with step \(h\), iterate
@@ -366,7 +391,7 @@ unevaluated successor expressions. Test zero by iterating the constant false
 function from true. This supplies the branch selection used in each round,
 by weak-head normalization to the head of the selected application.
 
-\heading{The exact finite test and the position of the path witness}
+\subsection{The exact finite test and the position of the path witness}
 
 A challenge \(a\) codes a bound and a candidate reduct. Put \(R_i(a,b)=1\) if
 the candidate fails to occur in that bounded reduction from \(U_i\), or can
@@ -383,11 +408,11 @@ a bit initially zero precisely when
  H_i(C[p],s)\land H_j(C[q],s)\land [r_i(k,s)\ne r_j(k,s)] .
 \]
 Leave it unchanged on other edges. An edge satisfying both tests may be treated
-as a replacement by page 3. For an invalid path ignore the computed bit.
+as a replacement by \cref{sec:replacement}. For an invalid path ignore the computed bit.
 
 
 Write \(V(l)\) for validity of path code \(l\) between the given endpoints and
-\(p_l\) for its computed parity. The two matrices on page 4 expand to
+\(p_l\) for its computed parity. The two matrices in \cref{sec:strict} expand to
 \[
 \begin{array}{ll}
 \forall l,C,h\ \exists w,k\ge h,t\ \forall s\ge t &
@@ -402,15 +427,9 @@ may depend on \(l\). Only the supplied indices on its replacement edges give
 root queries. New copies or accidental occurrences change only the exposure
 searches. A true exposure stays witnessed at every larger stage.
 
+\section{Why the lower endpoint is complete}\label{sec:lower}
 
-\vfill
-\sources{\prooflink{Kleene}{260}{Computable reductions}\sep
-\prooflink{IndexTheorem}{29}{Complete representative}\sep \prooflink{RealPR}{109}{Realizers}\sep
-\prooflink{DegreeLimit}{31}{Root tests}\sep \prooflink{DegreeParity}{8}{Parity}}
-
-\notePage{Appendix C}{Why the lower endpoint is complete}
-
-\heading{Approximating a congruence by levels}
+\subsection{Approximating a congruence by levels}
 
 Let \(N_i\) be \(I\) under \(i\) vacuous lambdas and \(L_i=\Omega N_i\).
 At level \(a\), let \(B_a\) contain index 0 and precisely those \(n+1\) such
@@ -429,7 +448,7 @@ match to a token fixes it. Thus linking is transitive by induction on a
 composite pair of derivations. When either last rule is the token axiom, both
 endpoints are allowed tokens. In all other cases compose the structural
 premises. In particular this relation preserves immediate root redexes.
-The step simulation on page 3 applies because the tokens are closed and cannot
+The step simulation in \cref{sec:replacement} applies because the tokens are closed and cannot
 expose a lambda. To transfer root activity, match an arbitrary reduction of
 the second term, continue the first to a root redex and match back. Symmetry
 gives equivalence.
@@ -443,10 +462,10 @@ by bounded reductions, finite link derivations and finite witnesses for the
 required rows. Every certificate has a primitive recursive check and appears
 by some stage.
 
-\heading{Recovering precisely the intersection}
+\subsection{Recovering precisely the intersection}
 
 Let \(Y\) accept just \(v_i\,v_j\,K_t\,p\,q\) with \(p\,R_i\,q\) certified
-by stage \(t\). As on page 3, a frame reaches \(Y\) exactly for \(p\,R_i\,q\).
+by stage \(t\). As in \cref{sec:replacement}, a frame reaches \(Y\) exactly for \(p\,R_i\,q\).
 Advance its clock for one direction. For the converse all reducts preserve
 tags and reduce payloads independently, and \(R_i\) contains beta conversion.
 For every \(i\), the context \(\Omega(v_i\,v_0\,K_0\,p\,[\,])\) succeeds on
@@ -464,11 +483,7 @@ frame test. Transfer root activity and advance clocks to make all hits literal.
 Symmetry gives \(E_Y=\bigcap_a R_a\), a \(\Pi_2\) relation. By rigidity
 \(L_0\,R_a\,L_{n+1}\) iff \(n+1\in B_a\). Taking all levels proves hardness.
 
-\vfill
-\sources{\prooflink{Spectrum}{10}{Eligibility}\sep \prooflink{Spectrum}{87}{Transitivity}\sep \prooflink{SpectrumParameter}{58}{Frame test}\sep
-\prooflink{SpectrumParameter}{149}{All levels}\sep \prooflink{SpectrumResult}{25}{Token test}}
-
-\notePage{Appendix D}{Why the upper endpoint is complete}
+\section{Why the upper endpoint is complete}\label{sec:upper}
 
 With no allowed arguments, success is root activity, the complement of reaching
 top. The latter test is \(\Sigma_2\). Guess a reduct, then in the application
@@ -476,11 +491,11 @@ case check that no further reduction of its operator gives an abstraction.
 A difference in some context has one positive and one negative test, hence is
 \(\Sigma_3\) by combining their quantifiers. Thus \(E_{\emptyset}\) is \(\Pi_3\).
 
-\heading{Hardness by a stream of independent rows}
+\subsection{Hardness by a stream of independent rows}
 
 Fix any \(\Pi_3\) test \(\forall i\,\exists j\,\forall k\,G(n,i,j,k)\). Use
 a primitive recursive \(G\) by testing for absence of a negative computation
-certificate in the last universal quantifier. In the machine of page 2 set
+certificate in the last universal quantifier. In the machine of \cref{sec:construction} set
 \(F(n,i,j,k)=\neg G(n,i,j,k)\), with \(i\) an additional fixed input for each
 row. The row term \(R_i\) reaches top exactly when candidate \(j\) eventually
 stops changing, that is, when the row is true. Neither outcome exposes a lambda.
@@ -492,7 +507,7 @@ put
  D=\lambda r i c.c\,(g\,i)\,(r\,r\,(s\,i)),\qquad
  D_*=\lambda r c.c\,R_*\,(r\,r).
 \]
-Compare \(D\,D\,\overline 0\) with \(D_*D_*\). Their successive tails unfold by
+Compare \(D\,D\,\overline 0\) with \(D_*D_*\). The tails unfold by
 weak-head steps to \(\lambda c.c\,R_i\,T_{i+1}\) and
 \(\lambda c.c\,R_*\,T_*\), with \(T_i=D\,D\,(s^i\overline0)\) and
 \(T_*=D_*D_*\). Use the row generator with precisely these expressions for indices.
@@ -500,7 +515,7 @@ Applying the second projection \(i\) times, then the first once, exposes row
 \(i\). A failed row therefore separates. Inserting \(\overline n\) in the
 generator gives a computable reduction.
 
-\heading{Why no pure context sees a difference when all rows pass}
+\subsection{Why no pure context sees a difference when all rows pass}
 
 Assume every row passes. Define a relation by finite derivations only.
 Match identical variables, abstractions with related bodies and applications
@@ -526,75 +541,124 @@ lemma being proved. For a prefix consume its
 first step by determinism, or use induction if that prefix is empty.
 
 Hence lambda exposure transfers. If either side reaches top, take the weak-head
-prefix on page 5. At a top application the structural match preserves the
+prefix in \cref{sec:binding}. At a top application the structural match preserves the
 operator guard by transfer of lambda exposure. Variables and lambdas match,
 closed blocked pairs agree by definition, and both tails can reach a lambda.
 Extra prefixes preserve top by confluence. This proves agreement in every
 context and completes the reduction.
 
-\vfill
-\sources{\prooflink{BerHard}{12}{Uniform reduction}\sep \prooflink{TopSync}{105}{Step simulation}\sep
-\prooflink{TopSync}{195}{Stream comparison}\sep \prooflink{BerHard}{45}{Empty parameter}}
-
-\notePage{References and scope}{What the degree result adds}
-
-\heading{Prior results and limits}
-
-The question here is how comparison changes when the allowed arguments vary.
-The five tree representations are due to Xuyang Peng. For the fourth observation
-his full abstraction theorem transfers our bounds to equality of his trees.
-Our proof works directly with terms, so an expert can check the reduction
-without an algorithm for producing infinite trees. We allow open arguments,
-arbitrary capture on plugging and pure untyped contexts only. Our construction
-does not classify all decidable parameters.
-
-Barendregt, Bergstra, Klop and Volken study degrees of lambda theories identifying
-all unsolvables. In our example both \(\Omega\) and \(\Omega I\) are unsolvable
-but have different answers. Endrullis, Hendriks and Bakhshi prove complexity
-results for other observations and for literal tree equality. We use the stream
-method for the upper endpoint. The intermediate degree uses a different device.
-A finite path lists all marks whose root bits can matter, even before the context
-is known. The exposure search may depend on that context.
-
-\heading{Sources}
-
-\source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA open problem 18},
-2014, item 4. P. Severi and F.-J. de Vries,
-\source{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf}{Order Structures on Böhm-like Models},
-CSL 2005, Definitions 5--7, PDF pp. 5--6.
-
-X. Peng, \source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus},
-12 December 2026, Theorem 1.1 and pp. 2--8.
-\source{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{Lean development at 8f335ec}.
-Ł. Czajka, \source{https://lmcs.episciences.org/6194/pdf}{A new coinductive confluence proof for infinitary lambda calculus},
-LMCS, 2020, pp. 12--13, 19, 23 and 25.
-
-H. Barendregt, J. Bergstra, J. W. Klop and H. Volken,
-\source{https://doi.org/10.2307/2271947}{Degrees of sensible lambda theories},
-JSL 43(1), 1978, sections 1 and 4.
-J. Endrullis, D. Hendriks and R. Bakhshi,
-\source{https://arxiv.org/pdf/1207.0158\#page=32}{On the Complexity of Equivalence of Specifications of Infinite Objects},
-2012, Theorems 14--15 and discussion, pp. 32--34.
-
-A. Marks, \source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Computability theory},
-25 February 2024, Theorem 16.7. The oracle consequence on page 4 uses the two
-directions needed at level three. A set enumerable in the second jump is
-\(\Sigma_3\) by two finite-prefix approximations. Conversely a \(\Sigma_3\)
-test searches for a successful \(\Pi_2\) instance using that jump. Both
-polarities allow a decision by dovetailing. The complement of the second jump
-is \(\Pi_2\), so hardness also gives the reverse Turing reduction.
-
-\heading{Verification}
+\section{Formal verification and reproducibility}\label{sec:verification}
 
 The links lead to the Lean 4.36.0 proof, including both endpoint arguments,
 the many-one separation and the exact Turing degree of this example.
-The identification with transfinite reduction on page 5 uses the cited external
-results. The companion \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/output/pdf/turing.pdf}{Turing degree paper} uses a different parameter
+The identification with transfinite reduction in \cref{sec:binding} uses the cited external
+results. The companion \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/output/pdf/turing.pdf}{Turing degree paper} uses a different parameter
 for strict Turing inequalities. No priority or external review is claimed.
 
-\vfill
-\sources{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence}{Repository}\sep
-\prooflink{TLCA18}{143}{Exact oracle degree}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/paper/README.md}{Build instructions}\\
-With the pinned tools on PATH, run \texttt{python3.12 scripts/reproduce.py --formal --output ../TLCA-18-replay}.}
+\begin{description}
+\item[Comparison.]
+\prooflink{SpectrumResult}{43}{Lower endpoint},
+\prooflink{BerHard}{45}{Upper endpoint},
+\href{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf\#page=6}{Severi and de Vries, Def. 5(8)},
+\prooflink{TLCA18}{118}{Ordinary beta and Peng's trees}.
+\item[Main statements.]
+\prooflink{TLCA18}{127}{Main theorem in Lean},
+\prooflink{DegreeResult}{63}{Two comparisons}.
+\item[Construction.]
+\prooflink{DegreeResult}{20}{Machines},
+\prooflink{BerRun}{18}{Recurring contractions},
+\prooflink{RealPR}{135}{Boolean programs},
+\prooflink{DegreePath}{31}{Paths},
+\prooflink{DegreePath}{122}{Verifier},
+\prooflink{Complexity}{24}{Clock},
+\prooflink{DegreeFrame}{40}{Parameter}.
+\item[Paths and exposure.]
+\prooflink{DegreeFrame}{64}{Frame test},
+\prooflink{DegreeLink}{90}{Simulation},
+\prooflink{DegreeExposure}{86}{Exposure lemma},
+\prooflink{DegreeExposure}{103}{Mark equality}.
+\item[Parity and strictness.]
+\prooflink{DegreeParity}{52}{Path limit},
+\prooflink{DegreeUpper}{48}{Both matrices},
+\prooflink{DegreeStrict}{27}{Diagonal},
+\prooflink{DegreeStrict}{84}{Strictness}.
+\item[Binding and reduction.]
+\href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L189}{Peng, named contexts},
+\href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L91}{Factorization},
+\href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Infinitary.lean\#L143}{Finite arguments},
+\prooflink{BerRun}{8}{Top forms},
+\prooflink{DegreeLink}{55}{Substitution},
+\prooflink{DegreeExposure}{50}{Reflection},
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/research/claims/C002.md}{C002 and scope}.
+\item[Machine model.]
+\prooflink{Kleene}{260}{Computable reductions},
+\prooflink{IndexTheorem}{29}{Complete set},
+\prooflink{RealPR}{109}{Realizers},
+\prooflink{DegreeLimit}{31}{Root tests},
+\prooflink{DegreeParity}{8}{Parity}.
+\item[Lower endpoint.]
+\prooflink{Spectrum}{10}{Eligibility},
+\prooflink{Spectrum}{87}{Transitivity},
+\prooflink{SpectrumParameter}{58}{Frame test},
+\prooflink{SpectrumParameter}{149}{All levels},
+\prooflink{SpectrumResult}{25}{Token test}.
+\item[Upper endpoint.]
+\prooflink{BerHard}{12}{Uniform reduction},
+\prooflink{TopSync}{105}{Step simulation},
+\prooflink{TopSync}{195}{Stream comparison},
+\prooflink{BerHard}{45}{Empty parameter}.
+\item[Reproduction.]
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence}{Repository},
+\prooflink{TLCA18}{143}{Exact oracle degree},
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/paper/README.md}{Build instructions}.
+\end{description}
+
+The proof uses Lean and Lake 4.36.0. From the
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/tree/116bc17949ffc895ae24ddb4af6066558fa00b0b}{verified revision},
+with Git and Python 3.11 or later, run
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+Use a fresh output directory. This fetches Peng's pinned sources,
+checks the exact axiom lists and replays the export with Lean and
+Nanoda. The permitted axioms are propositional extensionality,
+classical choice and quotient soundness.
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematical constructions, Lean proofs,
+writing and internal review. No external peer review has taken place.
+
+\begin{thebibliography}{9}
+
+\bibitem{tlca}
+M.~Dezani-Ciancaglini, P.~Severi and F.-J.~de Vries. \href{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA open problem 18}, 2014, item 4.
+
+\bibitem{sdv}
+P. Severi and F.-J. de Vries,
+\href{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf}{Order Structures on B\"ohm-like Models},
+CSL 2005, Definitions 5--7, PDF pp. 5--6.
+
+\bibitem{peng}
+X. Peng, \href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus},
+12 December 2026, Theorem 1.1 and pp. 2--8.
+\href{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{Lean development at 8f335ec}.
+
+\bibitem{czajka}
+{\L}. Czajka, \href{https://lmcs.episciences.org/6194/pdf}{A new coinductive confluence proof for infinitary lambda calculus},
+LMCS, 2020, pp. 12--13, 19, 23 and 25.
+
+\bibitem{bbkv}
+H. Barendregt, J. Bergstra, J. W. Klop and H. Volken,
+\href{https://doi.org/10.2307/2271947}{Degrees of sensible lambda theories},
+JSL 43(1), 1978, sections 1 and 4.
+
+\bibitem{ehb}
+J. Endrullis, D. Hendriks and R. Bakhshi,
+\href{https://arxiv.org/pdf/1207.0158\#page=32}{On the Complexity of Equivalence of Specifications of Infinite Objects},
+2012, Theorems 14--15 and discussion, pp. 32--34.
+
+\bibitem{marks}
+A. Marks, \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Computability theory},
+25 February 2024, Theorem 16.7.
+\end{thebibliography}
 \end{document}

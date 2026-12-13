@@ -60,7 +60,7 @@ This follow-up uses Peng's framework. See [related work](../sources/README.md#cl
 
 ## How hard is recovery?
 
-[Four pages and appendix](../output/pdf/indices.pdf) · [End-to-end Lean theorem](../verification/TLCA18.lean#L106) · [Proof guide](../research/claims/C018.md) · [Review](../reviews/indices.md) · [Clean replay](../results/indices.json)
+[Index paper](../output/pdf/indices.pdf) · [End-to-end Lean theorem](../verification/TLCA18.lean#L106) · [Proof guide](../research/claims/C018.md) · [Review](../reviews/indices.md) · [Clean replay](../results/indices.json)
 
 The set of all terms (0 A) A, with 0 a free variable, recovers beta conversion. Its test makes [one literal comparison](../research/claims/C010.md) of two subtrees. A bottom-up finite state recognizer cannot work.
 

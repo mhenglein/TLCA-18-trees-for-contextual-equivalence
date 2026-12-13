@@ -1216,6 +1216,26 @@
       ]
     },
     {
+      "id": "A018",
+      "title": "Journal edition of the fourteen completed articles",
+      "status": "completed",
+      "path": "research/approaches/A018.md",
+      "owner": "Released",
+      "next_step": "Maintain the source archive with future revisions",
+      "depends_on": [
+        "A017"
+      ],
+      "evidence": [
+        "results/papers.json",
+        "output/TLCA-18-sources.zip",
+        "paper/package.py",
+        "paper/README.md"
+      ],
+      "reviews": [
+        "reviews/journal.md"
+      ]
+    },
+    {
       "id": "C031",
       "title": "Projecting disagreement on divergent pairs",
       "status": "established",

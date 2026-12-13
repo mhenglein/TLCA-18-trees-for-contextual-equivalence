@@ -1,277 +1,420 @@
-% Compile with Tectonic or XeLaTeX. See paper/README.md.
-\documentclass{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{tlca18}
-\note{The index complexity of recovering beta conversion}{5}{Relative strong activity}
+
+\emergencystretch=3em
+\newcommand{\betared}{\mathrel{\to_{\beta}^{*}}}
+\newcommand{\joinbeta}{\mathrel{\downarrow_{\beta}}}
+\newcommand{\whred}{\mathrel{\to_{\mathrm{wh}}^{*}}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Xset}{X}
+\newcommand{\Pe}{P_e}
+\newcommand{\Ee}{E_e}
+
+\title{Which programs recover \(\beta\)-conversion?}
+\author{}
+\date{13 December 2026}
 
 \begin{document}
-\noteBody{11.5}{16.5}{7.5}
+\maketitle
 
-\notePage{Computability}{Which programs recover \(\beta\)-conversion?}
+\begin{abstract}
+We classify the indices of programs whose relative strong-activity parameters
+recover \(\beta\)-conversion in all finite open pure terms.  A total primitive
+recursive scheme \(E_e\) induces a possibly partial program \(P_e\) by a
+single search.  The set of indices for which \(P_e\) is total Boolean and its
+parameter recovers \(\beta\)-conversion is \(\Pi^0_3\)-complete.  The same
+degree holds without the totality promise and for primitive recursive scheme
+indices; return alone is \(\Pi^0_2\)-complete.  The upper bound is a finite
+certificate game.  Hardness compiles a \(\Pi^0_3\) matrix into the diagonal
+finite-stage parameter using the closed search realizer.  The classical
+partial-recursion conventions are proved equivalent to the numerical graph
+definition used in the reduction.
+\end{abstract}
 
-Given a program deciding membership in X for the fourth observation of \source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA 18}, how hard is it to tell
-if contextual equivalence is \(\beta\)-conversion? The full difficulty persists for primitive
-recursive programs.
+\section{Question and theorem}\label{sec:question}
 
-\heading{Theorem}
+Given a program deciding membership in the fourth observation of TLCA Problem 18
+\cite{tlca18}, how hard is it to tell whether contextual equivalence is
+\(\beta\)-conversion?  The answer remains complete at the primitive-recursive
+level.
 
-On page 2 each total scheme \(E_{e}\) gives a possibly partial program \(P_{e}\) by search. Let
-\(X_{e}\) contain the finite terms on whose codes \(P_{e}\) returns 1. Take the set of indices e
-satisfying both conditions below.
+Let \(E_e\) be the total scheme decoded from an index \(e\), and let \(P_e\) be
+the program that searches on input \(x\) for the first nonzero \(E_e([x,k])\) and returns its predecessor.  Let
+\(X_e\) contain the finite terms on whose codes \(P_e\) returns \(1\).
 
-\highlight{\sffamily}{12.1}{16.8}{ink}{%
-1. On every natural input, \(P_{e}\) returns a bit.\\
-2. For all terms M and N, agreement in every context on relative strong activity for \(X_{e}\) holds
-exactly when M and N have a common \(\beta\)-reduct.}
+\begin{theorem}[Index classification]\label{thm:index}
+The set of indices satisfying both conditions below is \(\Pi^0_3\)-complete
+under computable many-one reductions:
+\begin{enumerate}
+  \item \(P_e\) returns a Boolean bit on every natural input;
+  \item for all finite pure terms \(M,N\), agreement in every one-hole context
+  on relative strong activity for \(X_e\) holds exactly when
+  \(M\joinbeta N\).
+\end{enumerate}
+Hardness holds for primitive recursive maps whose outputs always decide
+membership by a primitive recursive function and satisfy return.  Dropping the
+first condition gives another \(\Pi^0_3\)-complete index set.  Restricting to
+scheme indices \(e\) with direct acceptance
+\(E_e(\operatorname{code}(p))=1\) gives the same bound.  Replacing the second condition by return alone gives a
+\(\Pi^0_2\)-complete set.
+\end{theorem}
 
-This set is \(\Pi_{3}\)-complete under computable many-one reductions. Hardness holds by primitive
-recursive maps whose outputs always decide membership by a primitive recursive function and satisfy
-return. Dropping condition 1 gives another \(\Pi_{3}\)-complete set. So does taking just primitive
-recursive syntax codes, with output 1 as acceptance. Replacing condition 2 by return alone gives a
-\(\Pi_{2}\)-complete set.
+Write \(P\betared Q\) for a finite sequence of \(\beta\)-steps,
+possibly empty, and \(P\joinbeta Q\) for the existence of a common
+reduct. By confluence the latter is \(\beta\)-conversion.
+Terms may be open, and contexts may capture free names.  Success means reaching
+\(R\,A_1\cdots A_k\) by zero or more ordinary \(\beta\)-steps, where every
+argument lies in \(X_e\) and every reduct of \(R\) can reach a root redex.  The
+empty list is allowed.
 
-\heading{Terms and observations}
+A term \emph{hits} \(X\) if it reduces to a member. We say \(X\) has
+\emph{return} if every reduct of every member hits \(X\). It has
+\emph{separation} if, for every closed pair \(A,B\) without a common
+reduct, in one orientation there is a member of \(X\) that ceases to
+hit \(X\) after disjoint occurrences of reducts of \(A\) are replaced
+by copies of \(B\). The classification theorem identifies condition 2
+with return plus separation \cite{classification}.  Peng's finite first-visit
+setting and Lean development supply the observation semantics \cite{peng}.
 
-Use finite pure \(\lambda\)-terms, possibly open. A context has one hole, can bind free names on
-plugging and need not close its input. Success means reaching R \(A_{1}\) … \(A_{k}\) by zero or
-more \(\beta\)-steps anywhere, with each \(A_{i}\) in \(X_{e}\). Allow k = 0. Every reduct of R must
-be able to reach a root redex. Use ordinary capture-avoiding \(\beta\)-substitution.
+\section{Example and the role of totality}\label{sec:example}
 
-By the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/output/pdf/classification.pdf}{classification theorem}, condition 2 is equivalent to return plus separation. Return means that every reduct of
-a member can reach a member. Page 3 gives an equivalent separation test using one application. We
-use Xuyang Peng’s \source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{finite setting} and his Lean development. The index question is a follow-up.
+Accept exactly the terms \((v\,A)\,A\), with \(v\) one fixed free variable of
+index zero.  From \((v\,A)\,B\), acceptance is reachable precisely when
+\(A\joinbeta B\): the head remains fixed and the two arguments reduce
+independently.  Confluence gives return.  If \(A\not\joinbeta B\) are closed,
+the open tester \(\lambda x.v\,A\,x\) succeeds on \(A\) and fails on \(B\);
+the variable \(v\) remains free under the binder.
 
-\heading{Example}
+Totality is a separate condition.  A program diverging everywhere and a program
+always returning zero induce the same accepted set, but only the latter returns
+a bit on every input.  Without condition 1, acceptance is merely a computably
+enumerable predicate.
 
-Accept exactly the terms (v A) A for one fixed free variable v of index zero. From (v A) B we can
-reach acceptance precisely when A and B have a common reduct. The head stays fixed while the two
-arguments reduce independently. Confluence gives return. For closed A and B in different
-\(\beta\)-classes, the test \(\lambda\)x.v A x succeeds on A and fails on B. Here v stays free under
-the binder.
+\section{The numerical model}\label{sec:numerical}
 
-The totality clause matters. A program that diverges everywhere accepts the same terms as one that
-always returns zero. Only the second returns a bit on every input. In the version without condition
-1, acceptance describes a computably enumerable set.
+Pair numbers by
+\[
+ [a,b]=\frac{(a+b)(a+b+1)}2+a.
+\]
+The diagonal with sum \(s\) starts at \(s(s+1)/2\). Its entries
+run from \([0,s]\) through \([s,0]\), followed by \([0,s+1]\).
+Both projections are bounded by the input.
+Use unary primitive recursive functions generated by identity, constants,
+successor, projections, pairing, composition, and primitive recursion with a
+parameter.
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/TLCA18.lean\#L106}{classical\_index\_complete}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexTheorem.lean\#L38}{promised}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexTheorem.lean\#L31}{enumerable\_complete}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Certificates.lean\#L198}{primitive\_complete}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexTheorem.lean\#L29}{return\_complete}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Classification.lean\#L224}{classify}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Recognition.lean\#L111}{oneComparison}}
+Call a graph \(G\) enumerable when
+\[
+ G(x,y)\quad\Longleftrightarrow\quad
+ \exists s\; r([x,[y,s]])=1
+\]
+for a primitive recursive function \(r\).  A total function is computable when
+its graph is enumerable.  A set \(S\) is \(\Pi^0_3\) when there is a total
+computable Boolean matrix \(F\) such that
+\[
+ n\in S\quad\Longleftrightarrow\quad
+ \forall i\;\exists j\;\forall k\;F(n,i,j,k)=1.
+\]
+For \(\Pi^0_2\) use \(\forall i\,\exists j\,F(n,i,j)=1\)
+with a total computable Boolean matrix of three arguments.  Completeness uses
+membership and a computable map preserving both answers.
 
-\notePage{The numerical model}{One search suffices}
+\subsection{Numbering primitive recursive schemes}
 
-Write [a,b] = (a+b)(a+b+1)/2 + a. Its projections follow the diagonals from (0,0), moving from (a,0)
-to (0,a+1) and otherwise to (a+1,b\(-\)1). Thus both projections are bounded by the input. Use unary
-primitive recursive (PR) functions generated by identity, constants, successor, projections,
-pairing, composition and recursion with a parameter.
+Decode \(e=[\mathit{tag},u]\).  At tag zero, payloads \(0,1,2,3\) denote
+identity, successor, and the two projections; larger payloads denote the
+constant \(u-4\).  Otherwise split \(u\) into two smaller codes \(f,g\).  Tags
+one and two pair outputs or compose \(f\) after \(g\).  Larger tags iterate
+from \(f(a)\) for \(b\) steps on \([a,b]\), applying \(g([a,[i,v]])\) at step
+\(i\), starting from \(0\).  Induction in both directions gives exactly the
+primitive recursive functions \(E_e\).
 
-\heading{An independent definition of computability}
+Universal evaluation is not primitive recursive: if it were, mapping \(e\) to
+\(E_e(e)+1\) would produce a code contradicting its value there.  Instead,
+check proposed equations \(E_e(x)=y\) from right to left.  Each row contains
+two hints.  Retain it only when the basic rule holds or the required
+subcomputations are already certified and the rule gives \(y\).  For recursion
+at \(b+1\), require the row at \(b\) and the step equation.  The finite check
+is primitive recursive; induction on the list gives soundness, and induction on
+the scheme followed by induction on \(b\) adjoins a complete verified table.
 
-Call a graph G enumerable if G(x,y) holds exactly when some s has r([x,[y,s]]) = 1 for a PR function
-r. A total function is computable if its graph is enumerable. A set S is \(\Pi_{3}\) if there is a
-total computable Boolean matrix F such that n belongs to S exactly when for every i some j passes
-F(n,i,j,k) for every k. Omit the last universal for \(\Pi_{2}\). Completeness means membership and a
-computable map from each set at that level preserving both answers.
+\subsection{Partial programs and certificates}
 
-\heading{Numbering the programs}
+Run \(P_e\) on \(x\) by testing \(E_e([x,k])\) for successive \(k\) from zero.
+The first nonzero value \(y+1\) returns \(y\).  A certificate lists \(k,y\),
+proves all earlier zeros, and proves the final value.  Extend the finite table
+successively for each test, obtaining one table for the prefix.  A stage number
+codes the proposed certificate, whose validity is primitive recursive.  Hence
+the runs have enumerable single-valued graphs.
 
-Decode e = [tag,u]. For tag 0, payloads 0 through 3 denote identity, successor and the two
-projections, in that order. Larger u gives the constant u\(-\)4. Otherwise split u into two smaller
-codes for f and g. Tags 1 and 2 pair their outputs or compose f after g. All larger tags iterate
-from f(a) for b steps on [a,b], taking v to g([a,[i,v]]) at step i starting at 0. Induction in both
-directions gives exactly the PR functions \(E_{e}\).
+Conversely, scan \(k=[y,s]\) and emit \(y+1\) when
+\(r([x,k])=1\), otherwise zero.  A witness gives a least success and
+single-valuedness makes the output unique; without a witness the program
+diverges.  This establishes the graph convention for every single-valued
+enumerable partial function.
 
-Universal evaluation is not PR. Otherwise e mapped to \(E_{e}\)(e)+1 would have a code contradicting
-its value there. Instead, check proposed equations \(E_{e}\)(x) = y from right to left. Each row
-includes two hints. Keep it only if the basic rule holds or the required subcomputations are already
-certified and the rule gives y. For recursion at b+1 require the row at b and the step equation.
-This finite check is PR. Induction on the list gives soundness. Induction on e, then on b for
-recursion, extends any verified table with the desired computation by adjoining its premises first.
+\section{A finite upper-bound game}\label{sec:upper}
 
-\heading{Allow partial functions}
+Under return, hitting is invariant under \(\beta\)-reduction: join a reduct
+with the member and apply return, while the converse is concatenation.
 
-Run \(P_{e}\) on x by testing \(E_{e}\)([x,k]) for successive k from zero. The first nonzero value
-y+1 gives y. A certificate lists k, y and a table proving all earlier zeros and this value. Extend
-the table successively for each test, obtaining one table for the prefix. A stage number codes a
-proposed certificate. Checking it only uses PR operations on a finite list. No bound on the search
-is being assumed. Thus runs have enumerable single-valued graphs. Conversely scan k = [y,s] and emit
-y+1 if r([x,k]) = 1, else zero. A witness gives a least success and uniqueness forces its output.
-Without a witness the program diverges. This proves the converse for every single-valued enumerable
-graph.
+\begin{proposition}[One-application comparison]\label{prop:application}
+Under return, recovery is equivalent to the following condition: for every
+closed \(A,B\), either \(A\joinbeta B\), or there is a (possibly open) term
+\(t\) such that exactly one of \(t\,A\) and \(t\,B\) hits \(X\).
+\end{proposition}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Numeric.lean\#L61}{PR}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/NormalForms.lean\#L15}{normal forms}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L33}{primitive}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L68}{expresses}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Certificates.lean\#L112}{derives}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Certificates.lean\#L85}{verified}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L53}{exactRun}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L101}{universal}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L138}{computes\_iff}}
+\begin{proof}
+For the forward direction, recovery and the separation classification give a
+member \(p\in X\) which stops hitting after disjoint occurrences of reducts of
+one term are replaced by the other.  Build a body \(u\) whose instantiation at
+\(A\) reduces to \(p\) and whose instantiation at \(B\) is the edited term.
+Use index zero at each cut, raise all other variables, combine application
+bodies, and under a lambda swap free indices zero and one before abstracting.
+This exchanges the tester slot and the local binder.  Let \(t=\lambda u\); the
+invariance of hitting at the edited term gives the required comparison.
 
-\notePage{Upper bounds}{One application tests separation}
-
-Say p hits X if p reaches a member. Under return, hitting is invariant under \(\beta\)-reduction.
-Indeed, join the reduct with the member and use return on that member. The converse follows by
-concatenation. We claim that under return, recovery is equivalent to this test.
-
-\highlight{\sffamily}{12.4}{17.2}{accent}{%
-For each closed A,B, either they have a common reduct or some term t makes exactly one of t A and t
-B hit X. The tester t may be open.}
-
-\heading{Proof of the test}
-
-By classification, recovery gives, in one order, a member p that stops hitting after disjoint
-occurrences of reducts of A are replaced by B. Call the result q. Build a body u whose instantiation
-at A reduces to p and whose instantiation at B equals q. Use index zero for every cut, raise other
-variables by one and combine application bodies. Under a \(\lambda\), swap free indices zero and one
-in the recursively built body before abstracting. This exchanges the test slot and the local binder.
-Closedness keeps A and B unchanged. Take t = \(\lambda\)u and use invariance at q.
-
-Conversely, by the classification theorem it suffices to recover \(\beta\)-conversion using direct
-hitting in place of relative strong activity. If two terms agree on hitting in every context, close
-them by a common prefix of binders capturing their free indices. Use C[\(-\)] = t
-(\(\lambda\)\(x_{1}\). … \(\lambda\)\(x_{n}\).[\(-\)]) in the capturing order. The tester t stays
-outside. By invariance, Peng’s named-context translation preserves this comparison. The closed terms
-must therefore join. Each reduction below that prefix preserves all outer binders, so stripping them
-gives a join of the original terms. Conversely a join persists inside every context and invariance
+Conversely, use the classification theorem with direct hitting in place of
+relative strong activity.  If two terms agree on hitting in every context,
+close them with a common prefix of binders capturing their free indices:
+\[
+ C[\,]=t(\lambda x_1.\cdots\lambda x_n.[\,])
+\]
+in the capturing order.  The tester remains outside. The local padding construction uses
+Peng's \texttt{named\_order} to translate the test into a named
+context. Its weak head invariance hypothesis follows from return.
+Thus the closed terms join. Every
+reduction below the prefix preserves its outer binders; stripping them gives a
+join of the original terms.  A join persists in any context, and invariance
 gives agreement.
+\end{proof}
 
-\heading{A finite matrix for the quantifiers}
+\subsection{Finite syntax and quantifiers}
 
-Code a variable i, abstraction b and application p q by [0,i], [1,b] and [p+2,q], using codes for
-children. This is a bijection. Compute by a table of previous values, indexed by [term,depth]. Every
-child has smaller code. Under \(\lambda\), for body code b, parent code p and depth d, [b,d+1] is
-smaller than [p,d]. The sum cannot increase and the first component breaks a tie. Every recursive
-call therefore uses an earlier entry. Thus shifts and substitution are PR. At the target index
-insert the shifted argument, lower greater indices and keep smaller ones. This gives the finite list
-of all \(\beta\)-successors.
+Code variables, abstractions, and applications by
+\([0,i]\), \([1,b]\), and \([p+2,q]\), using the pairing above.  Compute shifts
+and substitutions by a table indexed by \([\mathit{term},\mathit{depth}]\).
+Every child has smaller code; under a lambda, \([b,d+1]\) is smaller than
+\([p,d]\), because the sum cannot increase and the first component breaks ties.
+Thus every recursive call uses an earlier table entry.  At the target index,
+insert the shifted argument, lower greater indices, and keep smaller indices.
+This yields a finite list of all one-step reducts.
 
-Starting with p, repeatedly retain the list and append all successors. A hit has two witnesses, an
-iteration and a positive program certificate for some listed term. A join uses two iterations. For
-return, challenge a positive certificate and a reduct with its iteration. Require a hit there
-whenever valid. This and total bit output are \(\Pi_{2}\). For a closed pair choose a join or a
-direction, a tester and a hit. In the latter case every proposed opposite hit must fail. Ignore open
-challenges. Pair the answers, giving \(\Pi_{3}\).
+Starting from \(p\), repeatedly retain the current list and append all one-step
+successors.  A hit has an iteration and a positive program certificate for one
+listed term; a join has two iterations.  Return challenges supply a positive
+certificate and a reduct with its iteration, and require a hit there whenever
+the challenge is valid.  For a closed pair, choose a join or a direction, a
+tester, and a hit; in the latter case every proposed opposite hit must fail.
+Open challenges are ignored.  Pairing these answers gives a \(\Pi^0_3\) upper
+bound, and total Boolean output contributes a \(\Pi^0_2\) conjunct.
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/ApplicationTest.lean\#L79}{applications}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/TermCodes.lean\#L110}{binder}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/BetaCodes.lean\#L60}{substitution}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/BetaCodes.lean\#L82}{nextP}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Waves.lean\#L75}{hit\_iff}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Bounds.lean\#L67}{returnsBound}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Bounds.lean\#L98}{compare\_iff}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Completeness.lean\#L7}{numerical\_upper}}
+\section{Hardness: compiling a matrix into a language}\label{sec:hardness}
 
-\notePage{Hardness}{Compile the input into a program}
+Let \(r\) verify the graph of a total Boolean matrix.  For a \(\Pi^0_3\) input,
+replace \(k\) by \([k,s]\) and test
+\[
+ r([[n,[i,[j,k]]],[0,s]])\neq 1.
+\]
+A false matrix entry has a finite certificate; a true entry has none.  For
+\(\Pi^0_2\), replace \(j\) by \([j,s]\) and test
+\[
+ r([[n,[i,j]],[1,s]])=1.
+\]
+These tests are primitive recursive jointly in all arguments, and every
+primitive recursive matrix has such a graph test.
 
-Let r verify the graph of the total Boolean matrix. For \(\Pi_{3}\) replace k by [k,s] and test
-r([[n,[i,[j,k]]],[0,s]]) \(\ne\) 1. A false entry has a certificate refuting this test. A true one
-has none. For \(\Pi_{2}\) replace j by [j,s] and test r([[n,[i,j]],[1,s]]) = 1. These tests are PR
-jointly in all arguments. Conversely every PR matrix has a PR graph test.
+Use the diagonal construction and the closed search term \(U\) from
+\cite{diagonal,realizer}.  For each three-place Boolean matrix \(F\), it gives
+an explicit test \(B(U,F,p)\) with return.  Use the frame \(v_i\,v_j\,C_k\,P\,Q\), with free variables
+\(v_i,v_j\) and the growing clock \(C_k\) defined below.
+A bound \(j\) is good at level \(i\) if
+\(\forall r\le i\,\exists s\le j\,\forall t\,F(r,s,t)=1\).
+The frame passes when stage \(k\) shows either that \(P,Q\) are
+related at level \(i\) or that the bound fails. A failing row
+has a finite list of counterexamples, one for each \(s\le j\).
+The tags are fixed, the clock advances without limit and reducing
+the payloads preserves the relation. This gives return.
 
-\heading{From a matrix to a language}
+At level \(i\), intersect systems \(D(e)\) for equations \(e\) in
+an increasing finite pool exhausting all equations. Each system closes
+\(\beta\)-conversion under equivalence and term formation, proves
+everything from a proof of \(e\), and has generators
+\(\Om\,Z = \Om\,b(L)\) for each finite list \(L\) containing \(e\).
+Here \(Z\) is Church zero, \(\Om=(\lambda x.x\,x)(\lambda x.x\,x)\),
+and \(b(L)\) runs \(U\) to search for a proof of any listed equation
+in its own system. The finite proof checker builds the search term
+as syntax, so checking a generator requires no recursive proof search.
 
-Use the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/research/claims/C011.md}{diagonal lemma} and the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/output/pdf/realizer.pdf}{closed search term} U. For every three-place Boolean matrix F the lemma gives an explicit
-test B(U,F,p) with return. It recovers exactly if every row i has a j passing every k. To recall the
-mechanism, a term carries a level, a proposed bound on the row witnesses, a clock and two payloads.
-It passes if the clock allows a proof that the payloads are related at that level or a refutation of
-the bound.
+If \(D(e)\) proves \(e\), every generator in it is a
+\(\beta\)-equality because the search returns zero on its defining list.
+If that equation were false under \(\beta\)-conversion, induction
+on proof height would exclude all false equalities. Explosion already
+requires a shorter proof of the same false equation.  A failed search takes infinitely many deterministic
+head steps, so a \(\beta\)-path to Church zero would force head reduction to
+reach a lambda, contradicting the factorization argument.
 
-Each level intersects finitely many proof systems on all terms, one per equation. If a system proves
-its own equation, every generator there becomes a \(\beta\)-equality since U then returns zero on
-its defining list. A first false equality cannot come from explosion, which requires the equation at
-an earlier stage. Failed search takes infinitely many deterministic head steps. A \(\beta\)-path to
-Church zero would force head reduction to reach a \(\lambda\), a contradiction.
+Each false equation is excluded at its own level. If the matrix
+instance is true, choose such a level and a good bound for any
+closed inequation \(A=B\). A late frame with payloads \(A,A\)
+passes, but changing the second to \(B\) prevents every future hit.
 
-On a true instance, good bounds exist at all levels and the intersection is \(\beta\)-conversion. A
-failed row leaves only a finite prefix of possible good levels. The lemma supplies a closed
-inequation hidden throughout that prefix and proves that no separating edit exists. The
-noncomputable choice of a list witnessing this failure is used only in the proof.
+If row \(n\) fails, good bounds can occur only below \(n\).
+Let \(L\) list the false equations of pool \(n\).
+The search fails, so \(\Om\,Z\) and \(\Om\,b(L)\) do not join.
+Every earlier system relates them by a generator or by explosion.
+Wrap both once more in \(\Om\). A reduct of either wrapped term
+can occur in a passing frame only inside its payloads, since no
+part of the clock has this head. At good bounds, edits in either
+direction preserve the payload relation by compatibility. At bad
+bounds a later clock suffices for any payloads. The wrapped terms
+still do not join, so separation fails. Only this argument chooses
+the list of false equations. The membership program never needs it.
 
-\heading{Why the map is effective}
+\begin{theorem}[Effective hardness]\label{thm:hardness}
+For each fixed \(\Pi^0_3\) matrix the map from \(n\) to the
+corresponding program index is primitive recursive. The program
+decides membership by a primitive recursive function, satisfies return
+and recovers \(\beta\)-conversion exactly on yes instances.
+For each fixed \(\Pi^0_2\) matrix a separate primitive recursive map
+produces total Boolean programs with separation, and return holds
+exactly on yes instances.
+\end{theorem}
 
-Let F be the transformed matrix at n. The test B is PR jointly in n and the code of p. Reading the
-frame, counting clock binders and checking candidate syntax use the table on page 3. At each stage,
-generate finite lists of terms, equations and blocks. Extend the previous facts by finite loops over
-premises, including pairs for transitivity. Lists use zero for empty and one plus a pair for cons. A
-generator builds syntax containing U and a numeral. The test never evaluates U. Primitive recursion
-on the clock bounds the stages and all matrix queries are PR.
+\begin{proof}
+Read the frame, count clock binders, and check candidate syntax using the finite
+tables above.  For each stage, generate finite term pools, equation lists, and
+proof blocks; all loops are bounded by the clock, and the generator only builds
+syntax containing \(U\) and a numeral.  It never evaluates \(U\).  Hence the
+frame test is primitive recursive jointly in \(n\) and the input code.
 
-For any such predicate H(n,x), take a fixed scheme on [n,[x,k]] computing H(n,x)+1. Compose with the
-pair of a literal n and identity. This gives a PR map from n to code. Search succeeds at zero and
-returns the bit, on both yes and no inputs. For pure PR codes specialize H directly. This proves all
-three lower bounds. For \(\Pi_{2}\) use the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/research/claims/C011.md\#lower-bound}{clock lemma} instead. Its finite test is PR, always separates
-and satisfies return exactly when every row has a witness. The same compilation finishes the proof.
+For any such primitive recursive predicate \(H(n,x)\), choose a fixed primitive-recursive scheme on
+\([n,[x,k]]\) computing \(H(n,x)+1\), and compose it with the pair of a literal
+\(n\) and identity.  This gives a primitive-recursive map from \(n\) to a
+program index.  The search returns the correct bit on both true and false
+inputs, already at counter zero. For direct scheme evaluation specialize \(H\) directly. The same programs also supply
+hardness when totality is dropped.
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/NormalForms.lean\#L69}{norma\(l_{3}\)}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/UnboundedSearch.lean\#L140}{searchTerm}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Coding.lean\#L102}{reductionFor}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/FrameCodes.lean\#L82}{membershipP}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/ClockCodes.lean\#L70}{clockTestP}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L70}{specialize}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexSets.lean\#L90}{har\(d_{3}\)}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexSets.lean\#L103}{har\(d_{2}\)}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Diagonal.lean\#L208}{protect}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/UnboundedSearch.lean\#L96}{find}}
+For the return problem, take all closed equal pairs
+\(\operatorname{pair}(A,A)=\lambda z.z\,A\,A\) and the pairs
+\(\operatorname{pair}(N_i,C_k)\), with \(N_i\) the identity below \(i\)
+vacuous binders and \(C_k\) the term
+\((\lambda s z.s\,s)(\lambda s z.s\,s)\) below \(k\) such binders.
+Admit the latter pairs at zero and when some witness for row \(i\)
+has appeared by \(k\). Every clock step advances it by one binder.
+A row without a witness prevents return after the seed's first tick.
+Otherwise every clock can advance far enough, and equal pairs rejoin
+by confluence. To separate nonjoining \(A,B\), change the last \(A\)
+in \(\operatorname{pair}(\Om A,\Om A)\) to \(B\), where
+\(\Om=(\lambda x.x\,x)(\lambda x.x\,x)\). The first payload cannot
+become \(N_i\) and the two cannot join. Compile this finite test as
+above. This proves the remaining lower bound.
+\end{proof}
 
-\notePage{Appendix}{From certificates to partial recursion}
+\appendix
+\section{Closure presentation of partial recursion}\label{sec:appendix}
 
-The graph convention on page 2 agrees with the classical closure rules for partial recursive
-functions. We prove this and spell out the two substitutions used in the paper.
+The graph convention of \cref{sec:numerical} agrees with a classical closure
+presentation.  Start with primitive-recursive graphs and close under pairing
+outputs, composition, primitive recursion with a parameter, and minimization.
+Composition requires an actual intermediate value.  Recursion requires a base
+output and a defined step at every earlier value.  Minimization returns \(k\)
+when the test at \(k\) is zero and every earlier test is positive; an undefined
+earlier test blocks the search.  Single-valuedness follows by induction, since
+two different minima would disagree at the first one.
 
-\heading{A second definition, with no program codes}
+Every such graph is enumerable.  Equality of primitive-recursive values has a
+direct test.  Pair certificates for conjunction and an intermediate value for
+composition witness existential claims.  A bounded universal packs one
+certificate for each index as a nested pair, with zero for the empty sequence;
+repeated right projection followed by left projection recovers entries.  For a recursion of length \(n\), store the newest value
+first. Check the base at position \(n\) and step \(i<n\) from
+position \(n-i\) to \(n-i-1\). Removing the first entry recovers
+the shorter history and prepending the new value extends it.  Minimization uses a zero certificate and bounded certificates
+for earlier positive values.  Conversely, minimize the primitive-recursive test
+that returns zero exactly when \(E_e([x,k])\) is positive, recompute the value at
+the minimum, and take its predecessor.  Thus both definitions agree on the
+partial maps and matrices used above.
 
-Start with PR maps. Close graphs under pairing outputs, composition, primitive recursion with a
-parameter and minimization. A composition needs an actual intermediate value. Recursion needs a base
-output and a defined step at each preceding value. Minimization returns k if the test at k gives
-zero and each earlier test gives some positive value. An undefined earlier test blocks the search.
-Single-valuedness follows by induction, since two different minima would require both zero and a
-positive value at the first.
+\subsection{Two substitutions}
 
-Every such graph is enumerable. Equality of PR values has a direct test. Pair certificates for
-conjunction and store an intermediate value beside its certificate for existential quantification.
-For a bounded universal test, pack a certificate for each index as a nested pair, with zero for the
-empty sequence. Repeated right projection followed by left projection recovers each entry. A finite
-loop checks all of them. Induction on the length proves that any finite collection of successes has
-such a code.
+For a fixed scheme \(d\), let
+\[
+ \operatorname{node}(j,p,q)=[j,[p,q]],\qquad
+ \operatorname{fix}(d,n)=\operatorname{node}(2,d,\operatorname{node}(1,[0,n+4],[0,0])).
+\]
+It maps \(x\) to \(E_d([n,x])\); every constructor is primitive recursive.  For
+the search, \(x\) pairs the input with a counter, which the scheme ignores.
 
-For recursion store the newest value first. To certify n steps, check the base at position n and,
-for i below n, check step i from position n\(-\)i to position n\(-\)i\(-\)1. Removing the newest
-entry gives the preceding history. Conversely prepend the last step’s value. Minimization uses a
-certificate for zero and a bounded family of certificates for earlier positive values.
+In the body proof, let \(\sigma\) exchange indices zero and one.  Lift it under
+a binder by fixing zero and sending \(i+1\) to \(\sigma(i)+1\).  For closed \(A\),
+substituting \(A\) at zero in \(\lambda(\sigma u)\) yields \(\lambda(u[A])\):
+the local variable stays bound, the test slot receives \(A\) unchanged, and
+higher indices lose one.  These three cases are exactly the lifted substitution
+equations used in the formal proof.
 
-Conversely every single-valued enumerable graph is a run by page 2. Minimize the PR test that
-returns zero just when \(E_{e}\)([x,k]) is positive. Recompute that value at the minimum and take
-its predecessor. Thus both definitions agree on partial maps and hence on the total matrices and
-reductions used in the theorem.
+\section{Verification and reproducibility}\label{sec:verification}
 
-\heading{Two substitutions}
+The formal scope is finite pure syntax, open inputs, capturing contexts,
+ordinary finite \(\beta\)-paths, the relative strong-activity observation,
+primitive-recursive schemes, finite certificates, and the single-search index
+construction.  Lean checks the numerical transformations and both directions of
+the certificate game.  The closed search, the translations between the numerical
+definitions and the index completeness statements are all verified.
+These results use the specified numbering and reductions. They impose
+no time bound on unbounded searches.
 
-For a fixed scheme d, write node(j,p,q) = [j,[p,q]]. Insert n using node(2,d,node(1,[0,n+4],[0,0])).
-It maps x to \(E_{d}\)([n,x]). Each constructor is PR. For search, x here pairs the input with a
-counter. The scheme ignores the counter.
+\begin{flushleft}
+\begin{description}
+  \item[End-to-end index theorem.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/TLCA18.lean\#L106}{\texttt{classical\_index\_complete}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexTheorem.lean\#L38}{\texttt{promised}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexTheorem.lean\#L31}{\texttt{enumerable\_complete}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Certificates.lean\#L198}{\texttt{primitive\_complete}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexTheorem.lean\#L29}{\texttt{return\_complete}}.
+  \item[Upper-bound components.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Classification.lean\#L224}{\texttt{classify}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Recognition.lean\#L111}{\texttt{oneComparison}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/ApplicationTest.lean\#L79}{\texttt{applications}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/TermCodes.lean\#L110}{\texttt{binder}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/BetaCodes.lean\#L60}{\texttt{substitution}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/BetaCodes.lean\#L82}{\texttt{nextP}}.
+  \item[Certificate and run machinery.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Numeric.lean\#L61}{\texttt{PR}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/NormalForms.lean\#L15}{\texttt{normal forms}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L33}{\texttt{primitive}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L68}{\texttt{expresses}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Certificates.lean\#L112}{\texttt{derives}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Certificates.lean\#L85}{\texttt{verified}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L53}{\texttt{exactRun}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L101}{\texttt{universal}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L138}{\texttt{computes\_iff}}.
+  \item[Hardness and diagonal construction.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/NormalForms.lean\#L69}{\texttt{normal}$_{3}$}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/UnboundedSearch.lean\#L140}{\texttt{searchTerm}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Coding.lean\#L102}{\texttt{reductionFor}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/FrameCodes.lean\#L82}{\texttt{membershipP}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/ClockCodes.lean\#L70}{\texttt{clockTestP}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/SingleSearch.lean\#L70}{\texttt{specialize}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexSets.lean\#L90}{\texttt{hard}$_{3}$}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/IndexSets.lean\#L103}{\texttt{hard}$_{2}$}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Diagonal.lean\#L208}{\texttt{protect}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/UnboundedSearch.lean\#L96}{\texttt{find}}.
+  \item[Closure and substitutions.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L19}{\texttt{Partial}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L120}{\texttt{history}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L234}{\texttt{partial\_iff}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L278}{\texttt{eq}$_{2}$}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L283}{\texttt{eq}$_{3}$}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L296}{\texttt{promised\_membership}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L88}{\texttt{fixArg}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L94}{\texttt{fixed}}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/ApplicationTest.lean\#L14}{\texttt{swap01\_ren\_inst}}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Universal.lean\#L60}{\texttt{unpadJoin}}.
+  \item[Upper bound and clock test.] \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Waves.lean\#L75}{\texttt{hit\_iff}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Bounds.lean\#L67}{\texttt{returnsBound}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Bounds.lean\#L98}{\texttt{compare\_iff}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Completeness.lean\#L7}{\texttt{numerical\_upper}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/research/claims/C011.md\#lower-bound}{clock lemma}.
+\end{description}
+\end{flushleft}
 
-In the body proof let \(\sigma\) exchange 0 and 1, lifting it past a binder by fixing 0 and sending
-i+1 to \(\sigma\)(i)+1. For closed A, substituting A at zero in \(\lambda\)(\(\sigma\) u) gives
-\(\lambda\)(u[A]). The local variable stays bound, the test slot receives A unchanged, and higher
-indices lose one. These three cases give exactly the lifted substitution on the two sides.
+The formal source and earlier mathematical records are linked from the
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/1edf5ad18ab4b1d1e0a1c27e06486db28bee8d4b/research/claims/C018.md}{C018}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/1edf5ad18ab4b1d1e0a1c27e06486db28bee8d4b/research/claims/C019.md}{C019}, and \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/1edf5ad18ab4b1d1e0a1c27e06486db28bee8d4b/research/claims/C017.md}{C017} records.  The proof revision is \texttt{5ce355d}.
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L19}{Partial}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L120}{history}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L234}{partial\_iff}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L278}{e\(q_{2}\)}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L283}{e\(q_{3}\)}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Kleene.lean\#L296}{promised\_membership}\\
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L88}{fixArg}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Schemes.lean\#L94}{fixed}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/ApplicationTest.lean\#L14}{swap01\_ren\_inst}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/verification/Universal.lean\#L60}{unpadJoin}}
+Reproduction requires Git, Python 3.11 or later, and Lean 4.36.0. From a clean
+checkout run
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+
+\paragraph{Disclosure.}
+AI systems assisted with mathematical constructions, Lean development,
+writing and internal review. This manuscript has not undergone external
+peer review.
+
+\begin{thebibliography}{9}
+\bibitem{tlca18}
+M. Dezani-Ciancaglini, P. Severi, and F.-J. de Vries,
+\emph{Trees for contextual equivalences}, TLCA problem 18, 2014 edition.
+\newblock \href{https://tlca.di.unito.it/opltlca/problem18.pdf}{Problem sheet}.
+
+\bibitem{peng}
+X. Peng, \emph{First-Visit Trees for Contextual Equivalence in the Lambda Calculus}, 2026.
+\newblock \href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Paper}.
+
+\bibitem{classification}
+\emph{Which sets recover \(\beta\)-conversion?}, 2026.
+\newblock \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/output/pdf/classification.pdf}{Companion paper}.
+
+\bibitem{diagonal}
+\emph{The complexity of recovering \(\beta\)-conversion}, 2026.
+\newblock \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/research/claims/C011.md}{Diagonal construction}.
+
+\bibitem{realizer}
+\emph{A closed term for the diagonal search}, 2026.
+\newblock \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/5ce355df1fa7d36d8e62038c9a9207e12e1e082a/output/pdf/realizer.pdf}{Companion paper}.
+\end{thebibliography}
+
 \end{document}

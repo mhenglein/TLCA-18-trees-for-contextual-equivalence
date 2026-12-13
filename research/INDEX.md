@@ -74,6 +74,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: See C032
 
+- [A018: Journal edition of the fourteen completed articles](../research/approaches/A018.md) (completed)
+  - Owner: Released
+  - Next: Maintain the source archive with future revisions
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

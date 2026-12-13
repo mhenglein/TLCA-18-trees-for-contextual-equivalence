@@ -2,6 +2,8 @@
 
 ## Active on 13 December 2026
 
+[The exclusion milestone](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/6fe08140576c045d51fd2e63017d821ee700740b) is on main. Both GitHub checks passed. [A018](research/approaches/A018.md) covers the journal edition of all fourteen articles. The [source archive](output/TLCA-18-sources.zip), [review](reviews/journal.md) and [hashes](results/papers.json) accompany the [paper index](paper/README.md). The publication changes leave the proof inputs and scope unchanged. On integration the three publication worktrees release their paths. [Issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) records the public revision and readback.
+
 [C031](research/claims/C031.md) gives a necessary condition by projecting disagreement on pairs without a weak head reduct. [C032](research/claims/C032.md) excludes one degree strictly between 0″ and 0‴ even for c.e. parameters. Thus the two outer bounds do not suffice. The proof at [fde7f86](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fde7f862928ac19a1add2e0fae9e87e35dbf7f94) passed all 1,445 axiom checks. Lean and Nanoda accepted 7,023 declarations.
 
 [Paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Adaptive statements](verification/TLCA18.lean#L246) · [Review](reviews/projection.md) · [Replay](results/projection.json) · [Integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/70)
@@ -10,7 +12,7 @@
 
 [Paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Adaptive statements](verification/TLCA18.lean#L191) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json) · [Public integration and hashes](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/67)
 
-On integration Codex TLCA-18-exclusion and TLCA-18-dark release A016 and A017 and their review paths. The same integrator retains [A014](research/approaches/A014.md) and [issue 61](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/61). The next question is whether a [single surviving witness](notes/2026-12-13-projections.md) can be realized when the degree computes 0″. [Q002](research/questions/Q002.md) remains independent. [Issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) tracks the publication checkpoint for the completed papers.
+Codex TLCA-18-exclusion and TLCA-18-dark released A016 and A017 and their review paths. The same integrator retains [A014](research/approaches/A014.md) and [issue 61](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/61). The next question is whether a [single surviving witness](notes/2026-12-13-projections.md) can be realized when the degree computes 0″. [Q002](research/questions/Q002.md) remains independent.
 
 ## Earlier results on 13 December 2026
 
@@ -18,7 +20,7 @@ On integration Codex TLCA-18-exclusion and TLCA-18-dark release A016 and A017 an
 
 [Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L169) · [Reviews](reviews/turing.md) · [Combined replay](results/turing.json)
 
-The clean proof revision 116bc17 passed 1,205 exact axiom checks and both kernels accepted 6,638 declarations. [All twelve papers](paper/README.md) have editable sources and matching PDFs. [Issue 50](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/50) records the public integration and verification. Codex TLCA-18-turing releases all paths under issues 50–60 on integration. The superseded local priority experiment remains separate. See [A013](research/approaches/A013.md).
+The clean proof revision 116bc17 passed 1,205 exact axiom checks and both kernels accepted 6,638 declarations. At that revision [all twelve papers](paper/README.md) had editable sources and matching PDFs. [Issue 50](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/50) records the public integration and verification. Codex TLCA-18-turing releases all paths under issues 50–60 on integration. The superseded local priority experiment remains separate. See [A013](research/approaches/A013.md).
 
 ## Earlier many-one theorem and academic revision
 

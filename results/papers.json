@@ -2,12 +2,11 @@
   "date": "2026-12-13",
   "engine": "Tectonic 0.17.0",
   "fonts": [
-    "Georgia",
-    "Arial"
+    "Latin Modern"
   ],
   "python": "3.12.5",
   "command": "python3.12 paper/build_tex.py --cached",
-  "scope": "macOS clean Git clones with available fonts and TeX resources. Other environments can produce different hashes.",
+  "scope": "Journal edition. Historical clean_builds use the fonts and TeX resources of the listed revisions. Byte identity is tested with the same engine and TeX resources.",
   "clean_builds": [
     {
       "commit": "7674a51297400ec4a98f0d2b26f54e526992c32e",
@@ -71,128 +70,136 @@
     }
   ],
   "shared": {
-    "paper/tlca18.sty": "05d78ae00354d013c7d7e70d829213715bf8f7e91342d3d1fb3bc628cebc949e",
-    "paper/build_tex.py": "9693db2d2eddb82f69273fe33a96edc0a8dfd517e3ef903a0265aad063278ce9"
+    "paper/tlca18.sty": "533ac4adfc7de750b470be0e767679c6b0cff8817b55dae20946cce27127bc87",
+    "paper/build_tex.py": "9693db2d2eddb82f69273fe33a96edc0a8dfd517e3ef903a0265aad063278ce9",
+    "paper/package.py": "b2048bc589bfb06eaa73395c199797b98f53ca7f97fd5605f3f107483d656cdc",
+    "output/TLCA-18-sources.zip": "b5d7b17530fcd43a069bdc4ba2050c647eb98e589ee44269fbf41d0d8c78bc0b"
   },
   "papers": {
     "boundaries": {
-      "pages": 5,
-      "links": 31,
+      "pages": 6,
+      "links": 35,
+      "distinct_urls": 32,
       "sha256": {
-        "paper/boundaries.tex": "29fa83d0252e60fb63cce5af69c02a849f35ea046392b6cfe22bf528816710e3",
-        "output/pdf/boundaries.pdf": "59451bf796878083882ebbff9950e87b209b8339abaadfa2c0280a6f85961905"
+        "paper/boundaries.tex": "298b68b582a946d36359246e421ed6ee2a516a27322ad1473433797a94d1a255",
+        "output/pdf/boundaries.pdf": "5ec06d9fe21c2992a84f29dfa70d6c3e75c6b34427f99570407baef118873729"
       }
     },
     "classification": {
-      "pages": 4,
-      "links": 29,
+      "pages": 5,
+      "links": 32,
+      "distinct_urls": 30,
       "sha256": {
-        "paper/classification.tex": "8d94069874ffdad59e7abe9af65988364edba7994013fe958877498b54afb02d",
-        "output/pdf/classification.pdf": "3a327cdcee807120e0bf1d814e1f81e0cacc8e8aa1082a0bdbd24da3ef1d7ab2"
+        "paper/classification.tex": "b84338c693384825479e854626e0fc139a7fac051234804c1f040ea70cd6274b",
+        "output/pdf/classification.pdf": "957c172736a65fbba1b52c4b0178c52d3d80b5ebd0cdcb1b37ebe7198e273632"
       }
     },
     "degrees": {
-      "pages": 9,
-      "links": 58,
+      "pages": 10,
+      "links": 62,
+      "distinct_urls": 54,
       "sha256": {
-        "paper/degrees.tex": "167727555412c009e93eddab0bf77286eb32cf33e6a6a4e4caf929c7b4978866",
-        "output/pdf/degrees.pdf": "98189d1d78b3fb20dd7edafc72b5fde9d31509baaafdc61b7babb87eca9d6bcf"
+        "paper/degrees.tex": "11e1e13ba4192e6ed6df1101c2d21ab91558d126f6b14181cf177392ffd6b4b7",
+        "output/pdf/degrees.pdf": "f1f841b07c8724684e410d2a8eccf89f92e6ccc7dc32c75df69310d2218544f1"
       }
     },
     "effective": {
-      "pages": 2,
-      "links": 19,
+      "pages": 4,
+      "links": 18,
+      "distinct_urls": 18,
       "sha256": {
-        "paper/effective.tex": "5976012cde0486a1dd71f4a6037d93b53713a87468aa35724e98d4b025568179",
-        "output/pdf/effective.pdf": "eb1abbf8454a364952fa6cf43b7800255f433a260b03e2f11c1e0f87fb11c691"
+        "paper/effective.tex": "c93013277bc8f740ecf3e6e75737db66b581393c41ae8222f64892b0535bd3bb",
+        "output/pdf/effective.pdf": "e7d146162a12d0e4fe055e222410481f4bb850beeab1d8f1c1466c2c44dc911a"
       }
     },
     "indices": {
-      "pages": 5,
-      "links": 50,
-      "sha256": {
-        "paper/indices.tex": "e9197d787eb24a0672ea8f60257f22783148869aef7c3dc816fe5af25467ef82",
-        "output/pdf/indices.pdf": "48329ecf74201ec72fd3d9e90f864923d0f16140934bf5c1163e3d3d1dac74a4"
-      }
-    },
-    "realizer": {
-      "pages": 4,
-      "links": 38,
-      "sha256": {
-        "paper/realizer.tex": "af6f5f240de52bef894627e0b5e2dacfffeea1040ce83925673b48cda85a45d8",
-        "output/pdf/realizer.pdf": "72b9c6d68439652a31ea2fa453d04320a4a26b1d6f13e12dd20b2e198414b471"
-      }
-    },
-    "representation": {
-      "pages": 4,
-      "links": 34,
-      "sha256": {
-        "paper/representation.tex": "54ac7037a34104150cab8be3b33015796997cd712f5d7694f91fd5140eb93b6a",
-        "output/pdf/representation.pdf": "ee315c4a744028b367b9cbee144ba640024ebd59a1ef37fc596d19b3b1767d63"
-      }
-    },
-    "sites": {
-      "pages": 3,
-      "links": 18,
-      "sha256": {
-        "paper/sites.tex": "6756963a74827097bbc9ee63c533205571b98dd576ff700e6095ec91725bac44",
-        "output/pdf/sites.pdf": "15b518d60a8963251648e7199309f6e9eb4ca489e60dd58360d9f7f56fbd8435"
-      }
-    },
-    "trees": {
-      "pages": 8,
-      "links": 59,
-      "sha256": {
-        "paper/trees.tex": "3bc8e41264670ead11a17b9abe79fc63e62c7ef909a0cb9c2014287e2321a0aa",
-        "output/pdf/trees.pdf": "9f8b52c6896429658d9b2ea72021580cd12f917e807b8351070a150eaf932e2a"
-      }
-    },
-    "turing": {
       "pages": 7,
-      "links": 46,
+      "links": 53,
+      "distinct_urls": 53,
       "sha256": {
-        "paper/turing.tex": "ec94d99adca9fd1904a47aa541a24490bf2485e5ca44d6ab15acf35302c7cf06",
-        "output/pdf/turing.pdf": "5521261e261d949a8bebbe92829330030775817954cb1d525599032e6eb0648d"
-      }
-    },
-    "two-tests": {
-      "pages": 4,
-      "links": 28,
-      "sha256": {
-        "paper/two-tests.tex": "406afb812688a5d343f19ed8a1e840ce1837f776d0f1027f4733167dca8e59e0",
-        "output/pdf/two-tests.pdf": "26a63f020c6c272b2fa5b56f7d4fbd372b7f2e3193ac91c8b7866c3bc40862b6"
-      }
-    },
-    "unification": {
-      "pages": 2,
-      "links": 24,
-      "sha256": {
-        "paper/unification.tex": "1998e8a1d6fb19dc6e06c87a14d11c4fb52b6ee4ac7a5636538f9d6e354f207c",
-        "output/pdf/unification.pdf": "cfc62c84d93559864f54b90e10fee7189d4a40b9b81aeb8e75435823ab4d07a1"
-      }
-    },
-    "spectrum": {
-      "pages": 7,
-      "links": 26,
-      "distinct_urls": 23,
-      "fonts": [
-        "Latin Modern"
-      ],
-      "sha256": {
-        "paper/spectrum.tex": "70b77c2b1ac71d7058d078d6c566dab8d5970f69f08a63e080c000049d2cd04d",
-        "output/pdf/spectrum.pdf": "34e3392ac8c22861be13e078d565c5354239314440d8cf25438cad0204f7ab79"
+        "paper/indices.tex": "50cad4e6baa298ae27365c8e36ac3ce75513f322d53ecb82ee5a78a6098fc639",
+        "output/pdf/indices.pdf": "c3a7c1682d1ca2e748b0db6ed7afe2dce3114e1e76a6d2562f54abf79cc9e972"
       }
     },
     "projection": {
       "pages": 12,
       "links": 30,
       "distinct_urls": 30,
-      "fonts": [
-        "Latin Modern"
-      ],
       "sha256": {
         "paper/projection.tex": "70ddbce189e68661898adaae296d47849d64e22c1328e625702138e30202ea45",
         "output/pdf/projection.pdf": "95d7c2751e7eba6b0d17a9648eb659033cb9bc5f62803426fef39b36340d1630"
+      }
+    },
+    "realizer": {
+      "pages": 5,
+      "links": 41,
+      "distinct_urls": 38,
+      "sha256": {
+        "paper/realizer.tex": "ea36776e28e55ef9ed66801553cf8bd3fb6167061f69c455719437c8ef06e514",
+        "output/pdf/realizer.pdf": "8c7103b45f8554d48d2e60e68f1912ea5bab6a163b92e764ee7f28b280c03b36"
+      }
+    },
+    "representation": {
+      "pages": 5,
+      "links": 33,
+      "distinct_urls": 33,
+      "sha256": {
+        "paper/representation.tex": "5b84ba3a615c790436608956e26a415f9d87a50fa6e3a3204b6251a85c2fcb3a",
+        "output/pdf/representation.pdf": "bdd961e9ae57e0ed2ed91189e160724df8acc3447c75dfd8361071879b72b985"
+      }
+    },
+    "sites": {
+      "pages": 5,
+      "links": 25,
+      "distinct_urls": 25,
+      "sha256": {
+        "paper/sites.tex": "aef4a12bf3d5fb3c5505d3abe68b86d514be101972970cbe58592bff8ff10c7b",
+        "output/pdf/sites.pdf": "13d9f99fd84c9efc3d57291190e16b7f17d9aea766c27a26a18562ad21080226"
+      }
+    },
+    "spectrum": {
+      "pages": 7,
+      "links": 26,
+      "distinct_urls": 23,
+      "sha256": {
+        "paper/spectrum.tex": "70b77c2b1ac71d7058d078d6c566dab8d5970f69f08a63e080c000049d2cd04d",
+        "output/pdf/spectrum.pdf": "34e3392ac8c22861be13e078d565c5354239314440d8cf25438cad0204f7ab79"
+      }
+    },
+    "trees": {
+      "pages": 10,
+      "links": 64,
+      "distinct_urls": 57,
+      "sha256": {
+        "paper/trees.tex": "b2ad815c58bb332745be1bc5c4d86fe281b4d58e6a5468bc14b3944d58c12652",
+        "output/pdf/trees.pdf": "8479d2ff653f6baf9bb76a4d9252aaaaeccc8d656309e848729f58d723781cf6"
+      }
+    },
+    "turing": {
+      "pages": 9,
+      "links": 51,
+      "distinct_urls": 47,
+      "sha256": {
+        "paper/turing.tex": "9ac9fa42ff2f9b17464b70cc38767ce57e52edea50c9e569198d1400e5a84d81",
+        "output/pdf/turing.pdf": "c9a6f2bbc0c4a1d6540a5ff773276268df486cf2577761b77df0fef435b024b0"
+      }
+    },
+    "two-tests": {
+      "pages": 5,
+      "links": 30,
+      "distinct_urls": 29,
+      "sha256": {
+        "paper/two-tests.tex": "0a51ab1520092a033f26bb00356c841c70a1b07b380e2c6ed0815d1e63575f91",
+        "output/pdf/two-tests.pdf": "b84e773b3382f0b89a8d267fe0ab526be6b59ac0f3f13076570c274dd7d387f9"
+      }
+    },
+    "unification": {
+      "pages": 4,
+      "links": 25,
+      "distinct_urls": 23,
+      "sha256": {
+        "paper/unification.tex": "1444c8ad7a4ebafeababbd6b304133dbb2cd837b5cb0b1e1a778fd3eff2f2910",
+        "output/pdf/unification.pdf": "ce4170eff16403cae10532520e48a3eda8982d6832f4cc9eb3e8a27883cc7818"
       }
     }
   }

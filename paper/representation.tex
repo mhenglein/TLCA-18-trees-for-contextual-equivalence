@@ -1,223 +1,333 @@
-% Compile with Tectonic or XeLaTeX. See paper/README.md.
-\documentclass{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{tlca18}
-\note{Which lambda theories are representable?}{4}{Relative strong activity}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\red}{\mathrel{\to_{\beta}^{*}}}
+\newcommand{\Act}{\operatorname{Act}}
+\newcommand{\Reach}{\operatorname{Reach}}
+\newcommand{\perm}{\operatorname{Perm}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{Which lambda theories are representable?}
+\author{}
+\date{13 December 2026}
 
 \begin{document}
-\noteBody{11.4}{16.2}{7.5}
+\maketitle
 
-\notePage{Other theories}{Which lambda theories are representable?}
+\begin{abstract}
+This paper studies the fourth observation of TLCA~18 \cite{tlca}, relative strong activity
+with one fixed set $X$ of allowed arguments.  Every parameter accepts the
+root-active term $\Omega$, while no parameter accepts its eta-expansion
+$\lambda x.\Omega x$.  A second finite example has the same bottom in the
+usual weak and head tree definitions as $\Omega$, but fails for every $X$.
+These obstructions rule out $\beta\eta$-, B\"ohm-tree, and L\'evy--Longo-tree
+equality as possible contextual equalities.  We then give an exact criterion
+for a beta-extending congruence to be represented by a decidable $X$.  The
+criterion is phrased through finite permanent argument lists and a finite
+reduction-graph test, not through a table of contexts.  Binding, open terms,
+formal scope, and the limits of the computability claim are made explicit.
+\end{abstract}
 
-Every parameter accepts \(\Omega\) = (\(\lambda\)x.x x)(\(\lambda\)x.x x) for relative strong
-activity. No parameter accepts its \(\eta\)-expansion \(\lambda\)x.\(\Omega\) x. This single
-distinction already rules out \(\beta\)\(\eta\)-conversion. Another distinction rules out both Böhm
-and Lévy–Longo tree equality. We give an exact criterion for any proposed theory, including when the
-parameter can be decidable.
+\section{Observation and obstructions}\label{sec:representation-observation}
 
-\heading{The observation}
+Use finite pure lambda terms, possibly open, up to renaming of bound
+variables.  A one-hole context may capture free names.  All reductions in this
+paper are finite beta reductions at arbitrary positions.  A term is root-active if each reduct can reach a redex at the root.
+For a set $X$, relative success means reaching
+\[
+  R A_1\cdots A_k,\qquad
+  R\text{ root-active and }A_i\in X;
+\]
+the empty list is allowed.  A theory is represented when equality is exactly
+agreement on this success in every context.  Let
+\[
+  \Omega=(\lambda x.\,x x)(\lambda x.\,x x).
+\]
+It is root-active.  An abstraction remains an abstraction under reduction, so
+it cannot be a successful relative form.  Thus every parameter distinguishes
+$\Omega$ from its eta-expansion $\lambda x.\Omega x$ in the empty context.
+This already rules out beta-eta conversion.
 
-This follow-up treats only the fourth observation in \source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA 18}. Use finite pure terms, possibly open, up
-to bound renaming. A one-hole context may capture free names. All reductions are finite
-\(\beta\)-reductions in any position. For a set X, relative success means reaching R \(A_{1}\) …
-\(A_{n}\), where each \(A_{i}\) belongs to X and every reduct of R can reach a root redex. We call
-such R root-active. The empty list is allowed. A theory is represented when equality is precisely
-agreement on this success in every context.
+\subsection{A common bottom with different relative behavior}\label{sec:bottom-obstruction}
 
-\(\Omega\) is itself root-active. An abstraction remains an abstraction under reduction, so cannot
-succeed. Already the empty context distinguishes the terms in the opening example.
+Set
+\[
+  I=\lambda x.x,\qquad G=\lambda x.\,x x I,\qquad T=G G.
+\]
+The term $T$ takes one head step to $T I$.  Its reducts are exactly
+\[
+  T,\;T I,\;T I I,\;\ldots,
+\]
+because $G$ and $I$ are normal and the only contraction adds one more $I$.
+No such reduct is an abstraction or has a variable head.  Therefore neither
+$T$ nor $\Omega$ has a weak-head normal form or a head normal form.  In the
+usual weak and head tree definitions, both have bottom at the root; only
+the bottom clauses of those definitions are used here
+\cite{cerda,peng}.
 
-\heading{Two terms with the same bottom tree}
+Relative strong activity still rejects $T$ for every $X$.  Peng's finite
+permanent argument list is unique when it exists.  A weak-head step contracts
+the root or the function position and never enters a binder.  Root-active terms
+have the empty list.  If a term weak-head-reduces to $P Q$ and $P$ has list
+$\ell$, prepend $Q$ to $\ell$.  A term succeeds exactly when it has such a list
+and every entry reaches $X$.  Applying this rule to $T$ itself and to the
+step $T\to T I$ would give both a list for $T$ and a strictly longer list for
+$T$, contradicting uniqueness.  This excludes every relation that identifies
+all terms without a weak-head normal form, and hence excludes the proposed
+B\"ohm- and L\'evy--Longo-tree equalities and all their extensions.
 
-Put I = \(\lambda\)x.x, G = \(\lambda\)x.x x I and T = G G. Then T takes one head step to T I. Its
-reducts consist exactly of T followed by finitely many copies of I. Indeed G and I are normal. The
-only contraction adds another I. No such reduct is an abstraction or has a variable head. Neither T
-nor \(\Omega\) has a weak head normal form. Neither has a head normal form either, since that would
-itself be a weak head normal form.
+\section{A criterion on the quotient}\label{sec:representation-criterion}
 
-Thus both terms give bottom under each of the \source{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=88}{two ordinary tree definitions}. This uses only their bottom clauses. A head
-normal form here means a variable head with arguments under a finite prefix of lambdas. Head
-activity in TLCA 18 is a different observation.
+Let $E$ be a congruence containing beta conversion.  A congruence is an
+equivalence relation preserved by application on either side and by
+abstracting any specified free name.  A subset of $E$-classes is identified
+with the predicate on terms that is constant on each class.
 
-Yet T fails for every X. Use the finite permanent argument list of \source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Xuyang Peng}. His results cover finite
-open de Bruijn terms. A \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Basic.lean\#L50}{weak head step} contracts the root or steps in the function position, never under a
-binder. Root-active terms have the empty list. If a term takes weak head steps to P Q and P has list
-l, prepend Q to l. Such a list is unique when it exists. A term succeeds precisely when it has a
-list and every entry reaches X. Given a list l for T, use T as P in the rule above. With Q = I and
-the step from T to T I, the rule gives T a second list, one longer. This contradicts uniqueness.
+Peng's finite permanent-argument construction supplies a predicate
+$\perm_Y(t)$ when the list for $t$ exists and all its entries lie in a set
+$Y$.  Write $\Reach(X)$ for the terms reducing in zero or more
+steps to a member of $X$.
 
-The result excludes any relation identifying all terms without a weak head normal form. It also
-excludes every extension of the three proposed equalities.
+\begin{theorem}[Decidable representation criterion]\label{thm:representation}
+The congruence $E$ is represented by some decidable parameter $X$ exactly
+when there is a subset $Y$ of the $E$-classes satisfying:
+\begin{enumerate}
+  \item $\perm_Y$ is constant on $E$-classes.
+  \item No strictly larger congruence preserves $\perm_Y$.
+  \item $Y$ is computably enumerable on terms.  In addition, a total Boolean
+  program decides $Y(t)$ when given $t$ and any finite list containing $t$ and
+  closed under all one-step beta reductions.  Its output on invalid lists is
+  immaterial.
+\end{enumerate}
+\end{theorem}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L21}{noEta}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L37}{noFloor}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L74}{noWeak}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L95}{noWeakBottom}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L114}{noHeadBottom}\\
-\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L159}{Peng, Floor.push}\sep
-\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L212}{uniqueness}\sep
-\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L230}{floor\_iff}\sep
-\source{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=88}{Cerda, Definitions 2.30 and 2.31}\\
-\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{X. Peng, First-Visit Trees for Contextual Equivalence in the Lambda Calculus (2026), §2}\\
-\source{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=88}{R. Cerda, Taylor Approximation and Infinitary Lambda-Calculi (2024), p. 78}}
+These are algebraic and program conditions.  They contain no quantification over
+observing contexts.  The theorem is an existence criterion, not a decision
+procedure for an arbitrary congruence or for an arbitrary input $X$.
 
-\notePage{Characterization}{A test on the quotient}
+\subsection{The algebraic direction}\label{sec:representation-algebra}
+\begin{proof}[Proof of \cref{thm:representation} given the effective construction]
 
-Let E be any congruence containing \(\beta\)-conversion. A congruence is an equivalence preserved by
-application on either side and by abstracting any specified free name. A subset of E-classes can be
-read as a predicate on terms constant on each class.
+For any predicate $P$, agreement in all contexts is the largest congruence
+preserving $P$.  The empty context gives preservation.  Composing contexts
+gives compatibility with both application positions and abstraction.  Conversely,
+induction over a context shows that any congruence preserving $P$ gives
+agreement in that context.  This is the usual Leibniz-congruence argument
+\cite{moraschini}.
 
-\heading{Theorem}
+Suppose $X$ represents $E$ and set $Y=\Reach(X)$.  Relative success on
+$\Omega\,t$ detects membership in $Y$. Indeed, the only contraction in $\Omega$ reproduces it, so
+\begin{equation}\label{eq:channel-representation}
+  \Act_X(\Omega\,t)\quad\Longleftrightarrow\quad t\in Y.
+\end{equation}
+Hence
+$Y$ is constant on $E$-classes, and the relative predicate is $\perm_Y$;
+maximality of the contextual congruence gives conditions 1 and 2.  The
+finite-graph program in \cref{sec:representation-effective} gives condition
+3.
 
-E is represented by some decidable X exactly when there is a subset Y of its classes with the
-following properties. Let P(t) mean that the finite permanent argument list of t exists and all its
-entries belong to Y.
+Conversely, assume conditions 1--3.  The construction in
+\cref{sec:representation-effective} produces a decidable $X$ with
+$\Reach(X)=Y$.  Because $E$ contains beta conversion, $Y$ is beta-invariant.
+Thus relative success is $\perm_Y$.  Condition 1 gives that contextual
+agreement contains $E$, and condition 2 makes it equal to $E$.
+\end{proof}
 
-1. P is constant on E-classes.
+\section{Effective bases}\label{sec:representation-effective}
 
-2. No strictly larger congruence preserves P.
+For a beta-invariant $Y$, condition 3 is necessary and sufficient for a
+decidable $X$ with $\Reach(X)=Y$.  A finite closed graph is a finite list of
+terms containing all immediate reducts of each of its vertices.  It may
+contain open terms and cycles; $\Omega$ alone is an example.
 
-3. Y is computably enumerable on terms. A total Boolean program also decides Y(t) given t and any
-finite list containing t and closed under all single \(\beta\)-steps. Its answer on invalid data is
-immaterial.
+\subsection{Necessity}\label{sec:effective-necessity}
 
-These are algebraic and program conditions, with no quantification over observing contexts. This is
-an existence criterion. It does not give a decision procedure for arbitrary E.
+Given a decider for $X$, enumerate finite paths to $X$ by stages.  Within a
+supplied closed graph all possible reducts remain inside it, so search only
+that graph.  This decides $Y$ on promised inputs.  Closure is testable by
+listing the finitely many one-step reducts of each vertex.
 
-\heading{Proof of the algebraic part}
+\subsection{Sufficiency by bounded finite graphs}\label{sec:effective-sufficiency}
 
-For any predicate P, agreement in all contexts is the largest congruence preserving it. This is the
-familiar \source{https://moraschini.github.io/files/2021/poset-all-logics-1.pdf\#page=4}{Leibniz congruence} argument. The empty context gives preservation. Composing contexts gives
-compatibility with both application positions and abstraction. Conversely, induction over a context
-shows any congruence preserving P implies agreement there. Page 4 gives the induction with capture.
+Rank a de Bruijn variable $i$ by $i+1$.  Give a lambda rank one plus the
+body rank, and an application rank one plus the maximum child rank.  The
+pool $U_n$ of terms of rank at most $n$ is finite and computable.  For an
+input $t$ of rank $n$, accept if either of the following finite tests succeeds.
 
-Suppose X represents E. Set Y = R(X), the terms reaching X. Relative success on \(\Omega\) t is
-exactly Y(t), by the one-entry list. This context makes Y constant on E-classes. Now P is precisely
-relative success, giving 1 and 2. Condition 3 follows on page 3.
+\begin{enumerate}
+  \item A term $p\in U_n$ passed the enumeration test for $Y$ at some stage $i\le n$ and reaches $t$ along
+  a path in $U_n$.
+  \item A sublist of $U_n$ containing $t$ is a closed graph on which the
+  supplied program accepts $t$.
+\end{enumerate}
 
-Conversely, page 3 builds a decidable X with R(X) = Y. Here Y is \(\beta\)-invariant since E
-contains \(\beta\). Thus P is relative success. By 1, agreement in all contexts contains E. By 2 it
-equals E.
+Finite reachability is checked by testing every subset containing the start
+and closed under the permitted edges.  If all such subsets contain $t$, the
+reachable subset does too.  This exhaustive construction makes no claim of
+efficiency.  Every accepted $t$ belongs to $Y$: test 1 uses beta invariance,
+and test 2 uses correctness of the supplied program on closed graphs.  Hence
+$\Reach(X)\subseteq Y$.
 
-\heading{Positive example}
+For the other inclusion, take $p$ enumerated at stage $s$.  If a reduction
+from $p$ attains rank at least $s$, stop at the first such point $t$.  Its rank
+bounds the entire prefix and the enumeration time, so test 1 accepts $t$,
+even when the prefix is empty.  Otherwise every reduct of $p$ has rank below
+$s$.  Choose a reduct $t$ of maximum rank.  All reducts of $p$ form a finite
+closed graph inside the pool at that rank, and $t\in Y$; test 2 accepts.
+The maximum is used only in this proof.
+For example, a finite closed list containing only $\Omega$ suffices to
+decide $Y(\Omega)$ even though the reduction keeps cycling.
 
-Let X consist of \(\lambda\)z.z U U for closed U. A reduct of such a pair can return to X. Its two
-components reduce independently and confluence joins them. Thus R(X) is \(\beta\)-invariant by
-confluence. Peng’s stability criterion then gives contextual agreement on \(\beta\)-convertible
-terms. For open M and N, close both using the same prefix of binders, yielding A and B. Apply
-\(\Omega\) to a pair with fixed first component A and the prefixed hole second. The test succeeds
-for M. Success for N forces A and B to have a common reduct, hence M and N too after removing the
-prefix. See the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Universal.lean\#L182}{full theorem}.
+\subsection{Why both program conditions matter}\label{sec:representation-limits}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L50}{plug}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L65}{nested}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L93}{criterion}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L116}{extract}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L121}{realize}}
+For each $i$, put $i$ unused binders over $I$ to obtain a distinct normal
+numeral.  Mark the beta-classes of numerals with indices in an enumerable
+undecidable set.  This union is enumerable and beta-invariant, but any basis
+must answer membership of each normal numeral directly, which would decide
+the index set. This proves the need for the finite-graph test when
+realizing a \emph{specified} $Y$ as $\Reach(X)$. It leaves open whether
+another choice of $Y$ could work for the same congruence.
 
-\notePage{Effective bases}{How to build the membership test}
+\begin{example}
+Take $X$ to consist of the pairs $\lambda z.z\,A\,A$ for closed $A$.
+A reduct of such a pair still has two components with a common
+reduct. Reducing both to that reduct restores a member of $X$.
+Thus $Y=\Reach(X)$ is beta-invariant. Enumerate paths to $X$ and,
+on a supplied finite graph, search just its reachable vertices.
+The two tests recover this $Y$ by the construction above. Applied to
+the original pairs or to the rebuilt basis, the channel
+$\Omega[\,]$ can compare the two components for a common reduct,
+giving beta conversion \cite{twins}.
+\end{example}
 
-For every \(\beta\)-invariant Y, condition 3 is necessary and sufficient for Y = R(X) with X
-decidable. A finite closed graph means a finite list of terms containing all immediate reducts of
-all its vertices. It may include open terms and cycles. For example, \(\Omega\) alone gives such a
-graph.
+\section{Binding, formal scope, and reproducibility}\label{sec:representation-verification}
 
-\heading{Necessity}
+Contexts have the grammar $C::=[\,]\mid C A\mid A C\mid\lambda x.C$,
+with arbitrary side terms $A$.  Number free names by natural numbers and use
+de Bruijn indices for bound variables.  Entering a binder named $x$ changes a
+free-name environment $\rho$ to $e(x,\rho)$, sending $x$ to $0$ and every
+other index $i$ to $\rho(i)+1$.  Let $C[p,\rho]$ be insertion with this
+renaming at the hole, in every side term, and under every binder.  If
+$\tau(i)=\sigma(\rho(i))$, renaming by $\sigma$ gives
+$C[p,\tau]$; under a binder the lifted $\sigma$ fixes $0$ and sends
+$i+1$ to $\sigma(i)+1$.  This proves composition of insertion and renaming.
 
-Given a decider for X, enumerate paths to X by finite stages. Within a supplied closed graph all
-possible reducts remain inside it. Search just this graph. This decides Y on the promised inputs.
-Closure is itself testable by listing the finitely many one-step reducts of each vertex.
+At a binder, the lift composed with $e(x,\rho)$ equals $e(x,\tau)$,
+by checking $i=x$ and $i\ne x$ separately. At an application the same
+composition law acts on the side term as well as on the hole side.
+In particular, $C[p,\mathrm{id}]$ renamed by $\sigma$ is $C[p,\sigma]$.
+If $p$ and $q$ agree, induction gives agreement for $C[p,\mathrm{id}]$ and
+$C[q,\mathrm{id}]$: at a hole use the premise, at applications use
+compatibility, and under $\lambda x$ use abstraction compatibility after
+entering the environment.  Writing $C[D]$ for replacing the hole by $D$ gives
+\[
+  C[D[p,\mathrm{id}],\rho]=C[D][p,\rho].
+\]
+This is the context-composition identity needed for capturing holes.
 
-\heading{Sufficiency}
+For the finite program, use finite constructor codes for terms and lists of
+codes, with one-step beta reduction as edges.  The first test takes $(p,i)$
+and returns a bit, with $Y(p)$ true exactly when some stage $i$ returns true.
+The second takes $(p,L)$; its bit must equal $Y(p)$ whenever $p\in L$ and
+$L$ contains all immediate reducts of each member.  To obtain the first
+program from $X$ at stage $i$, search within $U_i$ for a path from $p$ to a
+member of $X$.  Generate $U_{n+1}$ from indices through $n$, lambdas,
+and binary applications with children in $U_n$, starting with the empty pool;
+enumerate every sublist by independently keeping or deleting each entry.  All
+operations terminate even when beta reduction itself cycles.
 
-Rank a de Bruijn variable i by i+1. Give a lambda one plus its body rank and an application one plus
-the maximum child rank. The pool \(U_{n}\) of terms of rank at most n is finite and computable. For
-input t of rank n, accept if either of these finite tests succeeds.
+The Lean development checks the two program transformations for Boolean
+functions, the context laws, and the theorem interfaces listed below.  The
+mathematical construction of the finite graph and its completeness argument
+is recorded here; it is not presented as an efficiency bound.  The formal
+scope is finite syntax, ordinary finite beta reachability, and open terms with
+capturing contexts.  It does not formalize infinitary reductions or claim that
+the criterion decides an arbitrary given theory.
 
-1. A term p in \(U_{n}\) has appeared in Y by stage n and reaches t along a path in \(U_{n}\).
+\subsection*{Declaration links}
+\begin{flushleft}
+\begin{itemize}
+  \item Context insertion and composition:
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L50}{\texttt{plug}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L65}{\texttt{nested}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L93}{\texttt{criterion}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L116}{\texttt{extract}}, and
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L121}{\texttt{realize}}.
+  \item Effective graph program:
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L114}{\texttt{presentOk}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L158}{\texttt{crossing}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L206}{\texttt{recoverBasis}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L219}{\texttt{mustDecide}}, and
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L147}{\texttt{rebuilt}}.
+  \item Obstruction statements:
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L21}{\texttt{noEta}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L37}{\texttt{noFloor}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L74}{\texttt{noWeak}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L95}{\texttt{noWeakBottom}}, and
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L114}{\texttt{noHeadBottom}}.
+  \item Peng's finite-list interfaces:
+  \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Basic.lean\#L50}{\texttt{weak-head step}},
+  \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L159}{\texttt{Floor.push}},
+  \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L212}{\texttt{uniqueness}}, and
+  \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L230}{\texttt{floor\_iff}}.
+  \item Binding and decision procedures:
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Universal.lean\#L182}{full theorem},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/output/pdf/classification.pdf}{\texttt{classification}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L34}{\texttt{renameEnv}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L47}{\texttt{ordinary}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L75}{\texttt{compatible}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L64}{\texttt{via}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L110}{\texttt{present}},
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L139}{\texttt{accept}}.
+\end{itemize}
+\end{flushleft}
 
-2. A sublist of \(U_{n}\) containing t is a closed graph on which the supplied program accepts t.
+The pinned environment is Git with Python 3.11 or newer and Lean 4.36.0.
+From a clean checkout run
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+to replay the formal and repository checks.
 
-Finite reachability can be checked by testing every subset containing the start and closed under the
-permitted edges. If all contain t, the reachable subset does too. The exhaustive version makes no
-claim of efficiency.
+The audit compares the exact axiom lists and replays the export
+with Lean and Nanoda. The allowed axioms are propositional
+extensionality, classical choice and quotient soundness.
 
-Every accepted t belongs to Y by \(\beta\)-invariance or correctness on closed graphs. This gives
-R(X) contained in Y. Now take p enumerated at stage s. If a reduction from p attains rank at least
-s, stop at the first such point t. Its rank bounds the whole prefix and the enumeration time. Test 1
-accepts t, even if the prefix is empty.
+\paragraph{Disclosure.}
+AI systems assisted with mathematical constructions, Lean development,
+writing and internal review. This manuscript has not undergone external
+peer review.
 
-Otherwise every reduct has rank below s. Choose a reduct t of maximum rank. All reducts of p form a
-finite closed graph within the pool at that rank. Since t belongs to Y, test 2 accepts. The maximum
-is used only in the proof.
+\begin{thebibliography}{9}
+\bibitem{tlca}
+  M. Dezani-Ciancaglini, P. Severi, and F.-J. de Vries,
+  \emph{Trees for contextual equivalences}, TLCA problem 18, 2014 edition,
+  \href{https://tlca.di.unito.it/opltlca/problem18.pdf}{problem sheet}.
 
-\heading{Why both conditions matter}
+\bibitem{peng}
+  X. Peng,
+  \emph{First-Visit Trees for Contextual Equivalence in the Lambda Calculus},
+  2026,
+  \href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{paper}
+  and
+  \href{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{Lean development}.
 
-For each i put i unused binders over I to form a distinct normal numeral. Mark the \(\beta\)-classes
-of numerals with indices in an enumerable undecidable set. This union is enumerable and
-\(\beta\)-invariant. Each numeral is normal, so any basis must answer its membership directly. That
-would decide the index set. The \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/output/pdf/classification.pdf}{earlier test} on page 2 recovers \(\beta\). Rebuilding X from its two
-programs preserves Y = R(X).
+\bibitem{cerda}
+  R. Cerda,
+  \emph{Taylor Approximation and Infinitary Lambda-Calculi},
+  2024, Definitions 2.30 and 2.31, p.~78,
+  \href{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=88}{thesis}.
 
-\highlight{\sffamily}{10.4}{14}{muted}{%
-Lean checks the two transformations for Boolean functions. Actual computable inputs give computable
-outputs because each program uses only bounded finite operations and calls to its inputs.}
+\bibitem{moraschini}
+  R. Jansana and T. Moraschini,
+  \emph{The Poset of All Logics I},
+  2021, Proposition 2.2(i), p.~4,
+  \href{https://moraschini.github.io/files/2021/poset-all-logics-1.pdf\#page=4}{article}.
+\bibitem{twins}
+  \emph{Two fixed tests for relative strong activity},
+  TLCA~18 project paper,
+  \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/1edf5ad18ab4b1d1e0a1c27e06486db28bee8d4b/output/pdf/two-tests.pdf}{PDF}.
+\end{thebibliography}
 
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L114}{presentOk}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L158}{crossing}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L206}{recoverBasis}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L219}{mustDecide}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L147}{rebuilt}}
-
-\notePage{Proof details}{Capturing contexts and finite tests}
-
-\heading{Insertion and composition}
-
-Contexts are a hole, C A, A C or \(\lambda\)x.C. The side term A is arbitrary. Number free names by
-natural numbers. Bound variables use the distance to their binder, starting at zero. Entering a
-binder named x changes a free-name environment \(\rho\) to e(x,\(\rho\)), sending x to 0 and any
-other i to \(\rho\)(i)+1.
-
-Write C[p,\(\rho\)] for insertion, using \(\rho\) to rename the free indices of p in the hole and of
-each side term, and entering each binder as above. For any function \(\sigma\) from natural numbers
-to natural numbers put \(\tau\)(i) = \(\sigma\)(\(\rho\)(i)). Renaming C[p,\(\rho\)] by \(\sigma\)
-gives C[p,\(\tau\)]. At a hole use composition of term renamings. This law holds on variables by
-definition, on applications child by child and under a lambda because lifting preserves composition.
-In either application case it follows from the induction hypothesis and the same law on the other
-child. At a binder, the lifted \(\sigma\) fixes 0 and maps i+1 to \(\sigma\)(i)+1. Composing this
-lift with e(x,\(\rho\)) gives e(x,\(\tau\)), by separating i = x from the other names.
-
-In particular C[p,id] renamed by \(\sigma\) is C[p,\(\sigma\)]. If p E q, induction gives C[p,id] E
-C[q,id]. At a hole use the premise. Applications use left or right compatibility. Under \(\lambda\)x
-apply compatibility for abstraction at x to the induction hypothesis, then use
-(\(\lambda\)x.C)[p,id] = \(\lambda\).(C[p,id] renamed by e(x,id)), and likewise for q.
-
-Write C[D] for replacing the hole of C by D. Then C[D[p,id],\(\rho\)] = C[D][p,\(\rho\)]. At a hole
-this is the identity just proved. Each application retains its side term. Each binder uses induction
-with the entered environment. So agreement in all contexts persists under every constructor, by
-taking D to be that constructor with a hole.
-
-\heading{What the programs receive}
-
-Use finite constructor codes for terms and ordinary lists of such codes, with the edges given by
-one-step \(\beta\)-reduction. Both tests are total. The first takes (p,i) and returns a bit, with
-Y(p) true exactly if some stage i returns true. Test 1 on page 3 tries all i from 0 to n. The second
-takes (p,L). Its bit must equal Y(p) whenever p is in L and L contains all immediate reducts of each
-member.
-
-To obtain the first program from X at stage i, search within \(U_{i}\) for a path from p to a member
-of X, failing if p is absent. Every finite witness eventually fits. Generate the pool of rank at
-most n+1 from indices through n and all lambdas and binary applications with children in \(U_{n}\),
-starting with the empty pool. Enumerate all sublists by keeping or deleting each entry. These
-operations terminate even when \(\beta\)-reduction itself cycles.
-
-\sources{%
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L34}{renameEnv}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L47}{ordinary}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L75}{compatible}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L64}{via}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L110}{present}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L139}{accept}}
 \end{document}

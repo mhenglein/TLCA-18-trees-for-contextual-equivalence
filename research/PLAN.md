@@ -61,3 +61,7 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 [A017](approaches/A017.md) tests whether the necessary condition of A016 excludes an intermediate degree. Publish the two implications together if verified.
 
 [C031](claims/C031.md) and [C032](claims/C032.md) establish the projection condition and an omitted degree. Next test [unique witnesses](../notes/2026-12-13-projections.md) under the explicit assumption that the degree computes 0″. Keep the other cases open. The proof checkpoint also starts [issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) on the completed papers. Preserve every existing public PDF path, source, authorship and active worktree.
+
+## Publication and future revisions
+
+[A018](approaches/A018.md) covers the fourteen articles at the completed proof checkpoint. Follow the [permanent publication rules](../AGENTS.md#publication-standard-for-every-manuscript-and-revision). Keep the editable sources, standalone archive, PDF paths, links to declarations and reproducible checks together. Refresh the archive for any change in the sources. Keep the spectrum question separate.
