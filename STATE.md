@@ -14,6 +14,10 @@ Codex TLCA-18-verification integrated the verification records from base da98e99
 
 Codex TLCA-18-universal, base 03f605b, releases the paths for issues 6–10 at integration. See [issue 6](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/6) for the remote check record. One further question is which syntactic restrictions beyond the size bound still prevent a fixed set from detecting beta conversion.
 
-## Classification in progress
+## Exact classification of X
 
-Codex TLCA-18-classification owns A004 under issues 11–13 on codex/TLCA-18-classification at base 01eb1d5. [Outline](research/approaches/A004.md). Prove the criterion and check examples before promotion.
+[The theorem](research/claims/C007.md) answers the finite recovery question. Return and separation by disjoint subterm replacements are necessary and sufficient. They work for relative strong activity and for direct reachability. See [persistent subterms](research/claims/C008.md), [limits of finite queries](research/claims/C009.md) and the [four-page paper](output/pdf/classification.pdf).
+
+[Review](reviews/classification.md) and [replay](results/classification.json) cover the proof inputs at a49d229. No outstanding proof obligation for these statements. The remaining question about single replacements in [A004](research/approaches/A004.md) is separate. No priority claim.
+
+Codex TLCA-18-classification, base 01eb1d5, releases the paths for issues 11–14 on integration. [Issue 11](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/11) records remote checks.

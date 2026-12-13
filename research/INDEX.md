@@ -18,9 +18,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
 
-- [A004: Classify beta recovery by edits inside X](../research/approaches/A004.md) (active)
-  - Owner: Codex TLCA-18-classification
-  - Next: Prove both directions, derive controls and check the proof
+- [A004: Classify beta recovery by edits inside X](../research/approaches/A004.md) (completed)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
 ## Claims
 
@@ -48,17 +48,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
 
-- [C007: Exact criterion for recovering beta conversion](../research/claims/C007.md) (supported)
-  - Owner: Codex TLCA-18-classification
-  - Next: Independent review and clean kernel replay
+- [C007: Exact criterion for recovering beta conversion](../research/claims/C007.md) (established)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
-- [C008: Persistent subterms and independent controls](../research/claims/C008.md) (supported)
-  - Owner: Codex TLCA-18-classification
-  - Next: Independent review and clean kernel replay
+- [C008: Persistent subterms and independent controls](../research/claims/C008.md) (established)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
-- [C009: The limits of finite membership information](../research/claims/C009.md) (supported)
-  - Owner: Codex TLCA-18-classification
-  - Next: Independent review and clean kernel replay
+- [C009: The limits of finite membership information](../research/claims/C009.md) (established)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
 ## Experiments
 

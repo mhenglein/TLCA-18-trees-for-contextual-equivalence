@@ -2,6 +2,22 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
+## Exactly which sets X recover beta conversion?
+
+[Four-page paper](output/pdf/classification.pdf) · [Theorem in Lean](verification/TLCA18.lean#L70) · [Definitions and proof](verification/Classification.lean) · [Review](reviews/classification.md) · [Verification](results/classification.json)
+
+For finite pure terms, including open inputs, relative strong activity gives exactly beta conversion if and only if X meets two conditions.
+
+1. **Return.** Every reduct of a member of X can reduce back into X.
+2. **Separation.** For each closed pair A, B with no common reduct, choose an order. In some member of X replace disjoint occurrences of reducts of the first term by copies of the second. At least one such choice must leave a term that cannot reach X.
+
+[The proof](research/claims/C007.md) also shows that exactly the same sets work for observing reachability of X directly. Neither condition refers to contexts. They may require unbounded reasoning.
+
+- [Persistent subterms](research/claims/C008.md). For every closed A, some x in X retains a reduct of A inside every reduct of x. In particular some member of X has no normal form.
+- [Finite queries](research/claims/C009.md). Even infinite decidable sets of closed terms with return can agree on any prescribed finite list of membership questions and give opposite results.
+
+This follow-up uses Peng's framework. See [related work](sources/README.md#classification-of-x). The clean check matched 187 exact axiom reports and replayed 3,778 declarations in two checkers.
+
 ## Follow-up · How much can one choice of X detect?
 
 [Four-page paper](output/pdf/two-tests.pdf) · [Proofs in Lean](verification/Universal.lean) · [Lower bound](verification/Finite.lean) · [Independent checks](reviews/universal.md) · [Rebuild the PDF](paper/README.md)
@@ -15,7 +31,7 @@ Let I = λx.x. The term I I reduces to I. Comparing two equal copies identifies 
 
 Even [all sets of normal forms](research/claims/C005.md) together miss a beta distinction. [Any fixed finite list of extra terms](research/claims/C006.md) still leaves a counterexample. The two sets above are infinite. Deciding membership does not decide reachability.
 
-The [new replay](results/universal.json) checked 125 exact axiom sets and 3,661 declarations. These results build on Peng and [Scott’s pair argument](sources/README.md#fixed-observations). No priority claim.
+The [fixed-test replay](results/universal.json) checked 125 exact axiom sets and 3,661 declarations. These results build on Peng and [Scott’s pair argument](sources/README.md#fixed-observations). No priority claim.
 
 ## Original question and verification
 

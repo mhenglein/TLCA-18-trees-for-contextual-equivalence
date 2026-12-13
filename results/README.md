@@ -1,5 +1,13 @@
 # Replay evidence
 
+## Classification of X
+
+[Clean checkout receipt](classification.json) for [a49d229](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/a49d2297466d8032fc0c7d254fba1136a012717d), 13 December 2026. The formal check and gate passed on macOS arm64. The 29 infrastructure tests passed. There are no empirical experiments. As with the earlier receipts, the compact JSON retains the runner and verification input hashes, the reproduction verdicts and the formal runner’s final JSON.
+
+- 187 exact axiom reports matched, including 62 additional local statements. The [ordinary beta theorem](../verification/TLCA18.lean#L70) uses propext, Classical.choice and Quot.sound.
+- Lean 4.36.0 and Nanoda accepted the same export of 3,778 declarations, including dependencies. The local export included 122 roots in addition to 1,237 upstream roots.
+- The [review](../reviews/classification.md) records independent readings of the definitions and proof. The [paper](../output/pdf/classification.pdf) links to the checked sources. The command below checks the current checkout. Use the revision in the receipt for a historical comparison.
+
 ## Two fixed tests and the lower bound
 
 [Clean checkout receipt](universal.json) for [bc932f4](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/bc932f48d7693d0c7b7b0671b979db3d8ff79df7), 13 December 2026. The formal check passed on macOS arm64 with Lean 4.36.0. All 29 infrastructure tests passed. The receipt combines the reproduction fields, proof input hashes and the formal runner’s JSON output. Check the recorded revision for exact historical inputs.
