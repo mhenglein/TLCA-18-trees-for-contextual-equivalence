@@ -37,3 +37,14 @@ The reviewer asked that the machine model be explicit. Section 6 now gives the t
 ## Publication checks
 
 A clean clone of 6e4e819 rebuilt the eleven pages byte for byte with `python3.12 paper/build_tex.py --cached projection`. All pages were rendered and inspected, the final log had no warnings, and all 30 external link targets returned HTTP 200 or 206. The [paper hashes](../results/papers.json) pin the files.
+
+## Second reading and response
+
+The same manuscript-only reader rechecked 4f2d938. They accepted the capture counterexample and the program transitions. They still considered the paper unsuitable for external review without fuller arguments for finite targets, the divergent-pair simulation, and the nonhalting case of the lower bound. They also asked for sharper source and uniformity statements.
+
+The [next revision](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/167fe0b1164c5ee13d58063b324ec1ab07c62fe1) addresses each point.
+
+- Lemma 1.2 states the exact finite item-4 convention. After a single coinductive unfolding, induction on a finite target combines the finite prefixes for the children. The length of the original reduction need not be finite. The identification of the coinductive relation and preservation under expansion are external results, as recorded in [C002](../research/claims/C002.md).
+- Lemmas 3.6–3.8 spell out induction on the generating derivation, the captured hole case and both application positions, lifting under a binder, and induction on a single weak head step. If the left operator is literally a lambda, settlement is impossible by zero steps. This gives the right lambda syntactically before any appeal to agreement on reachability.
+- Lemma 4.1 specifies complete traces, the enumeration input and the unrestricted range of substitution images. Lemma 4.2 gives the stack induction. A top reduct of the first program would put a top form on its unique weak head run and prohibit all later root contractions. The reader's stronger proposed assertion that each reduct reaches a particular later state is unnecessary. The second program permanently accumulates more arguments than any fixed list can hold.
+- The proof and all 119 inputs to its replay stayed unchanged. A fresh clone of 167fe0b rebuilt the revised 12-page PDF byte for byte. The log was clean. All pages were inspected, including the new breaks. All 30 link targets were retained.

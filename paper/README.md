@@ -4,7 +4,7 @@ Each document is a complete LaTeX source with inline references and links to the
 
 | Paper | Source | Read | Length | Proof pin |
 | --- | --- | --- | --- | --- |
-| An excluded Turing degree for contextual equality under relative strong activity | [LaTeX](projection.tex) | [PDF](../output/pdf/projection.pdf) | 11 pages | `fde7f86` |
+| An excluded Turing degree for contextual equality under relative strong activity | [LaTeX](projection.tex) | [PDF](../output/pdf/projection.pdf) | 12 pages | `fde7f86` |
 | Sharp bounds and first-jump degrees for relative strong activity | [LaTeX](spectrum.tex) | [PDF](../output/pdf/spectrum.pdf) | 7 pages | `b93c1be` |
 | An intermediate many-one degree for contextual equality | [LaTeX](degrees.tex) | [PDF](../output/pdf/degrees.pdf) | 4 pages, 4 appendices and references | `116bc17` |
 | Intermediate Turing degrees for contextual equality | [LaTeX](turing.tex) | [PDF](../output/pdf/turing.pdf) | 6 pages and appendix | `116bc17` |

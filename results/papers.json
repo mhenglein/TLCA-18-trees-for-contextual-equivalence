@@ -63,6 +63,11 @@
       "commit": "6e4e819a49e8cc0e94c54c197ed30ad6ddc76a82",
       "papers": "projection",
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "167fe0b1164c5ee13d58063b324ec1ab07c62fe1",
+      "papers": "projection",
+      "byte_comparison": "PASS"
     }
   ],
   "shared": {
@@ -179,15 +184,15 @@
       }
     },
     "projection": {
-      "pages": 11,
+      "pages": 12,
       "links": 30,
       "distinct_urls": 30,
       "fonts": [
         "Latin Modern"
       ],
       "sha256": {
-        "paper/projection.tex": "297fd4af3ba24ebb28e1b5a5177ccd947b50f3500ccccbec84df4089cfe67fe7",
-        "output/pdf/projection.pdf": "1f6506d08aef8ebd36e13059352c3c206830e9e898d7b22ff94d42d244a9f623"
+        "paper/projection.tex": "70ddbce189e68661898adaae296d47849d64e22c1328e625702138e30202ea45",
+        "output/pdf/projection.pdf": "95d7c2751e7eba6b0d17a9648eb659033cb9bc5f62803426fef39b36340d1630"
       }
     }
   }
