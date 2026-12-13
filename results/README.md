@@ -1,5 +1,15 @@
 # Replay evidence
 
+## Sharp bounds and the first interval
+
+[Clean replay](spectrum.json) for [b93c1be](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b93c1be31bacfb1431916c5c6ef7b7f5688da816) with the 108 proof and checker input hashes. Run from a clean checkout with a fresh output path.
+
+```sh
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+```
+
+All 29 tests passed. All 1,294 axiom sets matched. Lean 4.36.0 and Nanoda accepted 6,774 declarations. The checker imports Peng at 8f335ec. The formal verdict is `PASS`. The separate `INFRASTRUCTURE_ONLY` summary means there were no registered computational experiments. The results use proofs throughout.
+
 ## Adaptive degrees and academic revision
 
 [Clean replay](turing.json) for both degree papers at [116bc17](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/116bc17949ffc895ae24ddb4af6066558fa00b0b), 13 December 2026. On macOS arm64 with Python 3.12.5 and Lean 4.36.0 we ran

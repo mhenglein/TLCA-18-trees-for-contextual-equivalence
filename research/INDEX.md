@@ -60,11 +60,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: The full degree spectrum](../research/approaches/A014.md) (active)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Prove universal bounds and test realizations beyond C028
+  - Next: Test restrictions to terms with no weak head form
 
-- [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (active)
-  - Owner: Codex TLCA-18-degrees-all
-  - Next: Verify the two directed tests and oracle bound
+- [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (completed)
+  - Owner: Released
+  - Next: See C030 for the two directed tests
 
 ## Claims
 
@@ -180,13 +180,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Classify further degrees beyond this interval
 
-- [C029: Sharp universal bounds for the spectrum](../research/claims/C029.md) (supported)
-  - Owner: Codex TLCA-18-degrees-all
-  - Next: Verify the endpoints and limits of the universal reduction
+- [C029: Sharp universal bounds for the spectrum](../research/claims/C029.md) (established)
+  - Owner: Released
+  - Next: Use in the full spectrum question Q003
 
-- [C030: Realizing degrees enumerable in and computing the first jump](../research/claims/C030.md) (supported)
-  - Owner: Codex TLCA-18-degrees-all
-  - Next: Complete independent review and clean replay
+- [C030: Realizing degrees enumerable in and computing the first jump](../research/claims/C030.md) (established)
+  - Owner: Released
+  - Next: Use in the full spectrum question Q003
 
 ## Experiments
 
@@ -204,4 +204,4 @@ No records yet.
 
 - [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (open)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Test necessity and sufficiency of the two bounds
+  - Next: Test sufficiency or find a stricter necessary condition

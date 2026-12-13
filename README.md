@@ -4,7 +4,15 @@
 
 [Read the comparison paper](output/pdf/trees.pdf) · [LaTeX](paper/trees.tex) · [Lean](verification/Comparison.lean) · [Original scope and limits](research/claims/C001.md)
 
-## How hard is comparison?
+## Which Turing degrees can decidable X realize?
+
+**The minimum is 0′ and the maximum is the fourth jump.** Every degree enumerable in and computing 0′ occurs. These include two incomparable degrees strictly between 0′ and 0″. One pair of closed programs per halting question gives the same lower bound for every X, even without decidability.
+
+[Read the spectrum paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](verification/TLCA18.lean#L191) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json)
+
+**The full classification is open here.** Every realized degree computes 0′ and has a representative enumerable in 0‴. We do not know if these two conditions suffice. [Exact question and plan](research/questions/Q003.md)
+
+## Earlier comparison results
 
 **Many-one reductions.** One fixed primitive recursive set X of allowed arguments puts contextual equality strictly between Π₂-complete and Π₃-complete problems on **all finite term pairs**, including open terms. Comparing a closed program against two different constants asks opposite questions. With adaptive queries this example has Turing degree exactly 0″.
 
@@ -28,6 +36,7 @@ This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom set
 
 | Read the PDF | Edit | Claims |
 | --- | --- | --- |
+| [Sharp bounds and first-jump degrees for relative strong activity](output/pdf/spectrum.pdf) | [LaTeX](paper/spectrum.tex) | [C029](research/claims/C029.md)–[C030](research/claims/C030.md) |
 | [An intermediate many-one degree for contextual equality](output/pdf/degrees.pdf) | [LaTeX](paper/degrees.tex) | [C025](research/claims/C025.md) |
 | [Intermediate Turing degrees for contextual equality](output/pdf/turing.pdf) | [LaTeX](paper/turing.tex) | [C026](research/claims/C026.md)–[C028](research/claims/C028.md) |
 | [The complexity of comparing lambda trees](output/pdf/trees.pdf) | [LaTeX](paper/trees.tex) | [C020–C024](research/claims/C020.md) |

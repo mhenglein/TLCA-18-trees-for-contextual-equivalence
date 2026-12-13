@@ -1039,7 +1039,7 @@
       "status": "active",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Prove universal bounds and test realizations beyond C028",
+      "next_step": "Test restrictions to terms with no weak head form",
       "depends_on": [
         "C001",
         "C003",
@@ -1048,9 +1048,17 @@
         "C028"
       ],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "notes/2026-12-13-low.md",
+        "notes/2026-12-13-high.md",
+        "results/spectrum.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/spectrum.md"
+      ]
     },
     {
       "id": "Q003",
@@ -1058,9 +1066,11 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test necessity and sufficiency of the two bounds",
+      "next_step": "Test sufficiency or find a stricter necessary condition",
       "depends_on": [
-        "A014"
+        "A014",
+        "C029",
+        "C030"
       ],
       "evidence": [
         "research/approaches/A014.md"
@@ -1070,10 +1080,10 @@
     {
       "id": "A015",
       "title": "Fixed targets and groups of rigid tokens",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A015.md",
-      "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Verify the two directed tests and oracle bound",
+      "owner": "Released",
+      "next_step": "See C030 for the two directed tests",
       "depends_on": [
         "A014",
         "C003",
@@ -1081,17 +1091,23 @@
         "C026"
       ],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "results/spectrum.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/spectrum.md"
+      ]
     },
     {
       "id": "C030",
       "title": "Realizing degrees enumerable in and computing the first jump",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C030.md",
-      "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Complete independent review and clean replay",
+      "owner": "Released",
+      "next_step": "Use in the full spectrum question Q003",
       "depends_on": [
         "A015",
         "C001",
@@ -1103,17 +1119,23 @@
         "verification/PairedList.lean",
         "verification/PairedFrame.lean",
         "verification/PairedDegree.lean",
-        "verification/TLCA18.lean"
+        "verification/TLCA18.lean",
+        "results/spectrum.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/spectrum.md"
+      ]
     },
     {
       "id": "C029",
       "title": "Sharp universal bounds for the spectrum",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C029.md",
-      "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Verify the endpoints and limits of the universal reduction",
+      "owner": "Released",
+      "next_step": "Use in the full spectrum question Q003",
       "depends_on": [
         "A014",
         "C001",
@@ -1125,9 +1147,15 @@
       "evidence": [
         "verification/AllBoundsCycle.lean",
         "verification/AllBounds.lean",
-        "verification/TLCA18.lean"
+        "verification/TLCA18.lean",
+        "results/spectrum.json",
+        "paper/spectrum.tex",
+        "output/pdf/spectrum.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/spectrum.md"
+      ]
     }
   ]
 }
