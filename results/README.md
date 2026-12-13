@@ -1,5 +1,9 @@
 # Replay evidence
 
+## Closed search representative
+
+[Combined replay](realizer.json) at [ccc3fa4](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/ccc3fa46b018024f8377a0791d09834d46e65d97), 13 December 2026. The 29 tests, formal and gate checks passed on macOS arm64. Lean and Nanoda accepted 4,882 declarations. All 491 exact axiom sets matched, 65 upstream and 426 local. See the [review](../reviews/realizer.md) and [joint statement](../verification/UnboundedSearch.lean#L144).
+
 ## Shared simulation and uniform size
 
 [Combined replay](unification.json) at [b4b089d](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b4b089da0b9cafaf4c3ced50224fda428f28d083), 13 December 2026. Clean clone on macOS arm64. All 29 tests, formal and gate checks passed. Lean and Nanoda accepted the same 4,711 declarations. The 401 exact axiom reports include 65 upstream and 336 local declarations. [Review](../reviews/unify.md) describes the comparison of all earlier statements and the constructor change.
