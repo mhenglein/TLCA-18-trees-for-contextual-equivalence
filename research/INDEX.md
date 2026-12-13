@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: See Q001 for the separate Turing question
 
+- [A013: Turing degrees via finite paths and finite injury](../research/approaches/A013.md) (active)
+  - Owner: Codex TLCA-18-turing
+  - Next: Check the relativized construction and both all-pairs reductions
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)
@@ -163,8 +167,8 @@ No records yet.
 ## Questions
 
 - [Q001: A strict Turing degree for a decidable parameter](../research/questions/Q001.md) (open)
-  - Owner: Unassigned
-  - Next: Test whether restricting accessible rows can avoid full stream hardness
+  - Owner: Codex TLCA-18-turing
+  - Next: Test the uniform realization in A013
 
 - [Q002: Finite support in the earlier token construction](../research/questions/Q002.md) (open)
   - Owner: Unassigned

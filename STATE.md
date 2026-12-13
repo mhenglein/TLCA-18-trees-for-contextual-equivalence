@@ -1,5 +1,9 @@
 # TLCA 18 verification
 
+## In progress
+
+[Q001](research/questions/Q001.md) is active under [A013](research/approaches/A013.md) from 66a4083. Codex TLCA-18-turing owns integration. The oracle-marks and priority branches own separate proof modules under issues 51 and 52. The strict Turing gap is unproved at this checkpoint.
+
 ## Latest result on 13 December 2026
 
 **Yes for computable many-one degrees.** [C025](research/claims/C025.md) gives a single primitive recursive X whose relative strong-activity agreement on all finite open pairs is strictly between Π₂-complete and Π₃-complete. Both polarities have Π₃ definitions. The comparison with Ω asks a Π₂-complete question. Comparing the same term with Ω I asks its complement.

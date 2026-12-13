@@ -41,3 +41,7 @@ Keep the approved problem unchanged. After [C018](claims/C018.md) the inputs her
 ## Intermediate many-one degrees
 
 [A012](approaches/A012.md) follows C024. Prove an all-pairs upper bound for both polarities via finite replacement paths, test both constant comparisons and diagonalize. Require clean kernel replay, independent readings, and editable [LaTeX sources](../paper/README.md) with matching PDFs on public main for each new or revised paper.
+
+## Turing degree question
+
+Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both strict oracle inequalities and publish the reviewed proof with editable LaTeX, the matching PDF and clean verification on main.

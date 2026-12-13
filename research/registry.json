@@ -889,8 +889,8 @@
       "title": "A strict Turing degree for a decidable parameter",
       "status": "open",
       "path": "research/questions/Q001.md",
-      "owner": "Unassigned",
-      "next_step": "Test whether restricting accessible rows can avoid full stream hardness",
+      "owner": "Codex TLCA-18-turing",
+      "next_step": "Test the uniform realization in A013",
       "depends_on": [
         "C025"
       ],
@@ -913,6 +913,22 @@
       "evidence": [
         "research/approaches/A012.md",
         "verification/Spectrum.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A013",
+      "title": "Turing degrees via finite paths and finite injury",
+      "status": "active",
+      "owner": "Codex TLCA-18-turing",
+      "path": "research/approaches/A013.md",
+      "next_step": "Check the relativized construction and both all-pairs reductions",
+      "depends_on": [
+        "C022",
+        "C025"
+      ],
+      "evidence": [
+        "research/PLAN.md"
       ],
       "reviews": []
     }
