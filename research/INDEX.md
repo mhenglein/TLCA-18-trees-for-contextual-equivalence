@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: See C026–C028 for the verified realization and its limits
 
+- [A014: The full degree spectrum](../research/approaches/A014.md) (active)
+  - Owner: Codex TLCA-18-degrees-all
+  - Next: Prove universal bounds and test realizations beyond C028
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)
@@ -185,3 +189,7 @@ No records yet.
 - [Q002: Finite support in the earlier token construction](../research/questions/Q002.md) (open)
   - Owner: Unassigned
   - Next: Test whether two different reduction schedules can require unbounded replacement indices
+
+- [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (open)
+  - Owner: Codex TLCA-18-degrees-all
+  - Next: Test necessity and sufficiency of the two bounds

@@ -49,3 +49,7 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 [Issues 56](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/56) and [57](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/57) extend the publication requirement to the twelfth paper and the academic revision of C025. Keep editable LaTeX, matching PDFs, the scoreboard URL, source notes, independent internal readings and pinned replay evidence on public main. Preserve this for subsequent revisions. The [submission decisions](../docs/academic-review.md) remain with the project owner.
 
 [C026](claims/C026.md), [C027](claims/C027.md) and [C028](claims/C028.md) resolve Q001 in the positive. The strict many-one example has Turing degree 0″. Two different primitive recursive parameters realize incomparable strict intermediate Turing degrees. The full spectrum and [Q002](questions/Q002.md) remain separate.
+
+## Full Turing spectrum
+
+[A014](approaches/A014.md) covers the classification requested after Q001. Prove the uniform necessary bounds, test realization in and across the remaining intervals and keep [Q003](questions/Q003.md) open until the independent characterization has been proved in both directions. Publish each reviewed milestone as editable LaTeX with matching PDF and clean proof evidence.

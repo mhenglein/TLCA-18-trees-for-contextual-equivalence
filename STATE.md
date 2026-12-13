@@ -1,6 +1,10 @@
 # TLCA 18 verification
 
-## Latest results on 13 December 2026
+## Active on 13 December 2026
+
+[The full spectrum](research/questions/Q003.md) is open. Codex TLCA-18-degrees-all owns [A014](research/approaches/A014.md) on its dedicated branch, [issue 61](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/61). First test a halting lower bound independent of X and a uniform upper bound for computable X. C028 remains the established realization theorem.
+
+## Earlier results on 13 December 2026
 
 **Yes for Turing degrees.** [Q001](research/questions/Q001.md) is resolved. For every Σ₃ set S computing 0″, [C028](research/claims/C028.md) constructs a primitive recursive parameter whose full equality problem has the Turing degree of S. [C026](research/claims/C026.md) supplies adaptive machines and jumps. [C027](research/claims/C027.md) gives the relativized finite-injury proof. Two parameters give incomparable degrees strictly between 0″ and 0‴. This concerns item 4 of Peng’s five representations.
 

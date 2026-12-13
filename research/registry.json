@@ -1032,6 +1032,40 @@
       "reviews": [
         "reviews/turing.md"
       ]
+    },
+    {
+      "id": "A014",
+      "title": "The full degree spectrum",
+      "status": "active",
+      "path": "research/approaches/A014.md",
+      "owner": "Codex TLCA-18-degrees-all",
+      "next_step": "Prove universal bounds and test realizations beyond C028",
+      "depends_on": [
+        "C001",
+        "C003",
+        "C022",
+        "C026",
+        "C028"
+      ],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q003",
+      "title": "Which Turing degrees can decidable X realize?",
+      "status": "open",
+      "path": "research/questions/Q003.md",
+      "owner": "Codex TLCA-18-degrees-all",
+      "next_step": "Test necessity and sufficiency of the two bounds",
+      "depends_on": [
+        "A014"
+      ],
+      "evidence": [
+        "research/approaches/A014.md"
+      ],
+      "reviews": []
     }
   ]
 }
