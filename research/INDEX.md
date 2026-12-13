@@ -24,7 +24,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A005: Expressiveness, complexity and simplification after the classification](../research/approaches/A005.md) (active)
   - Owner: Codex TLCA-18-boundaries
-  - Next: Check the complexity gap, literal edits and other theories
+  - Next: Review the complexity proof and resolve literal edits and other theories
 
 ## Claims
 
@@ -70,7 +70,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C011: Computational complexity of recovery](../research/claims/C011.md) (supported)
   - Owner: Codex TLCA-18-boundaries
-  - Next: Match the bounds for recovery, including separation
+  - Next: Check the standard lambda-definability step and independent proof reconstruction
 
 - [C012: Number of replacement sites](../research/claims/C012.md) (conjectured)
   - Owner: Codex TLCA-18-boundaries

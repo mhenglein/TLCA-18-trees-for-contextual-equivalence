@@ -258,7 +258,7 @@
       "status": "active",
       "path": "research/approaches/A005.md",
       "owner": "Codex TLCA-18-boundaries",
-      "next_step": "Check the complexity gap, literal edits and other theories",
+      "next_step": "Review the complexity proof and resolve literal edits and other theories",
       "depends_on": [
         "C007"
       ],
@@ -289,13 +289,16 @@
       "status": "supported",
       "path": "research/claims/C011.md",
       "owner": "Codex TLCA-18-boundaries",
-      "next_step": "Match the bounds for recovery, including separation",
+      "next_step": "Check the standard lambda-definability step and independent proof reconstruction",
       "depends_on": [
         "A005"
       ],
       "evidence": [
         "verification/Complexity.lean",
         "verification/Upper.lean",
+        "verification/Levels.lean",
+        "verification/Diagonal.lean",
+        "verification/Coding.lean",
         "verification/axioms.json"
       ],
       "reviews": []
