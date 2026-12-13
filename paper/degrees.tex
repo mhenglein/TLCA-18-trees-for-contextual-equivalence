@@ -1,8 +1,8 @@
 % Compile with Tectonic or XeLaTeX. See paper/README.md.
 \documentclass{article}
 \usepackage{tlca18}
-\note{An intermediate degree for contextual equality}{5}{An intermediate degree}
-\newcommand{\prooflink}[3]{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/f76d619e0583db4dccf7ebcde15e29e01c1a7c3f/verification/#1.lean\#L#2}{#3}}
+\note{An intermediate many-one degree for contextual equality}{8}{An intermediate many-one degree}
+\newcommand{\prooflink}[3]{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/verification/#1.lean\#L#2}{#3}}
 \newcommand{\red}{\mathrel{\rightarrow_\beta^*}}
 \newcommand{\Rt}{\mathop{\rm Root}}
 \newcommand{\mx}{\mathbin{<_{\rm m}}}
@@ -10,7 +10,7 @@
 \begin{document}
 \noteBody{11.55}{16.1}{7}
 
-\notePage{Result}{An intermediate degree for\\contextual equality}
+\notePage{Result}{An intermediate many-one degree\\for contextual equality}
 
 \highlight{\rmfamily}{12.3}{16.9}{ink}{%
 A decidable choice of allowed arguments can make comparison strictly harder than a
@@ -46,7 +46,7 @@ We use finite reachability throughout. No closure property of \(X\) is assumed.
 
 Xuyang Peng's first-visit trees solve the five finite representation problems of TLCA 18.
 His fourth equality is exactly \(E_X\). We study its complexity as \(X\) varies.
-We use the earlier endpoint proofs in this project and construct the middle parameter below.
+We construct the middle parameter on pages 2–4. Appendices B and C prove the endpoints.
 
 \heading{Example\sep Two comparisons ask opposite questions}
 
@@ -84,7 +84,7 @@ primitive recursion, with \(j_0=0\),
 Here the brackets give a bit. There are infinitely many pulses exactly for \(n\in S\).
 A missing row blocks all later rows. Each row with a witness eventually passes once reached.
 
-Recall the endpoint program. For Church successor \(s\), put \(T_t=s^t\overline{0}\).
+Use the pulse program below. For Church successor \(s\), put \(T_t=s^t\overline{0}\).
 One closed program \(B\) computes pulses as Church booleans. For fixed \(n\) write
 \(B_n=B\,\overline n\). Run \(M_n=P_0 I\). Each weak-head round contracts
 at the root of \(P_t\) before the choice.
@@ -255,7 +255,7 @@ page 1 and the \(\Pi_3\) upper bound, by completeness of \(S\) and the endpoints
 
 Both polarities in \(\Pi_3\) put \(E_X\) in \(\Delta_3\). By Post's theorem and
 \(\Pi_2\)-hardness its Turing degree is \(0''\), the lower endpoint's degree.
-This oracle interpretation is outside Lean.
+See \prooflink{TLCA18}{143}{the formal proof} and page 8.
 
 \vfill
 \sources{\prooflink{DegreeParity}{52}{Path limit}\sep \prooflink{DegreeUpper}{48}{Both matrices}\sep
@@ -335,5 +335,191 @@ searches. A true exposure stays witnessed at every larger stage.
 \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L91}{Factorization}\sep
 \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Infinitary.lean\#L143}{Finite arguments}\sep \prooflink{BerRun}{8}{Top forms}\sep
 \prooflink{DegreeLink}{55}{Substitution}\sep \prooflink{DegreeExposure}{50}{Reflection}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/f76d619e0583db4dccf7ebcde15e29e01c1a7c3f/research/claims/C002.md}{C002 and scope}}
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/research/claims/C002.md}{C002 and scope}}
+\noteBody{11.05}{15.1}{6}
+\notePage{Appendix B}{Why the lower endpoint is complete}
+
+\heading{Programs, coding and a complete source}
+
+Use any effective pairing with primitive recursive projections and code finite syntax
+by tagged lists or trees with primitive recursive folds. Use total decoding, assigning
+a fixed term to malformed codes. Every term has a code and encoding followed by decoding
+recovers it. Thus a change between such conventions gives total translations of pairs.
+Contexts and finite lists of reductions have the same property.
+
+One may take \(S\) to be totality of ordinary partial recursive programs. Halting on
+input \(j\) has a primitive recursive witness, a bounded run. Given
+\(\forall j\,\exists k\,F(n,j,k)\), generate the program on \(j\) searching for
+the first such \(k\), with \(n\) inserted as a constant. This proves completeness.
+The same coding lets us use the program for any total reduction on page 4.
+The formal proof uses a different complete representative, the index test for
+a total Boolean parameter whose accepted terms can always return after reduction.
+Only completeness is needed.
+
+For page 2, represent numbers by Church iterators \(\overline n f x=f^n x\), pairs
+by \(\lambda c.c\,a\,b\) and booleans by the two projections.
+Zero, successor and projections have direct closed programs, and composition is
+application under abstraction. For recursion from \(g\) with step \(h\), iterate
+\((i,y)\mapsto(i+1,h(i,y,\vec x))\) from \((0,g(\vec x))\), then take the
+second component. Induction on the iterator gives the specified values even for
+unevaluated successor expressions. Test zero by iterating the constant false
+function from true. This supplies the branch selection used in each round,
+by weak-head normalization to the head of the selected application.
+
+\heading{Approximating a congruence by levels}
+
+Let \(N_i\) be \(I\) under \(i\) vacuous lambdas and \(L_i=\Omega N_i\).
+At level \(a\) allow \(L_0\) and those \(L_{n+1}\) whose first \(a\) rows have
+witnesses for \(S(n)\). Link structurally as on page 3, now allowing any two
+allowed tokens to match. Write \(R_a\) for having linked reducts.
+Tokens reduce only to themselves and no proper part is a token. A structural
+link to a token fixes it. This proves transitivity of linking by induction.
+It also preserves immediate root redexes. The step simulation on page 3
+therefore preserves root activity, using its universal definition in each
+direction. Join the middle reductions in a composite of two \(R_a\) proofs,
+simulate both joins and compose the resulting links. Thus \(R_a\) is transitive.
+It is a congruence containing beta conversion. It decreases with \(a\).
+
+Uniformly enumerate \(R_a\) by finite certificates for the reductions, links and
+witnesses for the first \(a\) rows. Let \(Y\) accept the frame on page 2 when its
+payload pair is enumerated at level \(i\) by stage \(t\). The same clock argument
+and the test under \(\Omega\) force \(R_i\) for every \(i\) from \(E_Y\).
+
+Conversely assume every \(R_i\). Fix a successful contextual witness. For its
+frame arguments take the largest level \(a\), or zero for none. Join the witness
+with the reduction to a linked pair at level \(a\) in this context. Simulate the
+join. The head stays root-active. Tags and clocks match since no token occurs
+there. At level \(i\le a\) linked payloads are \(R_i\)-related, so transitivity
+preserves each frame test. Advance clocks to realize all hits. Symmetry proves
+\(E_Y=\bigcap_a R_a\), a \(\Pi_2\) relation. Token rigidity gives
+\(L_0\,E_Y\,L_{n+1}\) exactly for \(n\in S\), proving hardness.
+
+\vfill
+\sources{\prooflink{Kleene}{273}{Computable reductions}\sep
+\prooflink{IndexTheorem}{29}{Complete representative}\sep \prooflink{RealPR}{109}{Realizers}\sep
+\prooflink{SpectrumParameter}{149}{All levels}\sep \prooflink{SpectrumResult}{25}{Token test}}
+
+\notePage{Appendix C}{Why the upper endpoint is complete}
+
+With no allowed arguments, success is root activity, the complement of reaching
+top. The latter test is \(\Sigma_2\). Guess a reduct, then in the application
+case check that no further reduction of its operator gives an abstraction.
+A difference in some context has one positive and one negative test, hence is
+\(\Sigma_3\) by combining their quantifiers. Thus \(E_{\emptyset}\) is \(\Pi_3\).
+
+\heading{Hardness by a stream of independent rows}
+
+Fix any \(\Pi_3\) test \(\forall i\,\exists j\,\forall k\,G(n,i,j,k)\). Use
+a primitive recursive \(G\) by testing for absence of a negative computation
+certificate in the last universal quantifier. In the machine of page 2 set
+\(F(n,i,j,k)=\neg G(n,i,j,k)\), with \(i\) an additional fixed input for each
+row. The row term \(R_i\) reaches top exactly when candidate \(j\) eventually
+stops changing, that is, when the row is true. Neither outcome exposes a lambda.
+The fixed comparison row \(R_*=\Omega I\) always reaches top.
+
+Let \(g\) generate a row with its unevaluated Church index. For successor \(s\)
+put
+\[
+ D=\lambda r i c.c\,(g\,i)\,(r\,r\,(s\,i)),\qquad
+ D_*=\lambda r c.c\,R_*\,(r\,r).
+\]
+Compare \(D\,D\,\overline 0\) with \(D_*D_*\). Their successive tails unfold by
+weak-head steps to \(\lambda c.c\,R_i\,T_{i+1}\) and
+\(\lambda c.c\,R_*\,T_*\), with \(T_i=D\,D\,(s^i\overline0)\) and
+\(T_*=D_*D_*\). Use the row generator with precisely these expressions for indices.
+Applying the second projection \(i\) times, then the first once, exposes row
+\(i\). A failed row therefore separates. Inserting \(\overline n\) in the
+generator gives a computable reduction.
+
+\heading{Why no pure context sees a difference when all rows pass}
+
+Generate a symmetric relation by matching variables, abstractions and applications,
+adding the following pairs. Match any two closed terms that cannot expose a
+lambda and agree on reaching top. Match each \(T_i\) with \(T_*\).
+Finally allow independent finite weak-head prefixes before any match.
+Renaming and related substitution preserve the relation by induction. The added
+terms are closed and weak-head steps commute with substitution. In particular
+it respects capturing contexts.
+
+A lambda on one side forces a weak-head prefix to a lambda with related body
+on the other, by inspection of the rules. A weak-head step on one side keeps
+it related to the unchanged other side. For a matched application use induction
+in the operator, or expose a matching lambda and substitute related arguments
+at a root contraction. A closed blocked term retains its two tests by confluence.
+For a tail, unfold both sides once to the displayed abstractions. They match
+structurally by the row hypothesis and the tail rule. For a prefix consume its
+first step by determinism, or use induction if that prefix is empty.
+
+Hence lambda exposure transfers. If either side reaches top, take the weak-head
+prefix on page 5. At a top application the structural match preserves the
+operator guard by transfer of lambda exposure. Variables and lambdas match,
+closed blocked pairs agree by definition, and both tails can reach a lambda.
+Extra prefixes preserve top by confluence. This proves agreement in every
+context and completes the reduction.
+
+\vfill
+\sources{\prooflink{BerHard}{12}{Uniform reduction}\sep \prooflink{TopSync}{105}{Step simulation}\sep
+\prooflink{TopSync}{195}{Stream comparison}\sep \prooflink{BerHard}{45}{Empty parameter}}
+
+\notePage{References and scope}{What the degree result adds}
+
+\heading{Prior results and limits}
+
+The question here is how comparison changes when the allowed arguments vary.
+The five tree representations are due to Xuyang Peng. For the fourth observation
+his full abstraction theorem transfers our bounds to equality of his trees.
+Our proof works directly with terms, so an expert can check the reduction
+without an algorithm for producing infinite trees. We allow open arguments,
+arbitrary capture on plugging and pure untyped contexts only. Our construction
+does not classify all decidable parameters.
+
+Barendregt, Bergstra, Klop and Volken study degrees of lambda theories identifying
+all unsolvables. In our example both \(\Omega\) and \(\Omega I\) are unsolvable
+but have different answers. Endrullis, Hendriks and Bakhshi prove complexity
+results for other observations and for literal tree equality. We use the stream
+method for the upper endpoint. The intermediate degree uses a different device.
+A finite path lists all marks whose root bits can matter, even before the context
+is known. The exposure search may depend on that context.
+
+\heading{Sources}
+
+\source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA open problem 18},
+2014, item 4. P. Severi and F.-J. de Vries,
+\source{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf}{Order Structures on Böhm-like Models},
+CSL 2005, Definitions 5--7, PDF pp. 5--6.
+
+X. Peng, \source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus},
+12 December 2026, Theorem 1.1 and pp. 2--8.
+\source{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{Lean development at 8f335ec}.
+Ł. Czajka, \source{https://lmcs.episciences.org/6194/pdf}{A new coinductive confluence proof for infinitary lambda calculus},
+LMCS, 2020, pp. 12--13, 19, 23 and 25.
+
+H. Barendregt, J. Bergstra, J. W. Klop and H. Volken,
+\source{https://doi.org/10.2307/2271947}{Degrees of sensible lambda theories},
+JSL 43(1), 1978, sections 1 and 4.
+J. Endrullis, D. Hendriks and R. Bakhshi,
+\source{https://arxiv.org/pdf/1207.0158\#page=32}{On the Complexity of Equivalence of Specifications of Infinite Objects},
+2012, Theorems 14--15 and discussion, pp. 32--34.
+
+A. Marks, \source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Computability theory},
+25 February 2024, Theorem 16.7. The oracle consequence on page 4 uses the two
+directions needed at level three. A set enumerable in the second jump is
+\(\Sigma_3\) by two finite-prefix approximations. Conversely a \(\Sigma_3\)
+test searches for a successful \(\Pi_2\) instance using that jump. Both
+polarities allow a decision by dovetailing. The complement of the second jump
+is \(\Pi_2\), so hardness also gives the reverse Turing reduction.
+
+\heading{Verification}
+
+The links lead to the Lean 4.36.0 proof, including both endpoint arguments,
+the many-one separation and the exact Turing degree of this example.
+The identification with transfinite reduction on page 5 uses the cited external
+results. The companion \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/output/pdf/turing.pdf}{Turing degree paper} uses a different parameter
+for strict Turing inequalities. No priority or external review is claimed.
+
+\vfill
+\sources{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence}{Repository}\sep
+\prooflink{TLCA18}{143}{Exact oracle degree}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/paper/README.md}{Build instructions}\\
+With the pinned tools on PATH, run \texttt{python3.12 scripts/reproduce.py --formal --output ../TLCA-18-replay}.}
 \end{document}
