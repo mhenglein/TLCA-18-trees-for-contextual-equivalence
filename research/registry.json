@@ -257,15 +257,21 @@
       "title": "Expressiveness, complexity and simplification after the classification",
       "status": "active",
       "path": "research/approaches/A005.md",
-      "owner": "Codex TLCA-18-represent",
-      "next_step": "Complete representation for other theories and unify the simulation proofs",
+      "owner": "Codex TLCA-18-realizer",
+      "next_step": "Try to discharge the external search representative premise in Lean under issue 21",
       "depends_on": [
         "C007"
       ],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "results/unification.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/boundaries.md",
+        "reviews/sites.md",
+        "reviews/representation.md",
+        "reviews/unify.md"
+      ]
     },
     {
       "id": "C010",
@@ -361,17 +367,28 @@
     {
       "id": "C014",
       "title": "Simplifying the Lean proofs",
-      "status": "conjectured",
+      "status": "established",
       "path": "research/claims/C014.md",
-      "owner": "Codex TLCA-18 integration",
-      "next_step": "Extract the common reduction argument and retain the stronger statements",
+      "owner": "Released",
+      "next_step": "Keep the two simulation instances covered when guard conditions change",
       "depends_on": [
-        "A005"
+        "C006",
+        "C007",
+        "C008",
+        "C012"
       ],
       "evidence": [
-        "research/approaches/A005.md"
+        "verification/Simulation.lean",
+        "verification/Finite.lean",
+        "verification/Classification.lean",
+        "verification/ConsequencesX.lean",
+        "verification/axioms.json",
+        "results/unification.json",
+        "output/pdf/unification.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/unify.md"
+      ]
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Replay evidence
 
+## Shared simulation and uniform size
+
+[Combined replay](unification.json) at [b4b089d](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b4b089da0b9cafaf4c3ced50224fda428f28d083), 13 December 2026. Clean clone on macOS arm64. All 29 tests, formal and gate checks passed. Lean and Nanoda accepted the same 4,711 declarations. The 401 exact axiom reports include 65 upstream and 336 local declarations. [Review](../reviews/unify.md) describes the comparison of all earlier statements and the constructor change.
+
 ## Representation by decidable parameters
 
 [Combined replay](representation.json) at [d49080c](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/d49080c4101b425effb49ce4c240fb89027802d7), 13 December 2026. All 29 tests and 384 axiom reports passed. Lean and Nanoda accepted the same 4,685 declarations. Formal and gate checks passed. See [scope and review](../reviews/representation.md) for the mathematical interpretation of the Boolean programs.

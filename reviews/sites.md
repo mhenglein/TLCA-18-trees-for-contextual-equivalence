@@ -4,7 +4,7 @@
 
 ## Source and formal definitions
 
-An independent read-only reviewer checked the original question, C007, C012 and all three proof modules. They found no mathematical or formal mismatch. They verified that Cuts uses arbitrary reducts, interpolation is on R(X), and the k+1 and k bounds in [strict](../verification/Branches.lean#L252) have opposite signs. Dry excludes unintended successes after unrestricted reductions. The guard cannot cross a constructor. The unbounded test treats both orientations and uses the explicit conditional premise of [effective](../verification/Hierarchy.lean#L240).
+An independent read-only reviewer checked the original question, C007, C012 and all three proof modules. They found no mathematical or formal mismatch. They verified that Cuts uses arbitrary reducts, interpolation is on R(X), and the k+1 and k bounds in [strict](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bfef0a06833e5b19393496775071e22795f0f06b/verification/Branches.lean#L252) have opposite signs. Dry excludes unintended successes after unrestricted reductions. The guard cannot cross a constructor. The unbounded test treats both orientations and uses the explicit conditional premise of [effective](../verification/Hierarchy.lean#L240).
 
 The reviewer saw local module checks, with integration and the receipt still missing at the reviewed proof commit. The combined source check now records 337 exact axiom reports and 4,539 declarations accepted by Lean and Nanoda, with 29 infrastructure tests passed. The classical lambda-definability step in [C011](../research/claims/C011.md) is still external. Only the single unbounded example uses it.
 

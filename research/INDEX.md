@@ -23,8 +23,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recheck on a source change or a specific objection
 
 - [A005: Expressiveness, complexity and simplification after the classification](../research/approaches/A005.md) (active)
-  - Owner: Codex TLCA-18-represent
-  - Next: Complete representation for other theories and unify the simulation proofs
+  - Owner: Codex TLCA-18-realizer
+  - Next: Try to discharge the external search representative premise in Lean under issue 21
 
 ## Claims
 
@@ -80,9 +80,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck if the observed predicate or tree definitions change
 
-- [C014: Simplifying the Lean proofs](../research/claims/C014.md) (conjectured)
-  - Owner: Codex TLCA-18 integration
-  - Next: Extract the common reduction argument and retain the stronger statements
+- [C014: Simplifying the Lean proofs](../research/claims/C014.md) (established)
+  - Owner: Released
+  - Next: Keep the two simulation instances covered when guard conditions change
 
 ## Experiments
 

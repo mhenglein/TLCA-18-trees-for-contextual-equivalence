@@ -21,3 +21,5 @@ This is a proof audit. No search bound or decision procedure applies.
 ## Five follow-up investigations
 
 [A005](approaches/A005.md) records the order and acceptance tests for finite-state recognition, exact index complexity, single-site edits, effective representation of other theories and Lean proof simplification. Preserve the classification and separate each boundary result from its open extensions.
+
+The results are [C010](claims/C010.md), [C011](claims/C011.md), [C012](claims/C012.md), [C013](claims/C013.md) and [C014](claims/C014.md). The [replay log](../results/README.md) lists the exact proof boundaries and clean checks. See the individual claims for the program interpretation of the effective results.

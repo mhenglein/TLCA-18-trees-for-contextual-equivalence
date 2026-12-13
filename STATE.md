@@ -18,18 +18,24 @@ Codex TLCA-18-universal, base 03f605b, releases the paths for issues 6–10 at i
 
 [The theorem](research/claims/C007.md) answers the finite recovery question. Return and separation by disjoint subterm replacements are necessary and sufficient. They work for relative strong activity and for direct reachability. See [persistent subterms](research/claims/C008.md), [limits of finite queries](research/claims/C009.md) and the [four-page paper](output/pdf/classification.pdf).
 
-[Review](reviews/classification.md) and [replay](results/classification.json) cover the proof inputs at a49d229. No outstanding proof obligation for these statements. The remaining question about single replacements in [A004](research/approaches/A004.md) is separate. No priority claim.
+[Review](reviews/classification.md) and [replay](results/classification.json) cover the proof inputs at a49d229. No outstanding proof obligation for these statements. The later [C012](research/claims/C012.md) settles the separate question about single replacements in [A004](research/approaches/A004.md). No priority claim.
 
 Codex TLCA-18-classification, base 01eb1d5, releases the paths for issues 11–14 on integration. [Issue 11](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/11) records remote checks.
 
-## Active follow-up
+## Membership and complexity
 
-Codex TLCA-18-boundaries owns [A005](research/approaches/A005.md) from cd4c546. Issues 15–20. Goal active. [C010](research/claims/C010.md) excludes finite state recognition and gives one comparison. [C011](research/claims/C011.md) gives a Π₃-completeness proof. The matching lower bound uses the standard lambda-definability theorem outside Lean. Local Lean checks passed. Codex TLCA-18-exact took over the same paths at 9dd2cae. [Independent review](reviews/boundaries.md) and [clean combined replay](results/boundaries.json) passed. C010 and C011 released at integration. The next milestone is the literal edit hierarchy under issue 17 on codex/TLCA-18-sites. Keep each unresolved question distinct from [C007](research/claims/C007.md).
+Codex TLCA-18-boundaries started [A005](research/approaches/A005.md) at cd4c546, issues 15–20. [C010](research/claims/C010.md) excludes finite state recognition and gives one comparison. [C011](research/claims/C011.md) gives a Π₃-completeness proof. The matching lower bound uses the standard lambda-definability theorem outside Lean. Local Lean checks passed. Codex TLCA-18-exact took over the same paths at 9dd2cae. [Independent review](reviews/boundaries.md) and [clean combined replay](results/boundaries.json) passed. C010 and C011 released at integration.
 
 ## Number of replacement sites
 
-Codex TLCA-18-sites owns [C012](research/claims/C012.md) under issues 17 and 20 from fdf6a58 plus the integrated documentation at a008f0a. A single site works on R(X). In X itself, every positive threshold occurs and one decidable parameter has no finite bound. Only the latter relies on the outside lambda-definability step. [Combined replay](results/sites.json) and [review](reviews/sites.md) passed. Paths released to TLCA-18-represent at integration.
+Codex TLCA-18-sites checked [C012](research/claims/C012.md) under issues 17 and 20 from fdf6a58 plus the integrated documentation at a008f0a. A single site works on R(X). In X itself, every positive threshold occurs and one decidable parameter has no finite bound. Only the latter relies on the outside lambda-definability step. [Combined replay](results/sites.json) and [review](reviews/sites.md) passed. Paths released to TLCA-18-represent at integration.
 
 ## Other theories
 
-Codex TLCA-18-represent owns [C013](research/claims/C013.md) under issues 18 and 20 at bfef0a0 plus the reviewed integration at be85f9a. The three named theories are excluded for every X. The general criterion combines a subset of classes with a finite reduction graph test. [Review](reviews/representation.md) and [combined replay](results/representation.json) passed. Lean proves the uniform Boolean transformations. Their program interpretation is mathematical. Paths released to TLCA-18-unify at integration.
+Codex TLCA-18-represent checked [C013](research/claims/C013.md) under issues 18 and 20 at bfef0a0 plus the reviewed integration at be85f9a. The three named theories are excluded for every X. The general criterion combines a subset of classes with a finite reduction graph test. [Review](reviews/representation.md) and [combined replay](results/representation.json) passed. Lean proves the uniform Boolean transformations. Their program interpretation is mathematical. Paths released to TLCA-18-unify at integration.
+
+## Lean simplification
+
+Codex TLCA-18-unify checked [C014](research/claims/C014.md) under issues 19 and 20 from d49080c with the reviewed documentation at 94827a4. [One simulation](verification/Simulation.lean) proves both uses. The [new consequence](verification/ConsequencesX.lean#L121) gives a member with only large nonnormal reducts for each bound. [Combined replay](results/unification.json) and [type comparison](reviews/unify.md) cover the earlier results. Specialized theorem statements are preserved. Direct constructor matching may need adjustment.
+
+On integration, release TLCA-18-unify paths to Codex TLCA-18-realizer. [Issue 21](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/21) asks whether the external search representation step for C011 and C012 can be proved directly in Lean. The numerical hierarchy and program coding remain ordinary mathematical arguments.

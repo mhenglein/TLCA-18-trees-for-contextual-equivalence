@@ -2,6 +2,12 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
+## What must every recovering X contain?
+
+[Two-page paper](output/pdf/unification.pdf) · [Proof](research/claims/C014.md) · [Shared simulation](verification/Simulation.lean#L34) · [Size bound](verification/ConsequencesX.lean#L121) · [Review](reviews/unify.md) · [Replay](results/unification.json)
+
+For every n, some member of X has only reducts larger than n, each still containing a redex. One Lean proof now handles the two simulations for the classification and the uniform lower bound.
+
 ## Which other equalities can X represent?
 
 [Four-page paper](output/pdf/representation.pdf) · [Criterion](research/claims/C013.md) · [Obstructions](verification/Obstructions.lean) · [Program transformations](verification/Representation.lean#L116) · [Review](reviews/representation.md) · [Replay](results/representation.json)
@@ -10,7 +16,7 @@ No X gives beta-eta conversion, Böhm-tree equality or Lévy–Longo-tree equali
 
 ## When is one replacement enough?
 
-[Three-page paper](output/pdf/sites.pdf) · [Proof](research/claims/C012.md) · [Finite thresholds](verification/Branches.lean#L252) · [Unbounded example](verification/Hierarchy.lean#L240) · [Review](reviews/sites.md) · [Replay](results/sites.json)
+[Three-page paper](output/pdf/sites.pdf) · [Proof](research/claims/C012.md) · [Finite thresholds](verification/Branches.lean#L248) · [Unbounded example](verification/Hierarchy.lean#L240) · [Review](reviews/sites.md) · [Replay](results/sites.json)
 
 One site suffices in terms that can reach X. In actual members, every positive threshold occurs. One decidable X has no uniform finite bound. The unbounded example uses the same external representation theorem as the complexity proof.
 

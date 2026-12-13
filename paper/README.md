@@ -19,3 +19,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 ## Which lambda theories are representable?
 
 [Four-page note](../output/pdf/representation.pdf) · [Proof](../research/claims/C013.md). Run `python3 paper/representation.py` with the same fonts. The links to the local Lean statements are pinned at dc132e1. The last page gives the capture argument and specifies the two programs.
+
+## A lower bound for every reduct
+
+[Two-page note](../output/pdf/unification.pdf) · [Proof](../research/claims/C014.md). Run `python3 paper/unification.py` with the same fonts. Links to the local Lean statements are pinned at b4b089d.
