@@ -4,11 +4,10 @@ import TopSync
 
 /-! A single bank carries the paired first-survivor bits.
 
-The numerical source is a predicate `D` enumerable in the second jump.  The
-bank index is split as a row and a tape position.  The row controls the two
-copies (`0` and `1`) and the tape position is the candidate in that row.
-The active-row construction is used directly, rather than through the
-one-based helper in `MarkBank`, so every bank entry is top-normal.
+The numerical source is a predicate `D` enumerable in the second jump.
+Each index encodes a side, a row and a candidate in that row. A direct
+application of the active-row construction gives a top form for every
+entry, including the zeroth.
 -/
 namespace TLCA18.Series
 open Interaction T Index Oracle Ber Degree
@@ -45,7 +44,7 @@ theorem bitsCE {D : Pred} (a : CE second D) : CE second (bits D) := by
   apply ce_iff.mpr
   exact (early.and (zero.or datum)).congr (fun z => by rfl)
 
-theorem bitsReduces {D F : Pred} (_a : CE second D) (d : Reduces D F) :
+theorem bitsReduces {D F : Pred} (d : Reduces D F) :
     Reduces (bits D) F := by
   have earlyD : Reduces (UniqueRows.earlier D) F :=
     UniqueRows.earlierLe d
@@ -101,24 +100,13 @@ theorem emitP (s : T) : P (fun g : T => Ber.emit g s) := by
   unfold Ber.emit
   numeric []
 
-theorem streamP (s : T) :
-    P (fun z : T × Nat => Ber.stream z.1 s z.2) := by
-  unfold Ber.stream
-  have e : P (fun z : T × Nat => Ber.emit z.1 s) :=
-    (emitP s).comp P.self.fst
-  have k : P (fun z : T × Nat => Realizer.tick s z.2) :=
-    (tickP s).comp P.self.snd
-  exact (e.app e).app k
-
-set_option maxHeartbeats 700000 in
 theorem tapeP (f g s : T) :
     P (fun z : Nat × Nat × Nat => tape f g s z.1 z.2.1 z.2.2) := by
-  have h : P (fun z : Nat × Nat × Nat =>
-      (Ber.build f g s (pair z.1 z.2.1),z.2.2)) :=
-    ((Degree.buildP f g s).comp (P.self.fst.pairing P.self.snd.fst)).pairing
-      P.self.snd.snd
-  have q := (streamP s).comp h
-  simpa only [tape] using q
+  unfold tape Ber.stream
+  have b : P (fun z : Nat × Nat × Nat => Ber.build f g s (pair z.1 z.2.1)) :=
+    (Degree.buildP f g s).comp (P.self.fst.pairing P.self.snd.fst)
+  have e := (emitP s).comp b
+  exact (e.app e).app ((tickP s).comp P.self.snd.snd)
 
 theorem supply {D F : Pred} (a : CE second D) (d : Reduces D F) :
     ∃ s : Supply D, Reduces s.bits F := by
@@ -180,6 +168,6 @@ theorem supply {D F : Pred} (a : CE second D) (d : Reduces D F) :
         ¬ UniqueRows.winner D (pair e t) := by
     simp [bits,candidate,UniqueRows.winner,UniqueRows.earlier]
   refine ⟨⟨m,tape u v w,tapeP u v w,bits D,topTerm,obsTerm,runTape,sameBits⟩,?_⟩
-  exact bitsReduces a d
+  exact bitsReduces d
 
 end TLCA18.Series
