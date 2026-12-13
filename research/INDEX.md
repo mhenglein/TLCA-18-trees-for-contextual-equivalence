@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Check the numbering laws before transferring the result
 
+- [A007: Complexity of Berarducci tree equality](../research/approaches/A007.md) (active)
+  - Owner: Codex TLCA-18-ber
+  - Next: Prove or falsify both bounds for a fixed regular comparison tree
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

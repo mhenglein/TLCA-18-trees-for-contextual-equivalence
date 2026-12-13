@@ -566,6 +566,21 @@
       "reviews": [
         "reviews/indices.md"
       ]
+    },
+    {
+      "id": "A007",
+      "title": "Complexity of Berarducci tree equality",
+      "status": "active",
+      "path": "research/approaches/A007.md",
+      "owner": "Codex TLCA-18-ber",
+      "next_step": "Prove or falsify both bounds for a fixed regular comparison tree",
+      "depends_on": [
+        "C018"
+      ],
+      "evidence": [
+        "verification/BerTree.lean"
+      ],
+      "reviews": []
     }
   ]
 }
