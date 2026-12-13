@@ -60,7 +60,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: The full degree spectrum](../research/approaches/A014.md) (active)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Classify degrees incomparable with 0″ that lack a difference representative
+  - Next: Test bounded witnesses for pure projections incomparable with 0″
 
 - [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (completed)
   - Owner: Released
@@ -90,9 +90,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use the endpoint characterization in C035
 
-- [A022: Restrict disagreements to pairs with at least one divergent term](../research/approaches/A022.md) (active)
-  - Owner: Codex TLCA-18-mixed
-  - Next: Check both mixed cases and the projection without an extra disjunct
+- [A022: Restrict disagreements to pairs with at least one divergent term](../research/approaches/A022.md) (completed)
+  - Owner: Released
+  - Next: Use C036 as the necessary condition for incomparable degrees
 
 ## Claims
 
@@ -236,6 +236,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Classify degrees incomparable with 0″ that lack a difference representative
 
+- [C036: A projection of disagreement without an extra disjunct](../research/claims/C036.md) (established)
+  - Owner: Released
+  - Next: Test bounded witnesses for pure projections incomparable with 0″
+
 ## Experiments
 
 No records yet.
@@ -252,4 +256,4 @@ No records yet.
 
 - [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (open)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Classify degrees incomparable with 0″ that lack a difference representative
+  - Next: Test bounded witnesses for pure projections incomparable with 0″

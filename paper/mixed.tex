@@ -1,0 +1,771 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca18}
+\newcommand{\red}{\mathrel{\to_\beta^*}}
+\newcommand{\wh}{\mathrel{\to_{\mathrm{wh}}^*}}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\divg}[1]{#1{\uparrow}}
+\newcommand{\weak}[1]{#1{\downarrow}}
+\newcommand{\probe}{\operatorname{Probe}}
+\newcommand{\inert}{\operatorname{Inert}}
+\newcommand{\rel}{\mathrel{\mathcal R}}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/d901910cecaedd874d20a1c0b979037137c89149/verification/#1.lean\#L#2}{\texttt{#3}}}
+\title{Projecting contextual disagreement\\from pairs with a divergent term}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For relative strong activity with a computably enumerable parameter,
+contextual disagreement is the projection of a difference of two
+sets enumerable in the second jump. The projected relation is
+computable from its own domain. It suffices to retain disagreements
+where at least one of the two terms lacks a weak head form. The
+main issue is comparing such a term with one that reaches a weak
+head form. A variable head can implement a nonenumerable test by
+substitution. An abstraction can agree with a divergent term only
+if neither term can succeed on any substitution and argument list.
+In that case a family of reachability tests is complete. All
+comparisons allow finite open terms and capturing contexts.
+\end{abstract}
+
+\section{The numerical restriction}
+
+Xuyang Peng's first-visit trees characterize the five finite
+observations in TLCA problem~18 \cite{sheet,peng}. We take this
+result as prior work. Our question concerns the Turing degrees
+of equality for the fourth observation as the parameter varies.
+Write \(X\)
+for the set of allowed arguments, \(E_X\) for the resulting
+contextual equivalence and \(F_X=\overline{E_X}\) for disagreement
+on codes of ordered pairs. The test uses all contexts even when
+the two inputs are closed.
+
+Put \(H=0'\), the ordinary halting problem, and \(B=0''\), its
+Turing jump. We use adaptive Turing reductions and a computable
+pairing \(\pair{i,j}\) with computable projections. A
+\emph{difference over \(B\)} is \(A\setminus D\) with \(A,D\)
+computably enumerable (c.e.) relative to \(B\).
+
+\begin{theorem}\label{thm:projection}
+For every c.e.\ \(X\), letting \(F=F_X\), we have \(H\leq_T F\)
+and there is a difference \(U\) over \(B\) such that
+\begin{equation}\label{eq:projection}
+       U\leq_T F,\qquad
+       F(i)\iff\exists j\ U(\pair{i,j}).
+\end{equation}
+\end{theorem}
+
+The earlier projection bound \cite[Theorem~1.4]{old} has an
+additional disjunct \(K(i)\), where \(K\) is c.e.\ in \(B\).
+There is no given reduction of \(K\) to \(F\). The proof here
+changes the witnesses. It does not compute \(K\) or assume
+\(B\leq_T F\). As a statement about degrees, \cref{eq:projection}
+is necessary. We do not know if omitting the disjunct rules out
+any further degree.
+
+The idea is to apply a context indexed by \(j\) to both inputs
+and ask whether the resulting pair still disagrees, with at
+least one side divergent under weak head evaluation. The oracle
+\(F\) answers the disagreement question directly. The technical
+point is that this restricted disagreement is a difference over
+\(B\). The earlier result gives this when both sides diverge.
+We prove that the part with exactly one divergent side is c.e.\
+in \(B\).
+
+\section{Conventions and finite tests}
+
+Terms are finite pure untyped lambda terms up to bound renaming.
+A context is the hole, an abstraction over a context, or an
+application of a context and a fixed term in either order. Plugging
+can capture free names. In a beta contraction, substitution avoids
+capture. Write \(\red\) for zero or more beta steps in any positions
+and \(\wh\) for zero or more deterministic weak head steps. A weak
+head step contracts at the root when possible and otherwise descends
+only through the operator. Write \(\weak p\) if \(p\) can reach an
+abstraction or a variable applied to a finite argument list, and
+\(\divg p\) otherwise.
+
+A term is root-active if every reduct can reach a redex at the
+root. Fix \(X\) and write
+\begin{align*}
+ W(p)&\iff \exists u\in X\quad p\red u,\\
+ A(p)&\iff p\red R\,u_1\cdots u_m
+   \quad\text{for root-active \(R\) and \(u_1,\ldots,u_m\in X\)},\\
+ E_X(p,q)&\iff \forall C\quad A(C[p])\leftrightarrow A(C[q]).
+\end{align*}
+The quantifier in the last line scopes over the equivalence.
+All indices and free names are natural numbers. If \(u\in X\)
+then all its bound renamings count as the same member. No
+closure under reduction, substitution or renaming of free names
+is assumed.
+
+To unpack the second line, the finite target class is generated
+by root-active terms and \(t\mapsto t\,u\) for \(u\in X\).
+Induction on its formation displays precisely the spines shown,
+starting with \(m=0\). Conversely \(m\) uses of the rule build
+the target from \(R\). Placing reachability outside that target
+gives exactly the observation in the context test. This is the
+finite interpretation of
+\cite[Definitions~5 and 7(3)]{sdv}, following
+\cite[Proposition~2.4]{peng}. The latter treats finite inputs and
+contexts, and reduces the strongly convergent formulation to finite
+reachability for finite targets. Its connection to transfinite
+reduction uses separate infinitary results \cite[Section~1]{old}.
+Here every proof concerns finite reductions.
+
+Let \(p\cdot l\) denote left-associated application to a list \(l\).
+Write \(ps\) for capture-avoiding simultaneous substitution of
+terms \(s(x)\) for the free variables of \(p\), with the use of \(s\)
+as a substitution always indicated. Put
+\(\Omega=(\lambda x.xx)(\lambda x.xx)\) and \(I=\lambda x.x\).
+We recall the finite facts needed below \cite{peng,old}.
+
+\begin{lemma}\label{lem:facts}
+Success \(A\) is invariant along weak head steps and implies
+weak head divergence. A term is root-active exactly when it
+cannot reach a top form, namely a variable, an abstraction or
+an application whose operator cannot reach an abstraction.
+A reachable top form can be reached by weak head steps. A
+reachable abstraction can likewise be exposed by weak head steps,
+and a reachable variable spine can be exposed with the same
+head and arity. If \(p\) cannot reach an abstraction then
+\begin{equation}\label{eq:perm}
+                  A(p\,u)\iff A(p)\land W(u).
+\end{equation}
+In particular \(A(\Omega\,u)\iff W(u)\).
+\end{lemma}
+\begin{proof}
+Here and below we use weak head factorization on finite,
+possibly open terms \cite{peng,old}. If \(p\red\lambda a\)
+there is \(p\wh\lambda b\) with \(b\red a\). If \(p\red v_i\cdot l\)
+there is \(p\wh v_i\cdot r\) with componentwise reductions
+from \(r\) to \(l\). If \(p\) reaches a top form there is a
+top form on its weak head path, possibly a different one.
+We also use the root criterion and Peng's permanent argument
+list theorem below. All these facts allow reduction at arbitrary
+positions in the initial witness. For \cref{eq:perm} every
+reduct has form \(p'u'\) with \(p\red p'\), \(u\red u'\) and
+\(p'\) still unable to reach an abstraction. This is a top form,
+so the final argument of any active witness must be \(u'\in X\).
+Conversely, reduce both parts to the indicated witnesses.
+\end{proof}
+
+The list criterion takes the following form. The empty list
+belongs to a root-active term. If \(p\wh u\,v\) and \(u\) has
+list \(l\), then \(p\) has list \(v::l\). There is at most
+one such list, and some terms have none. Success is equivalent
+to having a list with all entries satisfying \(W\). For
+\(\divg p\), substituting \(s\) preserves and reflects existence
+of the list, applying \(s\) to its entries
+\cite[Section~2]{old}. Indeed weak head steps commute with
+substitution. Every finite weak head prefix on \(ps\) comes
+from one on \(p\), since the run on \(p\) never stops at a
+variable or abstraction. Factorization gives the same conclusion
+for exposure of an abstraction. Root activity then transfers in
+both directions by the top-form criterion, and induction on the
+list gives the assertion.
+
+In particular, full beta invariance of \(A\) would be too strong.
+With \(X=\{I\,I\}\) we have \(A(\Omega\,(I\,I))\) but
+\(\neg A(\Omega\,I)\).
+
+\subsection{Passive probes and trials}
+
+For precision, represent terms by de Bruijn indices. In a scope
+of depth \(d\), an index \(i<d\) counts outwards from the
+innermost binder and \(d+i\) denotes free name \(i\).
+Write \(v_i\) for the variable with index \(i\),
+\(p^\rho\) for renaming its free indices by \(\rho\), and
+\(\uparrow p\) for increasing those indices by one. For a
+substitution \(s\), put
+\[
+ s^+(0)=v_0,\qquad s^+(i+1)={\uparrow}s(i),\qquad
+ (u:s)(0)=u,\quad (u:s)(i+1)=s(i).
+\]
+Substitution distributes over application, takes \(v_i\) to
+\(s(i)\), and uses \(s^+\) under an abstraction. Thus instantiation
+\(z[u]\) means \(z(u:v)\) in substitution notation, with
+\(v(i)=v_i\). In particular
+\begin{equation}\label{eq:inst}
+                      (z s^+)[u]=z(u:s).
+\end{equation}
+This follows by composition of substitutions, checked on index
+zero and a successor, since \(({\uparrow}a)[u]=a\).
+The composition law follows by induction on terms, lifting
+both substitutions at each binder.
+
+Use the following two conventions from \cite{peng}. For a
+context binder named \(x\) let
+\(\rho_x(i)=0\) if \(i=x\) and \(\rho_x(i)=1+\rho(i)\)
+otherwise. Indexed plugging is defined by
+\begin{align*}
+ \square_\rho[p]&=p^\rho,&
+ (\lambda x.C)_\rho[p]&=\lambda(C_{\rho_x}[p]),\\
+ (C\,a)_\rho[p]&=C_\rho[p]\,a,&
+ (a\,C)_\rho[p]&=a\,C_\rho[p].
+\end{align*}
+For named plugging replace the two fixed siblings \(a\) on
+the right by \(a^\rho\). Start with \(\rho=\mathrm{id}\) in
+each convention. We use named plugging in \(E_X\) and indexed
+plugging in probes. For example the context binder named zero
+takes free name zero in the input to the innermost variable.
+The same binder increments the index of free name one.
+
+We use Peng's named-context theorem \cite[Lemma~3.2]{peng}
+for observations invariant under weak head steps. To see the
+translation, rename each fixed sibling on the descent to turn
+a named test into an indexed test. Conversely, for two fixed
+inputs choose a bound on their free names. Give fresh names
+to the required external indices of the fixed terms and to
+shadowed binders. Keep the innermost binder capturing each
+input name. Abstract the external names and supply the required
+variables in reverse binder order. This simulates the indexed
+test up to a weak head prefix. See also \cite[Section~3]{old}.
+
+\begin{definition}
+Write \(\probe(p,q)\) when for every indexed context \(C\)
+and all \(a,b\),
+\[
+    C[p]\wh\Omega\,a,\quad C[q]\wh\Omega\,b
+       \quad\Longrightarrow\quad (W(a)\leftrightarrow W(b)).
+\]
+Write \(\inert(p)\) if \(\neg A((ps)\cdot l)\) for every
+substitution \(s\) and every finite list \(l\).
+\end{definition}
+
+\begin{lemma}\label{lem:trial}
+Agreement implies \(\probe(p,q)\) and, for every \(s,l\),
+\[
+                A((ps)\cdot l)\iff A((qs)\cdot l).
+\]
+\end{lemma}
+\begin{proof}
+By the named-context theorem the two indexed tests agree.
+Apply \cref{lem:facts} to the two prefixes in the probe.
+
+For the trials let \(\lambda^k z\) denote \(k\) abstractions
+with raw body \(z\). The supply identity is
+\begin{equation}\label{eq:supply}
+ (\lambda^k z)\,s(k-1)\cdots s(0)\wh zs
+\end{equation}
+if all free indices of \(z\) are below \(k\), or
+\(s(k+i)=v_i\) for all \(i\). For \(k=0\) we have a closed
+term or the identity substitution. For \(k+1\), apply the
+identity for \(k\) to \(\lambda z\) with \(i\mapsto s(i+1)\),
+then supply \(s(0)\) and use \cref{eq:inst}.
+
+Choose \(k\) above all free indices of both inputs and enclose
+the hole in binders named \(k-1,\ldots,0\) from outside in.
+At the hole the resulting renaming sends \(i<k\) to \(i\)
+and \(i\ge k\) to \(i+k\), by the formula for \(\rho_x\).
+Thus plugging either input \(z\) produces \(\lambda^k z\).
+Supply the displayed arguments and append \(l\). The prefix
+in \cref{eq:supply} lifts through \(l\), giving both trials
+with the same context.
+\end{proof}
+
+\section{When neither side can succeed on a trial}
+
+\begin{lemma}\label{lem:pass}
+For arbitrary \(X\), if \(\inert(M)\), \(\inert(N)\) and
+\(\probe(M,N)\), then \(E_X(M,N)\).
+\end{lemma}
+
+\begin{proof}
+The argument follows paired computations as in \cite[Section~3]{old}.
+The new case is a visit to a term which can expose an abstraction
+while its partner cannot. Both computations then have to fail
+on every remaining stack.
+
+\paragraph{Pairs.}
+Write \(C_\rho[M]\) for indexed insertion with environment \(\rho\).
+Let \(\mathcal R=\mathcal R_{M,N}\) be the least relation
+closed under the following rules. In the last two assume
+\(s(i)\rel t(i)\) for every \(i\).
+\begin{enumerate}
+\item Pair each variable with itself.
+\item Apply related operators to related arguments.
+\item Pair \(us\) with \(ut\) for a common term \(u\).
+\item Pair \((C_\rho[M])s\) with \((C_\rho[N])t\) when \(\rho\)
+satisfies the scope condition below and
+\(s(k+i)=t(k+i)=v_i\) for all \(i\).
+\end{enumerate}
+The scope condition on \((k,\rho)\) says that for every
+indexed context \(D\) there is one \(L\) such that
+\[
+                  L_{\mathrm{id}}[z]=\lambda^k(D_\rho[z])
+                  \qquad\text{for all }z .
+\]
+It holds at \((0,\mathrm{id})\). Applying it to \(\lambda x.D\)
+gives the condition at \((k+1,\rho_x)\), since
+\[
+      \lambda^k((\lambda x.D)_\rho[z])=\lambda^{k+1}(D_{\rho_x}[z]).
+\]
+This induction starts with \(L=D\). It reconstructs the surrounding
+binders in order. Applications do not change the scope, as \(D\)
+is universally quantified. Rule 4 at the initial
+scope with \(s=t=v\) gives all required pairs, using rule 1.
+Reversing a derivation exchanges \(M,N\).
+
+\paragraph{Agreement as arguments.}
+Put \(K(p,q)\) if \(W(z[p])\leftrightarrow W(z[q])\)
+for every body \(z\). In particular take \(z=v_0\) to compare
+\(W(p),W(q)\). We prove \(p\rel q\Rightarrow K(p,q)\).
+
+First suppose \(K(s(i),t(i))\) for all \(i\). Then for every
+common term \(a\),
+\begin{equation}\label{eq:exchange}
+                   W(as)\iff W(at).
+\end{equation}
+Indeed put \(s_n(i)=t(i)\) for \(i<n\) and \(s(i)\) otherwise.
+Form \(a h\) with \(h(n)=v_0\) and
+\(h(i)={\uparrow}s_n(i)\) elsewhere. Instantiating this body
+with \(s(n)\) or \(t(n)\) gives \(a s_n\) or \(a s_{n+1}\),
+by substitution composition. Apply \(K\) at \(n\) and iterate
+up to any bound on the free indices of \(a\).
+
+We also get \(K(as,at)\). For a given body \(z\), choose
+\(b\) above all free indices of \(a\). Put
+\(c=z(a:(i\mapsto v_{b+i}))\) and extend the prefix of
+\(s\) below \(b\) by \(s'(b+i)=v_i\), and likewise for \(t'\).
+Indeed substitution composition gives
+\[
+ c s'=z\big((a s'):(i\mapsto s'(b+i))\big)
+      =z\big((a s):v\big)=z[as].
+\]
+Here \(a\) uses only the prefix, and the tail restores the
+other variables of \(z\). Likewise \(c t'=z[at]\). Apply \cref{eq:exchange}
+to \(c\) with \(s',t'\). This argument allows arbitrary duplication
+and erasure, including below abstractions.
+
+Now induct on the relation. Rule 1 is immediate. The preceding
+argument proves rule 3 by induction on the premises, and covers
+rule 2 by taking \(a=v_0\,v_1\) and the two given pairs as
+images, with identical variables elsewhere. For rule 4 first
+compare the two terms with \(s\) on both sides. Given a body
+\(z\), set \(J_z=\lambda(\Omega\,z)\). Apply the scope condition
+to \(D=({\uparrow}^k J_z)\,C\). For either input \(P=M,N\)
+the resulting context supplied as in \cref{eq:supply} gives
+\[
+ (\lambda^k(({\uparrow}^k J_z)\,C_\rho[P]))\,s(k-1)\cdots s(0)
+ \wh J_z\,((C_\rho[P])s)\wh \Omega\,(z[(C_\rho[P])s]).
+\]
+Indeed the tail condition restores \(J_z\), and \(\Omega\)
+is closed. The probe hypothesis now gives the desired test
+at the common substitution. Use \(K(as,at)\) for \(a=C_\rho[N]\)
+with the induction hypotheses on the images to finish.
+
+\paragraph{Following evaluation.}
+Put
+\[
+ D(p,q)\iff(\forall l\ \neg A(p\cdot l))\land
+                  (\forall l\ \neg A(q\cdot l)).
+\]
+Call such a pair blocked. A blocked pair stays blocked after
+appending arbitrary arguments, even different ones. Blocking
+pulls back through weak head prefixes by \cref{lem:facts}, since
+such steps lift through any argument list.
+
+A related pair is blocked, or it admits one of these descriptions.
+It is the same variable on both sides, two applications with
+related operators and arguments, or two abstractions whose bodies
+become related on instantiating with any related pair. To prove
+this, inspect the deriving rule. For a common variable in the
+third rule use the smaller derivation for the environment entry.
+A common application gives related children by the third rule.
+For a common lambda extend both substitutions by the supplied
+terms. In the fourth rule the hole gives substitutions of the
+two inert terms under \(s\circ\rho,t\circ\rho\), so the pair
+is blocked. An application splits
+using the third rule on the fixed sibling. At a binder \(x\)
+extend \(\rho\) as above, place the new images at zero and shift
+the old entries one position. This preserves the tail condition
+at \(k+1\), since \((u:s)(k+1+i)=s(k+i)=v_i\).
+The scope condition extends as proved above. In both abstraction
+cases \cref{eq:inst} gives exactly the two new bodies, with
+substitutions \(u:s\) and \(v':t\) for any \(u\rel v'\).
+At zero the new premise is \(u\rel v'\), and at \(i+1\)
+it is the original \(s(i)\rel t(i)\). We never need to infer
+that \(s^+(i)\) and \(t^+(i)\) are related. The bodies are
+compared only after instantiation.
+
+Consequently, if \(p\rel q\) and \(p\wh p'\), either \(p,q\)
+are blocked or some \(q\wh q'\) satisfies \(p'\rel q'\).
+For one root contraction, inspect the application. If the pair
+is blocked we are done. Otherwise inspect the related operators. Blocking of the operator blocks the application.
+Otherwise both operators are lambdas and the assertion follows by
+instantiation. For a step in the operator use induction on the
+step. Write the terms as \(a\,u,b\,v'\) in the application
+case. If the operator pair is blocked, so is the whole pair.
+Otherwise \(a\) steps to some \(a'\), the induction gives a
+matching step to \(b'\) with \(a'\rel b'\), and rule 2 gives
+\(a'u\rel b'v'\). This proves the single-step assertion.
+Induct on the length of the run. The empty case uses the initial
+pair. If the remaining run gives blocking, pull it back through
+the first steps. Otherwise concatenate the matching steps.
+There is no claim of simulating arbitrary internal beta steps.
+Factorization in \cref{lem:facts} is what allows us to inspect
+only these runs.
+
+If \(p\) can reach an abstraction, \(q\) can also do so or the
+pair is blocked. Follow a weak head run to the abstraction and
+inspect the related pair. Likewise if \(p\) reaches a top form,
+\(q\) reaches one or the pair is blocked. In the application
+case the left operator cannot reach an abstraction. If the right
+one can, apply the preceding assertion with sides reversed.
+The operators must be blocked, which blocks the applications.
+
+\paragraph{Transferring success.}
+Induct on a derivation that \(p\) has list \(l\). We prove
+that if every member passes \(W\), then every \(q\) related
+to \(p\) satisfies \(A(q)\).
+
+For the empty list \(p\) is root-active. If \(q\) is root-active
+we are done. Otherwise \(q\) reaches a top form. The top-form
+alternative in reverse would make \(p\) reach one too, or
+would block \(p,q\). The first conclusion contradicts root
+activity, the second contradicts \(A(p)\) on the empty stack.
+
+The other rule gives \(p\wh a\,b\) with list \(b::l'\),
+where \(a\) has list \(l'\). The list test gives \(A(p)\)
+and weak head invariance gives \(A(a\,b)\). Thus blocking is
+impossible both before the run and at its end. Simulation
+and decomposition now give \(q\wh a'b'\) with \(a\rel a'\)
+and \(b\rel b'\). Induction gives \(A(a')\), and \(K(b,b')\)
+gives \(W(b')\). Choose \(a'\red r\) with \(r\) in the target
+class and \(b'\red u\in X\). Then \(a'b'\red r\,u\) is a
+witness to success. This finishes the induction. Start with
+the list supplied by \(A(p)\) and exchange the two inputs for
+the converse. Apply this to rule 4 at the initial scope.
+\end{proof}
+
+\begin{example}\label{ex:inert}
+Put \(G=(\lambda x.xxI)(\lambda x.xxI)\) and
+\(J=(\lambda x y.xx)(\lambda x y.xx)\).
+Then \(G\) takes one weak head step to \(G I\), and \(J\) takes
+one to \(\lambda y.J\). The former diverges and cannot have
+a finite list. Indeed, each step adds a permanent argument,
+so any proposed list is too short after sufficiently many steps.
+The latter consumes every finite stack and can still expose an
+abstraction. Both are closed and inert for every \(X\). For
+\(X=\varnothing\) all probes agree, so \(E_X(G,J)\). Replacing
+\(G\) by \(\Omega\) yields disagreement already at the empty
+context. The next section shows why replacing \(J\) by a free
+variable also gives disagreement with \(G\).
+\end{example}
+
+\section{The variable head and the abstraction}
+
+\begin{lemma}\label{lem:neutral}
+If \(X\) is c.e., \(\divg p\) and \(q\) can reach a variable
+spine, then \(\neg E_X(p,q)\).
+\end{lemma}
+\begin{proof}
+For any computable family of finite substitutions \(s_n\) with
+a fixed effective default, the set of \(n\) such that \(A(ps_n)\)
+is c.e. If \(p\) has no list the set is empty. Otherwise fix
+its finite list. Each substituted entry must reach \(X\), a
+finite conjunction of c.e.\ tests. This argument requires no
+uniform procedure to find the list from \(p\).
+
+There is a primitive recursive family of closed terms \(R_n\)
+such that, simultaneously for every parameter \(X\),
+\begin{equation}\label{eq:search}
+                    A(R_n)\iff n\notin H.
+\end{equation}
+Write \(n\in H\) as \(\exists k\ f(n,k)=1\) with primitive
+recursive \(f\). Use a closed Church realizer \(f_n\) which
+selects its first continuation on a positive test, and the second
+otherwise. Write \(S\) for Church successor. With all dummy
+binders fresh put
+\begin{align*}
+ V_n&=\lambda v u k.\,
+   f_n\,k\,(u\,v\,u\,\overline{0})\,(v\,v\,u\,(S k)),\\
+ Q&=\lambda a b c.I,\qquad R_n=V_n\,V_n\,Q\,\overline{0}.
+\end{align*}
+At stage \(k\) the time argument is \(S^k\overline{0}\). Two
+head contractions expose a root redex on that argument. The test
+then selects either \(Q\,V_n\,Q\,\overline 0\), which reaches
+\(I\), or the next stage. The closed realizers and the recurrence
+criterion are those of \cite{bounds}. In the absence of a hit,
+each stage takes at least three steps, with a contraction at
+the root after the first two. Thus the deterministic weak head
+run encounters root redexes arbitrarily late. A reachable top form would be reached by that
+run by \cref{lem:facts}, even if its original witness used
+reductions under abstractions or inside arguments. Once a top
+form occurs, a variable or abstraction stops, and an application
+with an operator unable to reach an abstraction can never
+contract at its root. Determinism contradicts the arbitrarily
+late root redexes. Thus the term is
+root-active and succeeds with an empty list. On a hit it reaches
+an abstraction and fails. This proves \cref{eq:search}.
+
+Take \(q\wh x\,v_1\cdots v_m\). For \(s_n\), assign to \(x\)
+the term \(\lambda y_1\ldots y_m.R_n\) with fresh \(y_i\),
+and choose a fixed default term elsewhere. Substitution preserves the weak head prefix. The
+\(m\) new arguments are erased, even if they contain further
+occurrences of \(x\). This includes \(m=0\). Therefore \(A(qs_n)\)
+is the complement of \(H\). It cannot agree with \(A(ps_n)\)
+for every \(n\), by the strictness of the jump. Now use
+\cref{lem:trial}.
+\end{proof}
+
+\begin{theorem}\label{thm:mixed}
+For c.e.\ \(X\), \(\divg p\) and \(\weak q\),
+\[
+ E_X(p,q)\iff
+   \probe(p,q)\land\inert(p)\land\inert(q).
+\]
+\end{theorem}
+\begin{proof}
+Sufficiency is \cref{lem:pass}. For necessity assume agreement.
+The probe condition follows from \cref{lem:trial}. By
+\cref{lem:neutral}, \(q\) must reach an abstraction. Then so
+does every \(qs\), and \(A(qs)\) always fails. By agreement
+\(A(ps)\) always fails. Since \(ps\) cannot reach an abstraction,
+\cref{eq:perm} shows by induction that no stack can change this
+failure. The trial equivalences give the same conclusion for
+\(qs\) on all stacks.
+\end{proof}
+
+\section{Proof of the projection bound}
+
+Define
+\[
+ V(p,q)\iff(\divg p\lor\divg q)\land\neg E_X(p,q).
+\]
+We first show that \(V\) is a difference over \(B\).
+
+\paragraph{Exactly one divergent term.}
+Both the weak head test and its negation are decidable in
+\(H\). Failure of a probe is c.e.\ in \(H\). Enumerate its
+context and two finite runs, then use \(H\) to compare the two
+c.e.\ reachability predicates. Failure of inertness is c.e.\
+in \(B\). A substitution need only specify the finitely many
+images that occur in the input. Enumerate those, a stack, a
+finite reduction and a list of accepted arguments, running their
+membership tests in parallel. The remaining root-activity test
+is decidable in \(B\) because every proposed finite reduction
+must admit a finite extension to a root redex. Thus
+\cref{thm:mixed} gives a c.e.\ test in \(B\) for this part of
+\(V\), in either orientation.
+
+\paragraph{Two divergent terms.}
+For completeness we spell out the difference argument
+of \cite[Sections~3--4]{old}. Say \(p\) is live if \(A(ps)\)
+for some \(s\). We use as a cited theorem the two-input characterization in
+\cite[Section~3, theorem on divergent inputs]{old}. For two
+divergent terms it gives
+agreement exactly when probes agree and the two success
+predicates agree under all substitutions without stacks.
+We give the details needed to use this fact.
+
+Necessity follows from \cref{lem:trial}. For sufficiency use
+the same relation and the exchange argument in \cref{lem:pass},
+replacing the blocked alternative by
+\[
+ \text{neither term can reach an abstraction, and }
+                 A(p)\leftrightarrow A(q).
+\]
+At a visit, substitution cannot expose an abstraction on either
+side. To compare \(Ms\) to \(Nt\), first compare \(Ms\) to
+\(Ns\) by hypothesis. If \(N\) has no list both \(Ns,Nt\)
+fail. Otherwise apply \cref{eq:exchange} to each list entry of
+\(N\) with the two related substitutions. Thus the new
+alternative holds at the hole, also with the two substitutions
+precomposed by \(\rho\). It pulls back through weak head steps
+by invariance and factorization, and extends to applications
+with related arguments by \cref{eq:perm} and \(K\). Therefore
+the same induction matches runs or gives the new alternative.
+In particular an abstraction on one side forces one on the
+other, since that alternative is then impossible. A reachable
+top form transfers or gives agreement directly. At a top
+application the other operator cannot expose an abstraction,
+by the assertion about abstractions in reverse. In the proof
+by induction on a successful list, the new alternative always
+gives agreement outright. In all other cases the proof is
+unchanged.
+
+For a finite list \(l\) let \(P_l(s)\) mean
+\(\bigwedge_{a\in l} W(as)\), and write \(L(p,l)\) when
+\(p\) has permanent list \(l\). Restrict both of the following
+enumerations to divergent pairs, using \(H\).
+\begin{enumerate}
+\item Enter the pair on failure of a probe or liveness of
+either term. For liveness run the trial search above with
+the stack fixed to be empty.
+\item Put the pair in the cancellation set if probes agree
+and some \(l,r\) satisfy
+\[
+       L(p,l)\land L(q,r)\land
+            \forall s\ (P_l(s)\leftrightarrow P_r(s)).
+\]
+\end{enumerate}
+These are independent enumerations with oracle \(B\).
+For uniform indices one may code all finite tuples by iterated
+pairing including their lengths. Decode the entries, padding
+unspecified substitution values with \(v_0\). A proposed beta
+step is checked by its position and substitution, a run by its
+list of steps. Root activity is \(\Pi^0_2\) on term codes, so
+\(B\) decides it. A proposed list judgment is c.e.\ in \(B\)
+by the following search.
+To implement the second, decide probe agreement with \(B\),
+since its failure is c.e.\ in \(H\). Dovetail finite proofs
+of the two list judgments, using \(B\) at each root-activity
+leaf and checking finite runs at the other nodes. For each
+candidate, \(H\) decides each finite conjunction on a specified
+substitution. Search through the images of all free names in
+the two lists for a difference. This is a c.e.\ search in
+\(H\), so \(B\) decides its failure.
+
+Failure of a probe forces entry and prevents cancellation.
+With probes agreeing and neither term live, no entry is made,
+and both profiles are empty. If one term is live and the two
+profiles agree, use the successful substitution for both.
+This gives both lists, with the same tests on all substitutions
+by the list criterion. Conversely a cancellation certificate
+implies equal profiles by the same criterion. Thus the first
+enumeration minus the second gives exactly the disagreements
+on divergent pairs.
+
+\begin{lemma}\label{lem:composition}
+For indexed \(C,D\) and a renaming \(\rho\), one indexed
+context \(J\) satisfies
+\[
+ D_\rho[C_{\mathrm{id}}[p]]=J_\rho[p]\qquad\text{for every }p.
+\]
+\end{lemma}
+\begin{proof}
+First push a renaming \(\tau\) through \(C_\sigma[p]\).
+This gives \(C'_{\tau\circ\sigma}[p]\) with \(C'\) independent
+of \(p\). Induct on \(C\). At the hole use composition of
+renamings. At either application rename the fixed term by
+\(\tau\). Under a binder use its lift \(\tau^+\), fixing zero
+and sending \(i+1\) to \(1+\tau(i)\). The two cases \(i=x\)
+and \(i\ne x\) give
+\(\tau^+\circ\sigma_x=(\tau\circ\sigma)_x\).
+Now induct on \(D\). At the hole use the preceding identity
+with \(\sigma=\mathrm{id},\tau=\rho\). At either application
+retain the fixed sibling. For a binder named \(x\) apply the
+induction hypothesis at \(\rho_x\) and reinstate that binder.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:projection}]
+Add the mixed disagreements to the entries, keeping cancellation
+restricted to two divergent terms. The result after cancellation
+is \(V\). Let \(i\) code a pair \(p,q\) and let \(C_j\) enumerate
+the indexed contexts. Put
+\[
+               U(\pair{i,j})\iff V(C_j[p],C_j[q]).
+\]
+This is still a difference over \(B\), by computable substitution
+of inputs. A distinguishing context makes at least one term
+successful, hence divergent. The resulting pair still disagrees,
+as witnessed by the hole. Conversely any disagreement on such
+a pair implies one on the original pair by context composition.
+Indeed first use Peng's translation at the level of \(A\)-tests,
+then \cref{lem:composition} on the resulting indexed tests.
+Divergence is tested only after indexed insertion. We do not
+need it preserved by arbitrary contexts, which can erase
+their input. The composition identity is literal, so preserves
+all properties of the composed term. This proves the projection
+identity.
+
+The universal lower bound \cite{bounds} gives \(H\leq_T E_X\)
+for every \(X\), hence \(H\leq_T F\). To decide a witness, ask
+\(F\) about the transformed pair and use \(H\) for the two weak
+head tests. This proves the other reduction in
+\cref{eq:projection}. No oracle for the separate entry and
+cancellation tests is needed.
+\end{proof}
+
+\paragraph{What remains.}
+On degrees computing \(B\) the spectrum has a characterization
+by two successive relative enumerations \cite{cone}. On degrees
+below or equal to \(B\), the exact condition is computing \(H\)
+\cite{lower}. The latter construction also realizes every degree
+computing \(H\) and containing a difference over \(B\).
+For degrees incomparable with \(B\) the gap is therefore between
+a difference and a projection as in \cref{eq:projection}.
+
+If \(F(i)\) holds, \(F\) can find the least witness by searching
+with its own decision procedure for \(U\). That observation alone
+does not give a difference over \(B\) as the graph of the least
+witness. The graph imposes the extra conditions
+\(\neg U(\pair{i,k})\) for all \(k<j\). These are negations of
+differences. The present argument neither supplies the needed
+closure nor assumes that \(F\) computes the stages of the two
+enumerations.
+
+\section{Formal verification}
+
+We use Peng's finite Lean syntax \cite{peng}.
+For a primitive recursive \(d\) with \(p\in X\iff\exists k\
+d(p,k)=1\), \texttt{Mixed.projects} proves \cref{thm:projection}.
+The wrapper \texttt{pureProjectionBound} constructs such a
+witness for a total computable decision procedure. It converts
+both reductions to adaptive machines by
+\lean{OracleMachine}{127}{adaptive\_iff}, the checked equivalence
+with finite oracle transcripts. Identifying these effective
+codes with conventional machine numberings is mathematical.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Selected Lean declarations\\
+\midrule
+\Cref{thm:projection} & \lean{MixedProjection}{35}{projects}, \lean{TLCA18}{423}{pureProjectionBound}\\
+Divergent profiles & \lean{DivergentFloor}{109}{onSomeList}, \lean{DivergentEquality}{51}{characterization}\\
+\Cref{lem:trial} & \lean{DivergentTests}{17}{necessary}, \lean{MixedWeak}{11}{trials}\\
+\Cref{lem:pass} & \lean{MixedInert}{44}{view}, \lean{MixedInert}{110}{top}, \lean{MixedInert}{148}{equivalent}\\
+\Cref{ex:inert} & \lean{MixedControls}{19}{mixedExamples}\\
+\Cref{lem:neutral} & \lean{MixedSearch}{8}{rejectFamily}, \lean{MixedNeutral}{10}{profileCost}, \lean{MixedNeutral}{38}{separatesNeutral}\\
+\Cref{thm:mixed} & \lean{MixedWeak}{27}{weakSide}, \lean{MixedWeak}{66}{witnessIff}\\
+Composition & \lean{DivergentProjection}{28}{compose}, \lean{DivergentProjection}{42}{congruence}\\
+Costs and projection & \lean{MixedCost}{41}{witnessCost}, \lean{MixedCost}{47}{witnessDecision}, \lean{MixedProjection}{10}{split}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With Git, Python 3.11 or later and Lean 4.36.0 on the path,
+use a clean checkout and a new output directory.
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+The checker compares exact axiom lists and replays the export
+in Lean and Nanoda. The only permitted axioms are propositional
+extensionality, classical choice and quotient soundness.
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematics, formalization,
+writing and internal review. There has been no external peer review.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{sheet}
+M. Dezani-Ciancaglini, P. Severi and F.-J. de Vries.
+\href{https://tlca.di.unito.it/opltlca/problem18.pdf}{Trees for contextual equivalences}.
+TLCA problem 18, item 4, 2014 edition.
+\bibitem{peng}
+X. Peng.
+\href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus}.
+Manuscript and \href{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{formalization}, 12 December 2026. Also \href{https://hexagonmath.org/2612.01528v1}{Hexagon 2612.01528v1}, 13 December 2026.
+\bibitem{sdv}
+P. Severi and F.-J. de Vries.
+\href{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf}{Order structures on B\"ohm-like models}.
+CSL 2005, LNCS 3634, pp.~103--116.
+\bibitem{old}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/11f77aafceaebf42a9cdd3bc1523b7747248845c/output/pdf/projection.pdf}{An excluded Turing degree for contextual equality under relative strong activity}.
+Companion manuscript, 13 December 2026.
+\bibitem{bounds}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/11f77aafceaebf42a9cdd3bc1523b7747248845c/output/pdf/spectrum.pdf}{Sharp bounds and first-jump degrees for relative strong activity}.
+Companion manuscript, 13 December 2026.
+\bibitem{cone}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/11f77aafceaebf42a9cdd3bc1523b7747248845c/output/pdf/cone.pdf}{The Turing degrees of relative strong activity above the second jump}.
+Companion manuscript, 13 December 2026.
+\bibitem{lower}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/11f77aafceaebf42a9cdd3bc1523b7747248845c/output/pdf/tags.pdf}{The degrees of relative strong activity below the second jump}.
+Companion manuscript, 13 December 2026.
+\end{thebibliography}
+\end{document}

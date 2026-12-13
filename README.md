@@ -27,7 +27,9 @@ The numerical proof rewrites the necessary condition above 0″ using two succes
 
 [Read the two-enumeration paper](output/pdf/enumerations.pdf) · [LaTeX](paper/enumerations.tex) · [Lean](verification/TLCA18.lean#L290) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json)
 
-**The remaining question concerns degrees incomparable with 0″.** Any such degree that occurs must compute 0′ and bound another occurring degree incomparable with 0″ that contains a difference as above. The two degrees may coincide. Which of the remaining degrees satisfying the [projection bound](research/claims/C031.md) occur? [Exact question and plan](research/questions/Q003.md)
+**The remaining question concerns degrees incomparable with 0″.** Any such degree that occurs must compute 0′ and bound another occurring degree incomparable with 0″ that contains a difference as above. The two degrees may coincide. The [new necessary condition](research/claims/C036.md) writes disagreement as the projection of a difference that disagreement itself can decide. We do not know if this suffices. [Exact question and plan](research/questions/Q003.md)
+
+[Read the new projection paper](output/pdf/mixed.pdf) · [LaTeX](paper/mixed.tex) · [Lean](verification/TLCA18.lean#L423) · [Review](reviews/mixed.md) · [Replay](results/mixed.json)
 
 ## Earlier comparison results
 
@@ -53,6 +55,7 @@ This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom set
 
 | Read the PDF | Edit | Claims |
 | --- | --- | --- |
+| [Projecting contextual disagreement from pairs with a divergent term](output/pdf/mixed.pdf) | [LaTeX](paper/mixed.tex) | [C036](research/claims/C036.md) |
 | [The degrees of relative strong activity below the second jump](output/pdf/tags.pdf) | [LaTeX](paper/tags.tex) | [C035](research/claims/C035.md) |
 | [The Turing degrees of relative strong activity above the second jump](output/pdf/cone.pdf) | [LaTeX](paper/cone.tex) | [C034](research/claims/C034.md) |
 | [Two relative enumerations for contextual disagreement](output/pdf/enumerations.pdf) | [LaTeX](paper/enumerations.tex) | [C033](research/claims/C033.md) |

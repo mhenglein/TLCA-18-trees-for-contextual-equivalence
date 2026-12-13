@@ -6,6 +6,7 @@ All articles use A4, 11 pt, Latin Modern and 3 cm margins. The spectrum and excl
 
 | Paper | Source | Read | Length | Proof pin |
 | --- | --- | --- | --- | --- |
+| Projecting contextual disagreement from pairs with a divergent term | [LaTeX](mixed.tex) | [PDF](../output/pdf/mixed.pdf) | 10 pages | `d901910` |
 | The degrees of relative strong activity below the second jump | [LaTeX](tags.tex) | [PDF](../output/pdf/tags.pdf) | 10 pages | `1043423` |
 | The Turing degrees of relative strong activity above the second jump | [LaTeX](cone.tex) | [PDF](../output/pdf/cone.pdf) | 11 pages | `0cbe141` |
 | Two relative enumerations for contextual disagreement | [LaTeX](enumerations.tex) | [PDF](../output/pdf/enumerations.pdf) | 4 pages | `6f50807` |

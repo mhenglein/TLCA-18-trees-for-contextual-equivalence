@@ -1039,7 +1039,7 @@
       "status": "active",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Classify degrees incomparable with 0″ that lack a difference representative",
+      "next_step": "Test bounded witnesses for pure projections incomparable with 0″",
       "depends_on": [
         "C001",
         "C003",
@@ -1068,14 +1068,18 @@
         "output/pdf/cone.pdf",
         "results/tags.json",
         "paper/tags.tex",
-        "output/pdf/tags.pdf"
+        "output/pdf/tags.pdf",
+        "results/mixed.json",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf"
       ],
       "reviews": [
         "reviews/spectrum.md",
         "reviews/projection.md",
         "reviews/enumerations.md",
         "reviews/cone.md",
-        "reviews/tags.md"
+        "reviews/tags.md",
+        "reviews/mixed.md"
       ]
     },
     {
@@ -1084,7 +1088,7 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Classify degrees incomparable with 0″ that lack a difference representative",
+      "next_step": "Test bounded witnesses for pure projections incomparable with 0″",
       "depends_on": [
         "A014",
         "C029",
@@ -1093,7 +1097,8 @@
         "C032",
         "C033",
         "C034",
-        "C035"
+        "C035",
+        "C036"
       ],
       "evidence": [
         "research/approaches/A014.md",
@@ -1107,7 +1112,11 @@
         "output/pdf/cone.pdf",
         "results/tags.json",
         "paper/tags.tex",
-        "output/pdf/tags.pdf"
+        "output/pdf/tags.pdf",
+        "results/mixed.json",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/papers.json"
       ],
       "reviews": []
     },
@@ -1528,10 +1537,10 @@
     {
       "id": "A022",
       "title": "Restrict disagreements to pairs with at least one divergent term",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A022.md",
-      "owner": "Codex TLCA-18-mixed",
-      "next_step": "Check both mixed cases and the projection without an extra disjunct",
+      "owner": "Released",
+      "next_step": "Use C036 as the necessary condition for incomparable degrees",
       "depends_on": [
         "A014",
         "C001",
@@ -1548,9 +1557,46 @@
         "verification/MixedProjection.lean",
         "verification/MixedControls.lean",
         "verification/TLCA18.lean",
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "results/mixed.json",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "A projection of disagreement without an extra disjunct",
+      "status": "established",
+      "path": "research/claims/C036.md",
+      "owner": "Released",
+      "next_step": "Test bounded witnesses for pure projections incomparable with 0″",
+      "depends_on": [
+        "A022",
+        "C026",
+        "C029",
+        "C031"
+      ],
+      "evidence": [
+        "verification/MixedSearch.lean",
+        "verification/MixedNeutral.lean",
+        "verification/MixedInert.lean",
+        "verification/MixedWeak.lean",
+        "verification/MixedCost.lean",
+        "verification/MixedProjection.lean",
+        "verification/MixedControls.lean",
+        "verification/TLCA18.lean",
+        "results/mixed.json",
+        "paper/mixed.tex",
+        "output/pdf/mixed.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
     }
   ]
 }

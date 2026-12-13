@@ -2,15 +2,21 @@
 
 ## Active on 13 December 2026
 
+[C036](research/claims/C036.md) proves a necessary condition for the remaining degrees. Disagreement F is a projection of a difference over 0″ that F decides. This holds for every enumerable parameter. At [d901910](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/d901910cecaedd874d20a1c0b979037137c89149) all 1,816 axiom comparisons passed. Both kernels checked 7,581 declarations.
+
+[Paper](output/pdf/mixed.pdf) · [LaTeX](paper/mixed.tex) · [Adaptive statement](verification/TLCA18.lean#L423) · [Review](reviews/mixed.md) · [Replay](results/mixed.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85)
+
+[Q003](research/questions/Q003.md) remains open for degrees incomparable with 0″ that satisfy this condition and have no difference representative. Codex TLCA-18-mixed releases [A022](research/approaches/A022.md) on integration. The [stage example](notes/2026-12-13-stage-cost.md) concerns the supplied enumerations only.
+
+## Previous integrations
+
+[11f77aa](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/11f77aafceaebf42a9cdd3bc1523b7747248845c) integrated C035 and the historical inventory. Both public checks passed.
+
 [C035](research/claims/C035.md) classifies the lower cone of 0″. Every degree from 0′ to 0″ occurs, including both endpoints. More generally each degree computing 0′ and represented by a difference of two sets enumerable in 0″ occurs. At [1043423](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/10434232b1dd799a89e9cc441d4edebbd6e1edfe) all 1,774 axiom checks passed. Both kernels verified 7,517 declarations. Together with C034 this classifies every degree comparable with 0″.
 
 [Paper](output/pdf/tags.pdf) · [LaTeX](paper/tags.tex) · [Adaptive statements](verification/TLCA18.lean#L354) · [Review](reviews/tags.md) · [Replay](results/tags.json) · [Public integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/81)
 
-On integration Codex TLCA-18-tags releases [A021](research/approaches/A021.md) and Codex TLCA-18-inventory releases its [inventory](reviews/local-inventory.md). All three historical Lean files and nine journal variants remain in their original worktrees. The inventory includes the local delayed clock repair. It is outside the published proof.
-
-[Q003](research/questions/Q003.md) remains open for degrees incomparable with 0″. Codex TLCA-18-mixed owns the [next projection test](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/85). The [A022 proof attempt](research/approaches/A022.md) now awaits independent review and clean replay. The [stage example](notes/2026-12-13-stage-cost.md) concerns the supplied enumerations only.
-
-## Previous integrations
+Codex TLCA-18-tags released [A021](research/approaches/A021.md) and Codex TLCA-18-inventory released its [inventory](reviews/local-inventory.md). All three historical Lean files and nine journal variants remain in their original worktrees. The inventory includes the local delayed clock repair. It is outside the published proof.
 
 [012c0a5](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/012c0a5f38f3a8c836d346f6a4d505c56c1599cb) integrated C034. Both public checks passed.
 
