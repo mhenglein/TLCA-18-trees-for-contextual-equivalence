@@ -29,3 +29,11 @@ Two further Lean checks strengthen this verification. [C015](claims/C015.md) pro
 ## Numerical program indices
 
 [A006](approaches/A006.md) closes the gap between the logical reduction and a numerical hierarchy theorem. First reduce separation to [one application](claims/C017.md). Verify PR coding, a finite certificate checker, specialization and single search. Derive [Π₃-completeness](claims/C018.md) and [Π₂-completeness](claims/C019.md) for concrete indices. Prove equivalence to classical partial recursion for both matrices and reductions. Check both outcomes, partiality and capture, then compare independent readings with the [combined proof replay](../results/indices.json).
+
+## Comparing terms for fixed observations
+
+Keep the approved problem unchanged. After [C018](claims/C018.md) the inputs here are term codes with an observation held fixed. Prove the exact complexity of [literal trees](approaches/A007.md), then [top contexts](approaches/A008.md) and [activity](approaches/A009.md). Reuse one closed reference, allowing arbitrary open inputs in the upper bounds. Separate the [reader lower bounds](approaches/A010.md) from the ordinary oracle algorithms. Test [parameter dependence](approaches/A011.md) with an explicit Π₂-complete example. Review the reduction and upper-bound quantifiers, then reproduce from clean sources.
+
+## Publication requirement for every paper update
+
+[Issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) covers all ten current project papers. Maintain real editable LaTeX and the matching compiled PDF on public main, with direct README links, the local style, source citations and a reproducible build. Work sequentially on this shared machine. Check a clean build, inspect rendered pages, and verify the pushed source, PDF and links before reporting publication. Keep this requirement for later updates. Only publish this project's own work.
