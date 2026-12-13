@@ -1,5 +1,7 @@
 # Review of representation by decidable parameters
 
+**Later verification.** [C016](../research/claims/C016.md) now gives an additional Lean equivalence with witnesses in a specific model of closed programs. The review below describes the earlier revision.
+
 13 December 2026. Issues 18 and 20. [C013](../research/claims/C013.md) is a follow-up concerning the fourth observation. Peng's first-visit trees already answer the original five-part question. This paper does not propose another solution to it.
 
 ## Independent reconstruction from the paper

@@ -1,5 +1,7 @@
 # Review of recognition and complexity
 
+**Later verification.** [C015](../research/claims/C015.md) now supplies the required representative in Lean. The index interpretation remains mathematical. The review below describes the earlier revision.
+
 13 December 2026. [Lean revision fdf6a58](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fdf6a585828c53ae982f3deaacbff0114551a1b4), issues 15, 16 and 20. Independent AI-assisted readings and separate kernel checks.
 
 ## Adversarial analysis

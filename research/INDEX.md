@@ -22,9 +22,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
 
-- [A005: Expressiveness, complexity and simplification after the classification](../research/approaches/A005.md) (active)
-  - Owner: Codex TLCA-18-effective
-  - Next: Review the new search representative and program transformations
+- [A005: Expressiveness, complexity and simplification after the classification](../research/approaches/A005.md) (completed)
+  - Owner: Released
+  - Next: Recheck on a source change or a specific objection
 
 ## Claims
 
@@ -84,9 +84,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Keep the two simulation instances covered when guard conditions change
 
-- [C015: A closed term for the numerical search](../research/claims/C015.md) (supported)
-  - Owner: Codex TLCA-18-effective
-  - Next: Finish independent reconstruction and declaration review
+- [C015: A closed term for the numerical search](../research/claims/C015.md) (established)
+  - Owner: Released
+  - Next: Recheck the numerical search if its coding or derivation stages change
+
+- [C016: The criterion with closed deciding programs](../research/claims/C016.md) (established)
+  - Owner: Released
+  - Next: Keep the representation model explicit
 
 ## Experiments
 

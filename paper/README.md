@@ -27,3 +27,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 ## A closed term for the diagonal search
 
 [Four-page note](../output/pdf/realizer.pdf) · [Proof](../research/claims/C015.md). Run `python3 paper/realizer.py` with the same fonts. The pinned proofs at ccc3fa4 discharge the representation premise in the earlier complexity and replacement papers. Those earlier PDFs describe the proof boundary at their own revisions.
+
+## Closed programs for both directions
+
+[Two-page addendum](../output/pdf/effective.pdf) · [Proof](../research/claims/C016.md). Run `python3 paper/effective.py` with the same fonts. Links point to the criterion and transformations at fa6b41b. Read this after the representation and closed-term papers.

@@ -1,5 +1,7 @@
 # Review of replacement cost
 
+**Later verification.** [C015](../research/claims/C015.md) now proves the premise used for the unbounded example in Lean. The review below describes the earlier revision.
+
 13 December 2026. Issues 17 and 20. The new proof files at [12a82d5](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/12a82d5c82b1f0351e38d2c89c02a40480c4060b) are unchanged in the [combined replay](../results/sites.json) at bfef0a0.
 
 ## Source and formal definitions

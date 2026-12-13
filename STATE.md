@@ -32,7 +32,7 @@ Codex TLCA-18-sites checked [C012](research/claims/C012.md) under issues 17 and 
 
 ## Other theories
 
-Codex TLCA-18-represent checked [C013](research/claims/C013.md) under issues 18 and 20 at bfef0a0 plus the reviewed integration at be85f9a. The three named theories are excluded for every X. The general criterion combines a subset of classes with a finite reduction graph test. [Review](reviews/representation.md) and [combined replay](results/representation.json) passed. Lean proves the uniform Boolean transformations. Their program interpretation is mathematical. Paths released to TLCA-18-unify at integration.
+Codex TLCA-18-represent checked [C013](research/claims/C013.md) under issues 18 and 20 at bfef0a0 plus the reviewed integration at be85f9a. The three named theories are excluded for every X. The general criterion combines a subset of classes with a finite reduction graph test. [Review](reviews/representation.md) and [combined replay](results/representation.json) passed. Lean proves the uniform Boolean transformations. The original program interpretation is mathematical. C016 now supplies a closed-program version in Lean. Paths released to TLCA-18-unify at integration.
 
 ## Lean simplification
 
@@ -41,3 +41,9 @@ Codex TLCA-18-unify checked [C014](research/claims/C014.md) under issues 19 and 
 ## Direct representation of the diagonal search
 
 Codex TLCA-18-realizer from c25aadc with documentation at 521f3f6 proved [C015](research/claims/C015.md) under issues 20 and 21. [One closed term](verification/UnboundedSearch.lean#L144) suffices for both C011 and C012. [Combined replay](results/realizer.json) and [review](reviews/realizer.md) record the exact boundary. The numerical hierarchy and program indexing remain ordinary mathematical arguments. Shared paths transfer to Codex TLCA-18-effective for the closed-program version of C013 under issue 22.
+
+## Closed program criterion and conclusion
+
+Codex TLCA-18-effective from ccc3fa4 proved [C016](research/claims/C016.md) under issues 20 and 22. Both transformations in C013 preserve witnesses in the stated model of closed programs. This is an existence criterion. It does not decide representability of a given theory. See the [addendum](output/pdf/effective.pdf), [combined clean replay](results/effective.json) and [review](reviews/effective.md).
+
+All five investigations in [A005](research/approaches/A005.md) are complete for finite open terms with capturing contexts. The earlier proofs still apply. C015 and C016 strengthen their formal support. The interpretation of the complexity bounds by program indices and the named tree conventions use the cited mathematical definitions. No priority claim. Shared paths for issues 20–22 release on integration. [Issue 20](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/20) records the final main revision and remote checks.

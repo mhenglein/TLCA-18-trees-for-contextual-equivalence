@@ -255,22 +255,26 @@
     {
       "id": "A005",
       "title": "Expressiveness, complexity and simplification after the classification",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A005.md",
-      "owner": "Codex TLCA-18-effective",
-      "next_step": "Review the new search representative and program transformations",
+      "owner": "Released",
+      "next_step": "Recheck on a source change or a specific objection",
       "depends_on": [
         "C007"
       ],
       "evidence": [
         "research/PLAN.md",
-        "results/unification.json"
+        "results/unification.json",
+        "results/realizer.json",
+        "results/effective.json"
       ],
       "reviews": [
         "reviews/boundaries.md",
         "reviews/sites.md",
         "reviews/representation.md",
-        "reviews/unify.md"
+        "reviews/unify.md",
+        "reviews/realizer.md",
+        "reviews/effective.md"
       ]
     },
     {
@@ -316,7 +320,8 @@
         "results/realizer.json"
       ],
       "reviews": [
-        "reviews/boundaries.md"
+        "reviews/boundaries.md",
+        "reviews/realizer.md"
       ]
     },
     {
@@ -341,7 +346,8 @@
         "results/realizer.json"
       ],
       "reviews": [
-        "reviews/sites.md"
+        "reviews/sites.md",
+        "reviews/realizer.md"
       ]
     },
     {
@@ -362,10 +368,13 @@
         "verification/Representation.lean",
         "verification/axioms.json",
         "results/representation.json",
-        "output/pdf/representation.pdf"
+        "output/pdf/representation.pdf",
+        "verification/Effective.lean",
+        "results/effective.json"
       ],
       "reviews": [
-        "reviews/representation.md"
+        "reviews/representation.md",
+        "reviews/effective.md"
       ]
     },
     {
@@ -397,10 +406,10 @@
     {
       "id": "C015",
       "title": "A closed term for the numerical search",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C015.md",
-      "owner": "Codex TLCA-18-effective",
-      "next_step": "Finish independent reconstruction and declaration review",
+      "owner": "Released",
+      "next_step": "Recheck the numerical search if its coding or derivation stages change",
       "depends_on": [
         "C011",
         "C012"
@@ -417,6 +426,27 @@
       ],
       "reviews": [
         "reviews/realizer.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "The criterion with closed deciding programs",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "Released",
+      "next_step": "Keep the representation model explicit",
+      "depends_on": [
+        "C013",
+        "C015"
+      ],
+      "evidence": [
+        "verification/Effective.lean",
+        "verification/axioms.json",
+        "results/effective.json",
+        "output/pdf/effective.pdf"
+      ],
+      "reviews": [
+        "reviews/effective.md"
       ]
     }
   ]

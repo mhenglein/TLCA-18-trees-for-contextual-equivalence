@@ -2,51 +2,15 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
-## One closed term for two proofs
+The follow-up studies how the set X in the fourth observation changes the resulting equality. Start with [two examples](output/pdf/two-tests.pdf) or the [exact characterization of X](output/pdf/classification.pdf). The [combined check](results/effective.json) covers the Lean statements from every section below.
 
-[Four-page paper](output/pdf/realizer.pdf) · [Direct construction](research/claims/C015.md) · [The two theorems together](verification/UnboundedSearch.lean#L144) · [Review](reviews/realizer.md) · [Replay](results/realizer.json)
+## Original question and verification
 
-The complexity lower bound and the unbounded replacement example both use one numerical search. Lean now proves that a closed lambda term implements that search, including failure on every input with no successful stage.
+Take Ω, the term that repeats its own beta step. Both Ω and Ω I fail weak head normalization. Yet Ω I already has top normal form because Ω can never become an abstraction. Now compare Ω I with Ω K, where I returns its argument and K returns the first of two. Four observations agree in every context. Relative activity with X = {I} separates them immediately. The permanent argument matters even though the computation never runs it.
 
-## What must every recovering X contain?
+[Five Lean statements](verification/TLCA18.lean) · [Proof guide](research/claims/C001.md) · [Infinite targets](research/claims/C002.md) · [Independent review](reviews/README.md) · [Replay receipt](results/README.md) · [Sources](sources/README.md) · [Status](STATE.md) · [Index](research/INDEX.md)
 
-[Two-page paper](output/pdf/unification.pdf) · [Proof](research/claims/C014.md) · [Shared simulation](verification/Simulation.lean#L34) · [Size bound](verification/ConsequencesX.lean#L121) · [Review](reviews/unify.md) · [Replay](results/unification.json)
-
-For every n, some member of X has only reducts larger than n, each still containing a redex. One Lean proof now handles the two simulations for the classification and the uniform lower bound.
-
-## Which other equalities can X represent?
-
-[Four-page paper](output/pdf/representation.pdf) · [Criterion](research/claims/C013.md) · [Obstructions](verification/Obstructions.lean) · [Program transformations](verification/Representation.lean#L116) · [Review](reviews/representation.md) · [Replay](results/representation.json)
-
-No X gives beta-eta conversion, Böhm-tree equality or Lévy–Longo-tree equality by relative strong activity. The criterion for a beta-extending congruence uses a subset of its classes and a decision procedure on finite reduction graphs.
-
-## When is one replacement enough?
-
-[Three-page paper](output/pdf/sites.pdf) · [Proof](research/claims/C012.md) · [Finite thresholds](verification/Branches.lean#L248) · [Unbounded example](verification/Hierarchy.lean#L240) · [Review](reviews/sites.md) · [Replay](results/sites.json)
-
-One site suffices in terms that can reach X. In actual members, every positive threshold occurs. One decidable X has no uniform finite bound. The [later Lean proof](verification/UnboundedSearch.lean#L140) supplies the numerical representative used in the paper.
-
-## How hard is recovery?
-
-[Four pages and appendix](output/pdf/boundaries.pdf) · [Full proof](research/claims/C011.md) · [Lean reduction](verification/Coding.lean#L102) · [Review](reviews/boundaries.md) · [Replay](results/boundaries.json)
-
-A fixed membership test with [one comparison](research/claims/C010.md) suffices. No bottom-up finite state recognizer does. Given a program deciding membership, deciding whether X recovers beta conversion is **Π₃-complete**, even when return is guaranteed. Return alone is Π₂-complete. Lean verifies the logical upper and lower bounds and now supplies the required term. The interpretation using program indices and the arithmetical hierarchy is mathematical.
-
-## Exactly which sets X recover beta conversion?
-
-[Four-page paper](output/pdf/classification.pdf) · [Theorem in Lean](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/TLCA18.lean#L70) · [Definitions and proof](verification/Classification.lean) · [Review](reviews/classification.md) · [Verification](results/classification.json)
-
-For finite pure terms, including open inputs, relative strong activity gives exactly beta conversion if and only if X meets two conditions.
-
-1. **Return.** Every reduct of a member of X can reduce back into X.
-2. **Separation.** For each closed pair A, B with no common reduct, choose an order. In some member of X replace disjoint occurrences of reducts of the first term by copies of the second. At least one such choice must leave a term that cannot reach X.
-
-[The proof](research/claims/C007.md) also shows that exactly the same sets work for observing reachability of X directly. Neither condition refers to contexts. They may require unbounded reasoning.
-
-- [Persistent subterms](research/claims/C008.md). For every closed A, some x in X retains a reduct of A inside every reduct of x. In particular some member of X has no normal form.
-- [Finite queries](research/claims/C009.md). Even infinite decidable sets of closed terms with return can agree on any prescribed finite list of membership questions and give opposite results.
-
-This follow-up uses Peng's framework. See [related work](sources/README.md#classification-of-x). The clean check matched 187 exact axiom reports and replayed 3,778 declarations in two checkers.
+[Peng’s named theorem](https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean#L197-L199) covers open terms and binding. The [original verification run](results/replay.json) checked 75 exact axiom sets. Lean and Nanoda accepted the same 3,553 declarations.
 
 ## Follow-up · How much can one choice of X detect?
 
@@ -63,13 +27,55 @@ Even [all sets of normal forms](research/claims/C005.md) together miss a beta di
 
 The [fixed-test replay](results/universal.json) checked 125 exact axiom sets and 3,661 declarations. These results build on Peng and [Scott’s pair argument](sources/README.md#fixed-observations). No priority claim.
 
-## Original question and verification
+## Exactly which sets X recover beta conversion?
 
-Take Ω, the term that repeats its own beta step. Both Ω and Ω I fail weak head normalization. Yet Ω I already has top normal form because Ω can never become an abstraction. Now compare Ω I with Ω K, where I returns its argument and K returns the first of two. Four observations agree in every context. Relative activity with X = {I} separates them immediately. The permanent argument matters even though the computation never runs it.
+[Four-page paper](output/pdf/classification.pdf) · [Theorem in Lean](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/TLCA18.lean#L70) · [Definitions and proof](verification/Classification.lean) · [Review](reviews/classification.md) · [Verification](results/classification.json)
 
-[Five Lean statements](verification/TLCA18.lean) · [Proof guide](research/claims/C001.md) · [Infinite targets](research/claims/C002.md) · [Independent review](reviews/README.md) · [Replay receipt](results/README.md) · [Sources](sources/README.md) · [Status](STATE.md) · [Index](research/INDEX.md)
+For finite pure terms, including open inputs, relative strong activity gives exactly beta conversion if and only if X meets two conditions.
 
-[Peng’s named theorem](https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean#L197-L199) covers open terms and binding. The [original verification run](results/replay.json) checked 75 exact axiom sets. Lean and Nanoda accepted the same 3,553 declarations.
+1. **Return.** Every reduct of a member of X can reduce back into X.
+2. **Separation.** For each closed pair A, B with no common reduct, choose an order. In some member of X replace disjoint occurrences of reducts of the first term by copies of the second. At least one such choice must leave a term that cannot reach X.
+
+[The proof](research/claims/C007.md) also shows that exactly the same sets work for observing reachability of X directly. Neither condition refers to contexts. They may require unbounded reasoning.
+
+- [Persistent subterms](research/claims/C008.md). For every closed A, some x in X retains a reduct of A inside every reduct of x. In particular some member of X has no normal form.
+- [Finite queries](research/claims/C009.md). Even infinite decidable sets of closed terms with return can agree on any prescribed finite list of membership questions and give opposite results.
+
+This follow-up uses Peng's framework. See [related work](sources/README.md#classification-of-x). The original classification check matched 187 exact axiom reports and replayed 3,778 declarations in two checkers.
+
+## How hard is recovery?
+
+[Four pages and appendix](output/pdf/boundaries.pdf) · [Full proof](research/claims/C011.md) · [Lean reduction](verification/Coding.lean#L102) · [Review](reviews/boundaries.md) · [Replay](results/boundaries.json)
+
+The set of all terms (0 A) A, with 0 a free variable, recovers beta conversion. Its test makes [one literal comparison](research/claims/C010.md) of two subtrees. A bottom-up finite state recognizer cannot work.
+
+Given a program deciding membership, deciding whether X recovers beta conversion is **Π₃-complete**, even when return is guaranteed. Return alone is Π₂-complete. Lean verifies the logical upper and lower bounds and now supplies the required term. The interpretation using program indices and the arithmetical hierarchy is mathematical.
+
+## When is one replacement enough?
+
+[Three-page paper](output/pdf/sites.pdf) · [Proof](research/claims/C012.md) · [Finite thresholds](verification/Branches.lean#L248) · [Unbounded example](verification/Hierarchy.lean#L240) · [Review](reviews/sites.md) · [Replay](results/sites.json)
+
+One site suffices in terms that can reach X. In actual members, every positive threshold occurs. One decidable X has no uniform finite bound. The [later Lean proof](verification/UnboundedSearch.lean#L140) supplies the numerical representative used in the paper.
+
+## Which other equalities can X represent?
+
+[Four-page paper](output/pdf/representation.pdf) · [Criterion](research/claims/C013.md) · [Obstructions](verification/Obstructions.lean) · [Program transformations](verification/Representation.lean#L116) · [Review](reviews/representation.md) · [Replay](results/representation.json)
+
+No X gives beta-eta conversion, Böhm-tree equality or Lévy–Longo-tree equality by relative strong activity. The criterion for a beta-extending congruence uses a subset of its classes and a decision procedure on finite reduction graphs.
+
+The [two-page addendum](output/pdf/effective.pdf) proves the [same equivalence for closed lambda programs](research/claims/C016.md). [Lean](verification/Effective.lean#L112) checks the program witnesses in both directions. The [review](reviews/effective.md) distinguishes this result from the ordinary interpretation of decidability.
+
+## What must every recovering X contain?
+
+[Two-page paper](output/pdf/unification.pdf) · [Proof](research/claims/C014.md) · [Shared simulation](verification/Simulation.lean#L34) · [Size bound](verification/ConsequencesX.lean#L121) · [Review](reviews/unify.md) · [Replay](results/unification.json)
+
+For every n, some member of X has only reducts larger than n, each still containing a redex. One Lean proof now handles the two simulations for the classification and the uniform lower bound.
+
+## One closed term for two proofs
+
+[Four-page paper](output/pdf/realizer.pdf) · [Direct construction](research/claims/C015.md) · [The two theorems together](verification/UnboundedSearch.lean#L144) · [Review](reviews/realizer.md) · [Replay](results/realizer.json)
+
+The complexity lower bound and the unbounded replacement example both use one numerical search. Lean now proves that a closed lambda term implements that search, including failure on every input with no successful stage.
 
 ## Check the result
 

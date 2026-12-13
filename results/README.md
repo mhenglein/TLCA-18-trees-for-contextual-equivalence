@@ -1,5 +1,9 @@
 # Replay evidence
 
+## Closed program criterion and combined proof check
+
+The [clean checkout](effective.json) at [fa6b41b](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8) includes every proof through [C016](../research/claims/C016.md). On 13 December 2026 the 29 repository tests, formal check and gate passed on macOS arm64. The exact axiom sets matched for 65 upstream and 445 local declarations. Lean 4.36.0 and Nanoda each accepted the same 4,918 declarations. The receipt gives the commands, source hashes and export digest. No experiments were registered. The [review](../reviews/effective.md) covers both directions of the criterion.
+
 ## Closed search representative
 
 [Combined replay](realizer.json) at [ccc3fa4](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/ccc3fa46b018024f8377a0791d09834d46e65d97), 13 December 2026. The 29 tests, formal and gate checks passed on macOS arm64. Lean and Nanoda accepted 4,882 declarations. All 491 exact axiom sets matched, 65 upstream and 426 local. See the [review](../reviews/realizer.md) and [joint statement](../verification/UnboundedSearch.lean#L144).
