@@ -120,44 +120,27 @@ theorem realPR {f : Nat → Nat} (h : PR f) : Real f := by
   | prec a b ihA ihB =>
     exact realPrec ihA ihB
 
-theorem realTest {f : Nat → Nat → Nat → Bool}
+theorem realTriple {f : Nat → Nat → Nat → Nat}
     (h : P (fun x : Nat × Nat × Nat => f x.1 x.2.1 x.2.2)) : Real f := by
   obtain ⟨p,hp,he⟩ := h
   have hpReal : Real p := realPR hp
   have pProd : Real (fun q : Nat × Nat × Nat =>
       p (Index.pair q.1 (Index.pair q.2.1 q.2.2))) := by
     assemble [hpReal,realPair,Real.fst,Real.snd]
-  have bit : Real (fun n : Nat => Realizer.equals n 1) := by
-    exact Real.combine
-      (Real.combine (Real.const Real.natEq) Real.id)
-      (Real.const (Real.num 1))
-  have outProd : Real (fun q : Nat × Nat × Nat =>
-      Realizer.equals (p (Index.pair q.1 (Index.pair q.2.1 q.2.2))) 1) :=
-    Real.combine
-      (f := fun _ : Nat × Nat × Nat => fun n : Nat => Realizer.equals n 1)
-      (g := fun q : Nat × Nat × Nat =>
-        p (Index.pair q.1 (Index.pair q.2.1 q.2.2)))
-      (Real.const bit) pProd
-  have out : Real
-      (fun x y z : Nat => Realizer.equals (p (Index.pair x (Index.pair y z))) 1) :=
-    realCurry3 outProd
-  have eq : (fun x y z : Nat =>
-      Realizer.equals (p (Index.pair x (Index.pair y z))) 1) = f := by
-    funext x y z
-    have q := he (x,y,z)
-    simp only [codePair,codeNat] at q
-    cases b : f x y z
-    · have q0 : p (Index.pair x (Index.pair y z)) = 0 := by
-        rw [b] at q
-        change p (Index.pair x (Index.pair y z)) = (if false then 1 else 0) at q
-        simpa using q
-      simp [Realizer.equals,q0]
-    · have q1 : p (Index.pair x (Index.pair y z)) = 1 := by
-        rw [b] at q
-        change p (Index.pair x (Index.pair y z)) = (if true then 1 else 0) at q
-        simpa using q
-      simp [Realizer.equals,q1]
-  rw [← eq]
-  exact out
+  apply realCurry3
+  have eq (q : Nat × Nat × Nat) :
+      p (Index.pair q.1 (Index.pair q.2.1 q.2.2)) = f q.1 q.2.1 q.2.2 := he q
+  simpa only [eq] using pProd
+
+theorem realTest {f : Nat → Nat → Nat → Bool}
+    (h : P (fun x : Nat × Nat × Nat => f x.1 x.2.1 x.2.2)) : Real f := by
+  let g := fun x y z => code (f x y z)
+  have r : Real g := realTriple h.encode
+  have out : Real (fun q : Nat × Nat × Nat =>
+      Realizer.equals (g q.1 q.2.1 q.2.2) 1) := by
+    assemble [r,Real.natEq,Real.fst,Real.snd,Real.num 1]
+  apply realCurry3
+  have eq (b : Bool) : Realizer.equals (code b) 1 = b := by cases b <;> decide
+  simpa only [g,eq] using out
 
 end TLCA18.Ber
