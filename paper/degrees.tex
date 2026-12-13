@@ -69,6 +69,7 @@ The main issue is to control comparison on all other pairs.
 \prooflink{TLCA18}{118}{Ordinary beta and Peng's trees}\sep
 \prooflink{TLCA18}{127}{Main theorem in Lean}\sep \prooflink{DegreeResult}{63}{Two comparisons}}
 
+\noteBody{11.45}{15.55}{6.3}
 \notePage{Construction}{What a finite path certifies}
 
 \heading{A sequence of closed terms}
@@ -79,26 +80,31 @@ certificate with \(k\). Start at \(j=0\). At stage \(t\), emit a pulse and incre
 \(j\) if some \(k\le t\) works for the current row. Otherwise keep \(j\).
 There are infinitely many pulses exactly for \(n\in S\). A missing row blocks all later rows.
 
-We recall the finite program from the endpoint proof. With \(n\) fixed, use a closed
-Church-boolean program for the pulse at \(t\), written \(B_t\), and run
-\(M_n=P_0 I\). Self-application implements weak-head rounds with
-a root contraction in \(P_t\) before the choice.
+Recall the endpoint program. For Church successor \(s\), put \(T_t=s^t\overline{0}\).
+One closed program \(B\) computes pulses as Church booleans. For fixed \(n\) write
+\(B_n=B\,\overline n\). Run \(M_n=P_0 I\). Each weak-head round contracts
+at the root of \(P_t\) before the choice.
 \[
-     P_t \red B_t\,(\lambda z.P_{t+1} I)\,P_{t+1}.
+     P_t \red B_n\,T_t\,(\lambda z.P_{t+1} I)\,P_{t+1}.
 \]
-Explicitly, with successor \(s\) and pulse program \(B\), take
-\(D=\lambda r t.B\,t\,(\lambda z.r\,r\,(s\,t)\,I)\,(r\,r\,(s\,t))\)
-and \(P_t=D\,D\,(s^t\overline{0})\). The unused \(z\) is fresh. The Lean term
-also passes a dummy row index. All program syntax depends primitive recursively on \(n\).
+Take \(D=\lambda r t.B_n\,t\,(\lambda z.r\,r\,(s\,t)\,I)\,(r\,r\,(s\,t))\)
+and \(P_t=D\,D\,T_t\). The unused \(z\) is fresh. The Lean term also passes a
+dummy row index. All program syntax depends primitive recursively on \(n\).
 
 A true pulse selects the first branch, so \(P_t I\) reaches
 \((\lambda z.P_{t+1}I)I\) and contracts at its root. A false pulse selects
 \(P_{t+1}\) and leaves the argument \(I\) pending. Both rounds reach
-\(P_{t+1}I\). Infinitely many pulses therefore give root activity. Indeed, weak-head factorization would expose any
-reachable top form along this deterministic run, after which a root redex is impossible.
-After a last pulse, or with none, the remaining \(P_t\) itself contracts at its root
-in every round. Thus \(M_n\red R I\) with \(R\) root-active, a top form. In both cases
-\(M_n\) never reaches an abstraction, by confluence. Let
+\(P_{t+1}I\).
+
+If \(n\in S\), the whole term contracts at its root infinitely often. Thus
+\(M_n\) is root-active. Weak-head factorization would expose any reachable top
+form along this run, after which a root redex is impossible.
+
+If \(n\notin S\), take \(t\) after the last pulse, or zero if there were none.
+Now \(P_t\) alone contracts at its root in every round. Hence \(P_t\) is
+root-active and cannot expose an abstraction. So \(M_n\red P_t I\), a top form.
+Thus \(M_n\) is not root-active in this case. In neither case can it reach
+an abstraction (see the appendix). Let
 \(U_0=\Omega,\ U_1=\Omega I,\ U_{n+2}=M_n\). Call these terms marks.
 
 \heading{A decidable test for finite paths}
@@ -108,9 +114,11 @@ mark by another anywhere in the syntax. Allow the empty path. Connectivity \(D_0
 is a congruence. Every edge has a finite certificate, either a bounded reduction
 or the two indices and the surrounding syntax. For reductions, iterate the
 finite list of parallel beta successors a specified number of times. Its union
-over all stages is ordinary beta reachability. For replacements, rebuild each
-term from its closed mark and a list of constructors. Check the endpoints and
-all consecutive joins. These are primitive recursive operations on finite codes.
+over all stages is ordinary beta reachability. A replacement certificate supplies
+both indices \(i,j\) and the same list of constructors \(F\). Compare the given
+endpoints literally with \(F[U_i]\) and \(F[U_j]\). We never have to recognize
+the range of the sequence. These tests and the checks of consecutive joins
+are primitive recursive on finite codes.
 
 Let \(H=\lambda r z.r\,r\) and \(K_t=\lambda^t.(H H)\) with vacuous binders.
 The only possible contraction advances the clock by one. Define \(X\) to contain
@@ -125,11 +133,13 @@ certificate from \(P\) to \(Q\) of code at most \(t\). No member is closed.
 \notePage{Replacement lemma}{When can one edge change the answer?}
 
 Write \(W(P)\) for reachability of \(X\). A frame \(v_i\,v_j\,K_t\,P\,Q\)
-satisfies \(W\) exactly when \(P\,D_0\,Q\). Reducing its payloads preserves connectivity,
-and the clock can reach any larger code. Every reduct of a member can therefore return
-to \(X\). By confluence \(W\) is invariant under beta. So is \(\sa\).
-Indeed, after a successful reduct, further reduction preserves its root-active head
-and the arguments can each return to \(X\). Join any competing reduction to this one.
+satisfies \(W\) exactly when \(P\,D_0\,Q\). Given a path, advance the clock until its code fits. Conversely, a reduct keeps
+the tags, advances the clock and reduces the payloads independently. A path
+between the new payloads extends to the old ones by beta edges. The converse
+extension also holds, so every reduct of a member can return to \(X\).
+Confluence now gives beta invariance of \(W\) and \(\sa\). Join any competing
+reduction to the witness. The root-active head stays root-active and cannot
+absorb an argument. Each argument can return to \(X\).
 
 Now \(\sa(\Omega P)\) holds exactly when \(W(P)\) holds, since \(\Omega\) only
 reduces to itself. Use the context \(\Omega(v_0\,v_0\,K_0\,P\,[\,])\).
@@ -146,13 +156,14 @@ or more steps on the other. Inside a mark let the other side stand still. Elsewh
 an abstraction in function position must match an abstraction, since neither mark
 can expose one. Substitution preserves links by structural induction. Marked reducts
 are closed, so renaming leaves them fixed and copying preserves every link.
-Linked terms are connected and reach an abstraction together.
+Linked terms are connected. Match a reduction to a lambda. Its link must be a
+lambda link, since a mark cannot become one.
 
 If one linked term belongs to \(X\), the other can reach \(X\). In the frame,
 the variable spine and the clock cannot be marked. Outside the two payloads
 every subterm admits a weak head form, whereas a closed marked reduct admits none.
-The payloads are linked,
-hence connected to their counterparts. Use the frame test.
+The linked payloads stay connected by transitivity. The frame test allows
+a larger clock for their new path.
 
 \heading{Exposure lemma}
 
@@ -166,11 +177,11 @@ append \(A\) to any successful reduct of \(u\). Iterate and use beta invariance.
 For linked \(p,q\), the answers differ exactly
 when they expose \(U,V\) respectively and the two root bits differ.
 
-For necessity reduce the successful side to a witness and match its steps.
-Strip the passing arguments one by one. Unless the whole term is marked, the
+For necessity match a reduction to a witness. Induct on its argument count.
+With a last argument, unless the whole term is marked, the
 other side has a matching application and its argument can reach \(X\).
-Its function must still fail. At a marked pair we have both exposures. If we
-reach a root-active term first, the failing side can reach a top form. Match this
+Its function must fail, so apply induction. At a marked pair we already have
+both exposures. At length zero the failing side can reach a top form. Match this
 reduction. A structural link would reflect that top form, since reaching an
 abstraction is preserved. Hence the pair is marked. Restore the stripped
 arguments, reducing them to hits. This proves necessity and the first assertion
@@ -225,15 +236,15 @@ not affect that threshold.
 
 \heading{Why both inequalities are strict}
 
-For a set \(A\) let \(d(A)\) contain \(e\) if every output of program \(e\) on
-input \(e\) lies in \(A\). This preserves \(\Pi_2\) and \(\Pi_3\) by adding
-the output and its finite run certificate to the first universal block.
+Let \(e\in d(A)\) iff every output of program \(e\) on input \(e\) lies in \(A\).
+Divergence passes vacuously. This preserves \(\Pi_2\) and \(\Pi_3\) by adding
+the output and run certificate to the first universal block.
 No total computable map reduces \(d(A)\) to the complement of \(A\).
 For such a map \(f\) with program index \(e\), totality and determinism give
 \(e\in d(A)\) iff \(f(e)\in A\), contradicting the reduction.
 
 If \(E_X\) reduced to \(S\), page 1 would give \(\overline S\le_{\rm m} S\),
-hence \(S\le_{\rm m}\overline S\), contradicting \(d(S)\le_{\rm m} S\).
+hence the impossible chain \(d(S)\le_{\rm m} S\le_{\rm m}\overline S\).
 If \(E_X\) were \(\Pi_3\)-hard, \(d(\overline{E_X})\) would reduce to \(E_X\),
 also impossible. The forward reductions follow from the first comparison on
 page 1 and the \(\Pi_3\) upper bound, by completeness of \(S\) and the endpoints.
@@ -310,10 +321,10 @@ Write \(V(l)\) for validity of path code \(l\) between the given endpoints and
 \end{array}
 \]
 Only \(k\) must exceed or equal \(h\). The separate witness \(w\) never enters
-the parity computation. The only root queries are for the two original indices
-on each replacement edge of \(l\). New copies or accidental occurrences change
-the exposure searches alone. Each true search has a finite certificate that
-remains available at every larger stage.
+the parity computation. We must challenge a fixed \(l\), since its threshold
+may depend on \(l\). Only the supplied indices on its replacement edges give
+root queries. New copies or accidental occurrences change only the exposure
+searches. A true exposure stays witnessed at every larger stage.
 
 \vfill
 \sources{\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L189}{Peng, named contexts}\sep
