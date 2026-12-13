@@ -1,0 +1,101 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{Deciding parameters by closed lambda programs}{2}{Relative strong activity}
+
+\begin{document}
+\noteBody{11.4}{16.2}{7.5}
+
+\notePage{A formal decision criterion}{Closed programs for both directions}
+
+Take terms of the form (0 A) B, with free variable 0. Accept when A and B are literally identical.
+Reaching an accepted term is the same as having a common reduct of A and B. The fixed head 0 cannot
+disappear. For this simple membership test, a program can inspect two applications and compare
+subtrees. What about arbitrary tests supplied by other programs?
+
+\heading{Theorem}
+
+Consider the fourth observation in \source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA 18} on finite pure terms, including open terms. A term succeeds
+when it \(\beta\)-reduces to a root-active term applied to a finite list of members of X. A term is
+root-active if every reduct can reach a root redex. Contexts may capture free names.
+
+Let E be an equivalence containing \(\beta\)-conversion, preserved by application on either side and
+by abstracting any chosen free name. The following two conditions are equivalent.
+
+1. Some X decided by a closed lambda program makes E precisely agreement on success in every
+one-hole context.
+
+2. There is a subset Y of E-classes satisfying the algebraic and program tests below.
+
+Algebraic tests. Let P(t) hold if t has a finite permanent argument list in the sense of \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L159}{Peng} and
+all its entries lie in Y. Root-active terms have the empty list. If t takes weak head steps to p q
+and p has list l, prepend q to l. These are all the rules. P must be constant on E-classes. No
+strictly larger congruence may preserve P.
+
+Program tests. On codes of open terms, membership in Y is witnessed by a true bit at some natural
+stage. A second test decides Y(t) given t and any finite list containing t and all immediate
+\(\beta\)-reducts of every member. Each test must have a closed program. On a valid list code
+outside the promise the second program must still produce a bit, which may be either value.
+
+\heading{Meaning of a program}
+
+Use the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Realizer.lean\#L18}{representation relation} for functions, numbers, lists and syntax trees. Inputs are closed codes, including for
+open syntax. Data act by folds. A function must work on every closed representation of its
+arguments. A Boolean selects its specified branch by weak head steps for all closed alternatives.
+This condition requires a witness in the pure lambda calculus.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L106}{ByProgram}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L109}{ByData}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L112}{criterion}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/output/pdf/representation.pdf}{Algebraic criterion and graph construction}}
+
+\notePage{Program transformations}{Why both translations have programs}
+
+Use the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/521f3f661e2fccb5e33e152f28fd43fef88535cd/output/pdf/representation.pdf}{earlier criterion} with its exact functions present and accept. It proves the algebraic argument and both
+logical translations. We show that these functions take represented inputs to represented outputs.
+The closure rules used here are proved in \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Realizer.lean\#L53}{Realizer}. They cover application, combining functions
+pointwise, pairs, abstraction and folds.
+
+\heading{From a decider to two tests}
+
+For a decider x for X, let Y be the terms reaching X. The earlier criterion makes Y constant on
+E-classes via the context \(\Omega\) applied to the hole, where \(\Omega\) = (\(\lambda\)x.x
+x)(\(\lambda\)x.x x). At stage i, search the finite pool of terms of rank at most i for a path
+within that pool from t to a term accepted by x. Every finite path eventually fits. For the other
+test use the supplied graph instead. No reduct can leave it.
+
+Rank a variable j by j+1, a lambda by one plus its body rank and an application by one plus the
+maximum child rank. Compute rank by a syntax fold and generate the finite pool by iteration. To
+compute a maximum, add to the first input the truncated difference of the second and first. Iterate
+predecessor for subtraction.
+
+Generate all sublists by a fold, keeping each old choice and also a copy prefixed by the new
+element. For finite reachability require the start to belong to the pool. Test that every sublist
+containing the start and closed under steps inside the pool contains the target. The reachable set
+is itself such a sublist. The test uses the verified list of one-step reducts, membership, finite
+conjunctions and Boolean implication. It terminates even on a cycle.
+
+\heading{From two tests to a decider}
+
+On input t of rank n, accept if a term in the rank-n pool is witnessed by stage n and reaches t
+within the pool. Also accept if the graph test accepts t on some closed sublist containing t. Both
+conditions use only the finite operations above and the supplied programs. The earlier proof shows
+that the terms reaching this X are exactly Y. Its algebraic conditions then give E.
+
+For the opening example the comparison has a closed program. The \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Recognition.lean\#L111}{one-comparison theorem} gives \(\beta\)-conversion,
+so both sides are inhabited. If E identifies \(\Omega\) with \(\lambda\)x.\(\Omega\) x, no X can
+work. The former always succeeds and the latter never does. The equivalence therefore also rules out
+the data.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L52}{subsets}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L67}{reach}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L82}{enumerate}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L87}{finiteGraph}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L102}{build}\\
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Representation.lean\#L116}{extract}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Representation.lean\#L121}{realize}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L142}{positive}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8/verification/Effective.lean\#L146}{forbidden}}
+\end{document}

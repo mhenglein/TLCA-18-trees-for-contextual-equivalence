@@ -1,0 +1,226 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{Which sets recover beta conversion?}{4}{Relative strong activity}
+
+\begin{document}
+\noteBody{11.4}{16.2}{7.5}
+
+\notePage{Classification}{Which sets recover beta conversion?}
+
+This note classifies one parameter in Peng’s solution to TLCA 18. Let I = \(\lambda\)x.x. The set of
+all terms is too permissive. The set of all normal forms is too restrictive. Yet the set of pairs of
+identical closed terms works. What makes the difference?
+
+\heading{Theorem}
+
+Fix any set X of finite pure lambda terms. Write R(X) for all terms that can reduce to a member of
+X. Agreement in every context on relative strong activity with parameter X is exactly beta
+conversion if and only if X has both properties below.
+
+\highlight{\sffamily\bfseries}{12}{15}{accent}{%
+1    Return}
+
+Every reduct of a member of X belongs to R(X). It may take further steps to get back to X.
+
+\highlight{\sffamily\bfseries}{12}{15}{accent}{%
+2    Separation by replacement}
+
+For each pair of closed terms A, B with no common reduct, there must exist an order (U,V) = (A,B) or
+(B,A), a member x of X and a finite selection of pairwise disjoint positions in x with the following
+property. At each selected position the subterm is a reduct of U. Simultaneously replacing these
+subterms by copies of V gives a term that cannot reach X.
+
+The member x may be open. The selected reducts may differ. A selection can include the root, but no
+chosen position may contain another. Leaving everything intact cannot work.
+
+\heading{Scope and meaning}
+
+Use finite terms up to bound renaming. Inputs and fixed parts of a one-hole context can be open.
+Plugging can capture free names. Write \stepstar{} for zero or more beta contractions anywhere, with
+capture-avoiding substitution. Beta conversion is the existence of a common reduct by Church–Rosser.
+
+A term is root-active if every reduct can reduce to a root redex. Relative success means reaching R
+\(A_{1}\) … \(A_{k}\) where R is root-active and every \(A_{i}\) is in X. Allow k = 0. Direct
+success just means membership in R(X).
+
+The same criterion characterizes recovery by direct success. This compares global properties of X.
+Take X empty. Direct success is then impossible. Relative success still distinguishes the
+root-active \(\Omega\) from the identity I, even in the empty context. Peng’s first-visit theorem
+also gives the result for literal equality of the relative trees. The proof uses only finite
+reductions.
+
+\sources{%
+Lean\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L12}{Definitions}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L293}{classify}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L296}{classifyTrees}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L303}{direct\_iff}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/TLCA18.lean\#L70}{Ordinary beta steps}\\
+Background\sep
+\source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA Problem 18}\sep
+\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Xuyang Peng, First-Visit Trees (2026), Thm 1.1, Prop 2.2 and Cor 2.3}}
+
+\notePage{Sufficiency}{Turning replacements into a test}
+
+\heading{Return preserves success}
+
+Suppose p \stepstar{} q and p \stepstar{} x with x in X. Confluence gives a common reduct of q and
+x. By return it can reach X. Thus q can reach X. The reverse implication prefixes the steps from p
+to q. So direct success is invariant under beta conversion.
+
+Peng’s saturation criterion gives the same for relative success. To see why, join a successful form
+R \(A_{1}\) … \(A_{k}\) with a competing reduct. No reduct of R is a lambda, since a lambda cannot
+reach a root redex. Inductively each step stays within R or one argument. The new head is still
+root-active, and each new argument can return to X. Reduce them separately. This works also when k =
+0. Both observations therefore respect conversion.
+
+Plugging preserves a common reduct. Induct on the context. Applications lift steps on either side.
+Under a binder, apply the same capture of free names on both sides. Each body step still contracts
+the same redex, after renaming inner bound variables to avoid clashes in the substitution. In
+indices this is preservation of reduction by renaming and abstraction.
+
+\heading{An edit separates open inputs}
+
+Let M and N have no common reduct. Close both by the same list of binders over the union of their
+free names. Write A and B for the results. For x and y, for example, use \(\lambda\)x.\(\lambda\)y.x
+and \(\lambda\)x.\(\lambda\)y.y. Closing each separately would give two identities.
+
+A common reduct of A and B would still have the prefix. Open it at the original names, first
+renaming inner binders away from them. Every contraction under the prefix projects to the same body
+contraction. This would give a common reduct of M and N.
+
+Take a separating replacement, exchanging M and N if needed. At every selected site put a hole under
+the closing prefix. With M in all holes, each closed copy can reduce independently to the selected
+subterm, yielding x in X. With N in all holes the result cannot reach X. Change one filling at a
+time. Some change flips direct success. Fixing all other copies gives a one-hole context. The
+closing prefix shields its contents from outer binders. Lean uses Peng’s Below.many and named\_order
+to implement this argument.
+
+\heading{The channel}
+
+Put \(\Omega\) = (\(\lambda\)x.x x)(\(\lambda\)x.x x). Its only contraction returns \(\Omega\).
+Every reduct of \(\Omega\) U is \(\Omega\) V with U \stepstar{} V. Such an application never reaches
+a root redex, so a successful form must have V in X. Conversely \(\Omega\) itself is root-active.
+Thus \(\Omega\) U succeeds relatively exactly when U reaches X. Prefix the separating context by
+\(\Omega\). This proves sufficiency for both observations.
+
+\sources{%
+Lean\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L37}{Returns.forward}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L64}{Edit.program}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L89}{criterion\_direct}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L109}{Direct.recovers}\\
+Peng\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Probes.lean\#L30}{channel}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Probes.lean\#L107}{saturation}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Programs.lean\#L62}{Below.many}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L179}{named\_order}}
+
+\notePage{Necessity}{Finding the edit inside X}
+
+Direct recovery forces return by the empty context. It implies relative recovery by invariance and
+the channel. Relative recovery forces return by \(\Omega\) [ ]. We now deduce separation.
+
+\heading{Suppose no replacement escapes in either direction}
+
+For some closed A, B without a common reduct assume every allowed edit of every x in X reaches X, in
+both orders, for all selections and reducts. We prove \(\Omega\) A and \(\Omega\) B agree in every
+context. This contradicts recovery, since a common reduct would require a common last argument.
+
+Trace pairs of terms by four rules. Match equal variables, matching lambda bodies, corresponding
+children of applications, or a marked pair
+
+\highlight{\rmfamily}{13}{19}{accent}{%
+\(\Omega\) a    and    \(\Omega\) b,     where A \stepstar{} a and B \stepstar{} b.}
+
+The hole gives a mark. A binder cannot change its closed contents. At either application match the
+fixed child with itself. Swapping A and B reverses traces. Common renaming preserves them by
+induction. So does substitution by related terms. Variables use the hypothesis and applications use
+both children. Under a binder keep the new variable and shift the substitutions by renaming. Closed
+marks stay fixed.
+
+\heading{Matching reductions}
+
+Match a step in a mark by doing nothing. \(\Omega\) stays fixed and a reduct of a is still a reduct
+of A. At an ordinary redex the matching term has the same application and lambda constructors, since
+a mark is neither a lambda nor a root redex. Contract both, using the substitution property for
+duplication and erasure. For steps in a child use induction.
+
+Iterate in either direction. Root activity transfers. Match an arbitrary reduct back to the
+root-active side. Continue there to a root redex and match forward. The root redex still matches a
+root redex.
+
+\heading{Transferring the observation}
+
+If a traced argument is in X, replace all marked payloads a in it by B. The sites are disjoint and
+by hypothesis the result reaches X. Reducing the B copies to their respective b gives the other
+argument. By return and confluence it too reaches X.
+
+Match the reduction to a successful form and induct on k. At zero transfer root activity. If k is
+positive and the application matches componentwise, use induction on its left child and the argument
+result on its right. Otherwise the whole application is a mark \(\Omega\) a. The last-argument
+premise gives a in X. Start the edit at x = a itself and replace its root, giving B. Thus B reaches
+X, so b does too by return. The channel gives success of \(\Omega\) b. Symmetry finishes the proof.
+
+\sources{%
+Lean\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L127}{Trace}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L180}{step}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L222}{root}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L232}{edit}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L250}{active}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L270}{collision}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Classification.lean\#L285}{Recovers.separates}}
+
+\notePage{Consequences}{What the criterion rules out}
+
+\heading{Worked example and independent conditions}
+
+For closed U, V put pair(U,V) = \(\lambda\)z.z U V. Its variable head forces every reduct to be a
+pair of independent reducts. Let X consist of pair(U,U) for closed U. Return holds because the two
+reducts of U can meet by confluence. Replace just the second A in pair(A,A) by B. Reaching X would
+give a common reduct of A and B. This proves separation.
+
+All terms together satisfy return but no edit escapes. Conversely, pair(code(U),U) with an injective
+normal syntax code separates by editing U alone. Yet reducing I I to I with its code unchanged
+prevents return, where I = \(\lambda\)x.x. See the earlier note for the code.
+
+\heading{Every closed term must persist somewhere}
+
+If X recovers conversion, then for every closed A some x in X has the following property. Every
+reduct of x contains a reduct of A as a literal syntactic subterm. To prove this, take K =
+\(\lambda\)x.\(\lambda\)y.x. Separate \(\Omega\) pair(A,I) from \(\Omega\) pair(A,K). They have no
+common reduct since I and K are distinct normal forms.
+
+An escaping edit x to y traces the two terms by page 3, marking the selected occurrences with the
+two pairs as parameters. Match any reduction of x by one of y. Equal results would let y reach X by
+return. Thus a mark survives, since all unmarked rules preserve equality. Its pair contains a reduct
+of A. The position may vary. Taking A = \(\Omega\) shows some member of X has no normal form. Taking
+arbitrarily large closed normal forms for A rules out every finite X, since each such A must occur
+literally.
+
+\heading{Finite membership queries cannot decide recovery}
+
+Let \(N_{i}\) be I under i vacuous lambdas. Accept all \(N_{i}\), and also pair(\(N_{i}\),pair(A,A))
+for every closed A at each enabled index i. Return always holds. One enabled index suffices for
+separation by the same edit as above. A pair cannot reduce to a numeral, since its lambda body is an
+application. With none enabled, every member is normal and recovery fails.
+
+On the all-disabled set, take any finite list of terms queried. Enable just one index larger than
+all their sizes. Every added member is larger than any query. Even an adaptive deterministic
+procedure would see the same answers. Both sets have decidable membership. Count the binders and
+check the tag, then compare the two copies literally. This limitation concerns queries to X alone.
+Conversely, retaining only queried members always gives a failing match by the finite-set bound.
+
+\sources{%
+Lean\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/ConsequencesX.lean\#L18}{Controls}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/ConsequencesX.lean\#L114}{Persistence}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Labels.lean\#L103}{Labels}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Labels.lean\#L153}{Finite queries}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/Labels.lean\#L169}{noFiniteDecision}\\
+Earlier work\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/output/pdf/two-tests.pdf}{Two fixed tests}\sep
+\source{https://doi.org/10.1016/0022-0000\%2892\%2990040-P}{Scott’s pair argument in Honsell and Ronchi Della Rocca (1992), Thm 8}}
+\end{document}
