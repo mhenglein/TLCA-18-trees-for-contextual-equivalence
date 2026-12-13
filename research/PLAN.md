@@ -17,3 +17,7 @@ This is a proof audit. No search bound or decision procedure applies.
 ## Exact classification requested after the fixed examples
 
 [A004](approaches/A004.md) asks when one parameter gives exactly beta conversion for all finite terms. C007 tests return and disjoint replacements inside X. C008 tests their independence and a structural consequence. Keep the approved five-observation question unchanged.
+
+## Five follow-up investigations
+
+[A005](approaches/A005.md) records the order and acceptance tests for finite-state recognition, exact index complexity, single-site edits, effective representation of other theories and Lean proof simplification. Preserve the classification and separate each boundary result from its open extensions.

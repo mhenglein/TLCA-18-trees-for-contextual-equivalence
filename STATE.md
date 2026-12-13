@@ -21,3 +21,7 @@ Codex TLCA-18-universal, base 03f605b, releases the paths for issues 6–10 at i
 [Review](reviews/classification.md) and [replay](results/classification.json) cover the proof inputs at a49d229. No outstanding proof obligation for these statements. The remaining question about single replacements in [A004](research/approaches/A004.md) is separate. No priority claim.
 
 Codex TLCA-18-classification, base 01eb1d5, releases the paths for issues 11–14 on integration. [Issue 11](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/11) records remote checks.
+
+## Active follow-up
+
+Codex TLCA-18-boundaries owns [A005](research/approaches/A005.md) from cd4c546. Issues 15–20. Goal active. Classify finite recognition first and verify the clock construction. Keep each unresolved question distinct from [C007](research/claims/C007.md).

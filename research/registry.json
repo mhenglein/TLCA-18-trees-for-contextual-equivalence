@@ -251,6 +251,96 @@
       "reviews": [
         "reviews/classification.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "Expressiveness, complexity and simplification after the classification",
+      "status": "active",
+      "path": "research/approaches/A005.md",
+      "owner": "Codex TLCA-18-boundaries",
+      "next_step": "Prove the recognition boundary and effective complexity bounds",
+      "depends_on": [
+        "C007"
+      ],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C010",
+      "title": "The recognition boundary",
+      "status": "conjectured",
+      "path": "research/claims/C010.md",
+      "owner": "Codex TLCA-18-boundaries",
+      "next_step": "Prove compositional injectivity and one-comparison recovery",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "research/approaches/A005.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C011",
+      "title": "Computational complexity of recovery",
+      "status": "conjectured",
+      "path": "research/claims/C011.md",
+      "owner": "Codex TLCA-18-boundaries",
+      "next_step": "Bound index complexity using a clock and reduction witnesses",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "research/approaches/A005.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C012",
+      "title": "Number of replacement sites",
+      "status": "conjectured",
+      "path": "research/claims/C012.md",
+      "owner": "Codex TLCA-18-boundaries",
+      "next_step": "Decide the one-site question for literal members",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "research/approaches/A005.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C013",
+      "title": "Other lambda theories",
+      "status": "conjectured",
+      "path": "research/claims/C013.md",
+      "owner": "Codex TLCA-18-boundaries",
+      "next_step": "Prove obstructions and characterize effective representability",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "research/approaches/A005.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C014",
+      "title": "Simplifying the Lean proofs",
+      "status": "conjectured",
+      "path": "research/claims/C014.md",
+      "owner": "Codex TLCA-18-boundaries",
+      "next_step": "Extract the common reduction argument and retain the stronger statements",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "research/approaches/A005.md"
+      ],
+      "reviews": []
     }
   ]
 }
