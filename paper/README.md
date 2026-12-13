@@ -11,3 +11,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 ## The complexity of recovering beta conversion
 
 [Four pages and appendix](../output/pdf/boundaries.pdf) · [Finite recognition](../research/claims/C010.md) · [Full proof and external theorem](../research/claims/C011.md). Run `python3 paper/boundaries.py` with the same fonts. The proof links are pinned to fdf6a58.
+
+## When is one replacement enough?
+
+[Three-page note](../output/pdf/sites.pdf) · [Proof](../research/claims/C012.md). Use `python3 paper/sites.py` with the same fonts. The links to its Lean statements are pinned at 12a82d5.

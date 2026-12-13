@@ -257,8 +257,8 @@
       "title": "Expressiveness, complexity and simplification after the classification",
       "status": "active",
       "path": "research/approaches/A005.md",
-      "owner": "Codex TLCA-18-sites",
-      "next_step": "Integrate the edit hierarchy and characterize other theories",
+      "owner": "Codex TLCA-18-represent",
+      "next_step": "Complete representation for other theories and unify the simulation proofs",
       "depends_on": [
         "C007"
       ],
@@ -314,10 +314,10 @@
     {
       "id": "C012",
       "title": "Number of replacement sites",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C012.md",
-      "owner": "Codex TLCA-18-sites",
-      "next_step": "Recheck the unbounded witness, paper and clean replay",
+      "owner": "Released",
+      "next_step": "Keep literal costs separate from one-site interpolation on the closure",
       "depends_on": [
         "C007",
         "C011"
@@ -326,16 +326,20 @@
         "verification/Sites.lean",
         "verification/Branches.lean",
         "verification/Hierarchy.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/sites.json",
+        "output/pdf/sites.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/sites.md"
+      ]
     },
     {
       "id": "C013",
       "title": "Other lambda theories",
       "status": "conjectured",
       "path": "research/claims/C013.md",
-      "owner": "Codex TLCA-18 integration",
+      "owner": "Codex TLCA-18-represent",
       "next_step": "Prove obstructions and characterize effective representability",
       "depends_on": [
         "A005"

@@ -28,4 +28,4 @@ Codex TLCA-18-boundaries owns [A005](research/approaches/A005.md) from cd4c546. 
 
 ## Number of replacement sites
 
-Codex TLCA-18-sites owns [C012](research/claims/C012.md) under issues 17 and 20 from fdf6a58 plus the integrated documentation at a008f0a. A single site works on R(X). In X itself, every positive threshold occurs and one decidable parameter has no finite bound. Only the latter relies on the outside lambda-definability step. Local checks passed, combined replay and review in progress.
+Codex TLCA-18-sites owns [C012](research/claims/C012.md) under issues 17 and 20 from fdf6a58 plus the integrated documentation at a008f0a. A single site works on R(X). In X itself, every positive threshold occurs and one decidable parameter has no finite bound. Only the latter relies on the outside lambda-definability step. [Combined replay](results/sites.json) and [review](reviews/sites.md) passed. Paths released to TLCA-18-represent at integration.
