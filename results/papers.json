@@ -111,6 +111,16 @@
       "internal_links": 344,
       "external_annotations": 583,
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "bfbb1475a18b9d91e8f04c60f69d0f7f2b7f4923",
+      "papers": "all",
+      "source": "output/TLCA-18-sources.zip",
+      "archive_sha256": "9a352ae64c84c67d445e11d291e0af6fe5650f4e48afd3e04f6a8512f994b351",
+      "pages": 119,
+      "internal_links": 422,
+      "external_annotations": 621,
+      "byte_comparison": "PASS"
     }
   ],
   "shared": {

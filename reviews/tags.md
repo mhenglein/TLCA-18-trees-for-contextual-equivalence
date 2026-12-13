@@ -30,3 +30,5 @@ The [examples](../verification/TaggedControls.lean#L8) include both alternatives
 [Clean replay](../results/tags.json) at the proof revision matched 329 Git archive hashes. It checked 1,774 exact axiom lists, including 127 new ones. Lean 4.36.0 and Nanoda each accepted 7,517 declarations. The 150 retained source hashes include the proof files, toolchain pin and checker. All 29 repository tests passed.
 
 The ten-page PDF was rendered and visually inspected. It has 78 internal links and 38 external annotations. All 23 distinct external locations responded successfully. The 29 pinned Lean fragments in 14 files were checked. Tectonic reported no missing glyphs, unresolved citations or overfull boxes.
+
+A clean clone of [bfbb147](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/bfbb1475a18b9d91e8f04c60f69d0f7f2b7f4923) reproduced the standalone source archive. Using the same Tectonic 0.17.0 and cached resources, the unpacked sources reproduced all 17 PDFs (119 pages) byte for byte. The [manifest](../results/papers.json) includes the exact hashes.
