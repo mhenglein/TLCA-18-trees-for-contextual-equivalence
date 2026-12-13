@@ -830,7 +830,7 @@
       "status": "completed",
       "path": "research/approaches/A012.md",
       "owner": "Released",
-      "next_step": "See Q001 for the separate Turing question",
+      "next_step": "See C026 for the exact oracle degree",
       "depends_on": [
         "C018",
         "C019",
@@ -854,7 +854,7 @@
       "status": "established",
       "path": "research/claims/C025.md",
       "owner": "Released",
-      "next_step": "Separate Turing degrees in Q001",
+      "next_step": "Compare C026 with the different parameters in C028",
       "depends_on": [
         "A012",
         "C001",
@@ -878,26 +878,33 @@
         "paper/degrees.tex",
         "output/pdf/degrees.pdf",
         "results/degrees.json",
-        "results/papers.json"
+        "results/papers.json",
+        "results/turing.json",
+        "docs/academic-review.md"
       ],
       "reviews": [
-        "reviews/degrees.md"
+        "reviews/degrees.md",
+        "reviews/degrees-publication.md"
       ]
     },
     {
       "id": "Q001",
       "title": "A strict Turing degree for a decidable parameter",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q001.md",
-      "owner": "Codex TLCA-18-turing",
-      "next_step": "Test the uniform realization in A013",
+      "owner": "Released",
+      "next_step": "Yes, two incomparable examples in C028",
       "depends_on": [
-        "C025"
+        "C025",
+        "C028"
       ],
       "evidence": [
-        "sources/README.md"
+        "verification/TLCA18.lean",
+        "results/turing.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/turing.md"
+      ]
     },
     {
       "id": "Q002",
@@ -919,18 +926,112 @@
     {
       "id": "A013",
       "title": "Turing degrees via finite paths and finite injury",
-      "status": "active",
-      "owner": "Codex TLCA-18-turing",
+      "status": "completed",
+      "owner": "Released",
       "path": "research/approaches/A013.md",
-      "next_step": "Check the relativized construction and both all-pairs reductions",
+      "next_step": "See C026–C028 for the verified realization and its limits",
       "depends_on": [
         "C022",
         "C025"
       ],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "sources/README.md",
+        "paper/turing.tex",
+        "output/pdf/turing.pdf",
+        "results/turing.json",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/turing.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Adaptive decisions, jumps and the earlier many-one example",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "Released",
+      "next_step": "Use the configuration model for C027 and C028",
+      "depends_on": [
+        "A013",
+        "C025",
+        "C018"
+      ],
+      "evidence": [
+        "verification/OracleBase.lean",
+        "verification/OraclePrefix.lean",
+        "verification/OracleStage.lean",
+        "verification/OracleOrder.lean",
+        "verification/OracleJump.lean",
+        "verification/OracleHierarchy.lean",
+        "verification/OracleMachine.lean",
+        "verification/TuringContrast.lean",
+        "verification/TLCA18.lean",
+        "paper/turing.tex",
+        "output/pdf/turing.pdf",
+        "results/turing.json",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/turing.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "Incomparable enumerable extensions of every oracle",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "Released",
+      "next_step": "Apply with the second jump in C028",
+      "depends_on": [
+        "C026"
+      ],
+      "evidence": [
+        "verification/HistoryStage.lean",
+        "verification/HistoryLimit.lean",
+        "verification/HistoryDiagonal.lean",
+        "verification/OracleJump.lean",
+        "paper/turing.tex",
+        "output/pdf/turing.pdf",
+        "results/turing.json",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/turing.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "Realizing Σ₃ degrees above or equal to the second jump",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "Released",
+      "next_step": "Classify further degrees beyond this interval",
+      "depends_on": [
+        "C001",
+        "C022",
+        "C025",
+        "C026",
+        "C027"
+      ],
+      "evidence": [
+        "verification/MarkFrame.lean",
+        "verification/MarkExposure.lean",
+        "verification/MarkBank.lean",
+        "verification/TuringBound.lean",
+        "verification/TuringParity.lean",
+        "verification/TuringCompare.lean",
+        "verification/TuringResult.lean",
+        "verification/TLCA18.lean",
+        "paper/turing.tex",
+        "output/pdf/turing.pdf",
+        "results/turing.json",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/turing.md"
+      ]
     }
   ]
 }

@@ -6,11 +6,13 @@
 
 ## How hard is comparison?
 
-**New result.** One primitive recursive choice of the allowed arguments X makes agreement strictly harder than a Π₂-complete problem and strictly easier than a Π₃-complete problem under computable many-one reductions. The bounds cover **all pairs** of finite terms. A single closed program can ask opposite questions by changing its comparison partner.
+**Many-one reductions.** One fixed primitive recursive set X of allowed arguments puts contextual equality strictly between Π₂-complete and Π₃-complete problems on **all finite term pairs**, including open terms. Comparing a closed program against two different constants asks opposite questions. With adaptive queries this example has Turing degree exactly 0″.
 
-[Read the proof and appendix](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean theorem](verification/TLCA18.lean#L127) · [Review](reviews/degrees.md) · [Replay](results/degrees.json)
+[Read the many-one paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L127) · [Reviews](reviews/degrees-publication.md) · [Review package](docs/academic-review.md)
 
-**[Open question](research/questions/Q001.md).** Can a decidable X also give a strict gap in *Turing* degrees? With adaptive oracle queries our example has the lower endpoint's degree. The full range of possible degrees is unknown here.
+**Turing reductions.** Can a decidable X give a strict gap between 0″ and 0‴? **Yes.** Two choices even give incomparable degrees in this interval. For every Σ₃ set S computing 0″, one primitive recursive X gives the full equality problem the Turing degree of S. The full spectrum remains unclassified here.
+
+[Read the Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L169) · [Reviews](reviews/turing.md) · [Clean replay for both papers](results/turing.json)
 
 ## Check the result
 
@@ -26,7 +28,8 @@ This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom set
 
 | Read the PDF | Edit | Claims |
 | --- | --- | --- |
-| [An intermediate degree for contextual equality](output/pdf/degrees.pdf) | [LaTeX](paper/degrees.tex) | [C025](research/claims/C025.md) |
+| [An intermediate many-one degree for contextual equality](output/pdf/degrees.pdf) | [LaTeX](paper/degrees.tex) | [C025](research/claims/C025.md) |
+| [Intermediate Turing degrees for contextual equality](output/pdf/turing.pdf) | [LaTeX](paper/turing.tex) | [C026](research/claims/C026.md)–[C028](research/claims/C028.md) |
 | [The complexity of comparing lambda trees](output/pdf/trees.pdf) | [LaTeX](paper/trees.tex) | [C020–C024](research/claims/C020.md) |
 | [Two fixed tests for relative strong activity](output/pdf/two-tests.pdf) | [LaTeX](paper/two-tests.tex) | [C003–C006](research/claims/C003.md) |
 | [Which sets recover β-conversion?](output/pdf/classification.pdf) | [LaTeX](paper/classification.tex) | [C007–C009](research/claims/C007.md) |

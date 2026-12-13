@@ -1,18 +1,24 @@
 # TLCA 18 verification
 
-## In progress
+## Latest results on 13 December 2026
 
-[Q001](research/questions/Q001.md) is active under [A013](research/approaches/A013.md) from 66a4083. Codex TLCA-18-turing owns integration. The oracle-marks and priority branches own separate proof modules under issues 51 and 52. The strict Turing gap is unproved at this checkpoint.
+**Yes for Turing degrees.** [Q001](research/questions/Q001.md) is resolved. For every Σ₃ set S computing 0″, [C028](research/claims/C028.md) constructs a primitive recursive parameter whose full equality problem has the Turing degree of S. [C026](research/claims/C026.md) supplies adaptive machines and jumps. [C027](research/claims/C027.md) gives the relativized finite-injury proof. Two parameters give incomparable degrees strictly between 0″ and 0‴. This concerns item 4 of Peng’s five representations.
 
-## Latest result on 13 December 2026
+[Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L169) · [Reviews](reviews/turing.md) · [Combined replay](results/turing.json)
+
+The clean proof revision 116bc17 passed 1,205 exact axiom checks and both kernels accepted 6,638 declarations. [All twelve papers](paper/README.md) have editable sources and matching PDFs. [Issue 50](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/50) records the public integration and verification. Codex TLCA-18-turing releases all paths under issues 50–60 on integration. The superseded local priority experiment remains separate. See [A013](research/approaches/A013.md).
+
+## Earlier many-one theorem and academic revision
 
 **Yes for computable many-one degrees.** [C025](research/claims/C025.md) gives a single primitive recursive X whose relative strong-activity agreement on all finite open pairs is strictly between Π₂-complete and Π₃-complete. Both polarities have Π₃ definitions. The comparison with Ω asks a Π₂-complete question. Comparing the same term with Ω I asks its complement.
 
 [Paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L127) · [Review and objections](reviews/degrees.md) · [Replay](results/degrees.json) · [Cleanup](results/retirement.json)
 
-The clean proof revision f76d619 passed 1,066 exact axiom checks. Lean and Nanoda accepted 6,230 declarations. The [eleven editable papers](paper/README.md) have matching PDFs. Codex TLCA-18-degrees releases the paths for issues 42–49 on integration. [Issue 42](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/42) and [issue 46](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/46) record the public revision and readback.
+The clean proof revision f76d619 passed 1,066 exact axiom checks. Lean and Nanoda accepted 6,230 declarations. That edition had eleven papers. Codex TLCA-18-degrees releases the paths for issues 42–49 on integration. [Issue 42](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/42) and [issue 46](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/46) record the public revision and readback.
 
-**Remaining question.** The intermediate example still has Turing degree 0″. [Q001](research/questions/Q001.md) asks if a strict Turing gap occurs for some other decidable X. The full spectrum remains open here. The [finite support question](research/questions/Q002.md) concerns the earlier construction only.
+[The revised paper](output/pdf/degrees.pdf) includes both endpoint proofs, a statement of the finite scope and a link to the exact 0″ degree of its middle example. See the [fresh review](reviews/degrees-publication.md) and [venue recommendation](docs/academic-review.md).
+
+**Remaining questions.** The full spectrum is unclassified here. [Q002](research/questions/Q002.md) concerns finite support in the earlier token construction only.
 
 ## Previous comparison results
 

@@ -4,7 +4,8 @@ Each document is a complete LaTeX source with inline references and links to the
 
 | Paper | Source | Read | Length | Proof pin |
 | --- | --- | --- | --- | --- |
-| An intermediate degree for contextual equality | [LaTeX](degrees.tex) | [PDF](../output/pdf/degrees.pdf) | 4 pages and appendix | `f76d619` |
+| An intermediate many-one degree for contextual equality | [LaTeX](degrees.tex) | [PDF](../output/pdf/degrees.pdf) | 4 pages, 4 appendices and references | `116bc17` |
+| Intermediate Turing degrees for contextual equality | [LaTeX](turing.tex) | [PDF](../output/pdf/turing.pdf) | 6 pages and appendix | `116bc17` |
 | The complexity of comparing lambda trees | [LaTeX](trees.tex) | [PDF](../output/pdf/trees.pdf) | 4 pages and 4 appendices | `b614548` |
 | Two fixed tests for relative strong activity | [LaTeX](two-tests.tex) | [PDF](../output/pdf/two-tests.pdf) | 4 pages | `bc932f4` |
 | Which sets recover β-conversion? | [LaTeX](classification.tex) | [PDF](../output/pdf/classification.pdf) | 4 pages | `a49d229` |
@@ -30,6 +31,6 @@ The checked build uses the standard macOS fonts. Other systems can use the same 
 
 ## Reading the claims
 
-The earlier papers preserve their original proof boundaries. C015 supplies the closed numerical search used by C011 and C012. C016 supplies the closed programs for C013. C018–C019 verify numerical completeness in Lean for indices of parameters. C020–C024 concern comparisons of terms with fixed observations. In the comparison paper Lean proves the two finite-mismatch reductions on page 6. C025 proves a strict many-one gap. The oracle algorithms and applications of Post’s theorem are mathematical arguments.
+The earlier papers preserve their original proof boundaries. C015 supplies the closed numerical search used by C011 and C012. C016 supplies the closed programs for C013. C018–C019 verify numerical completeness in Lean for indices of parameters. C020–C024 concern comparisons of terms with fixed observations. In the comparison paper Lean proves the two finite-mismatch reductions on page 6. The label-reading algorithms of C023 are mathematical arguments. C025 proves a strict many-one gap. C026 verifies the Turing degree of that example in Lean. C027–C028 give the separate strict Turing result, including the oracle and finite-injury proofs. See the [review package](../docs/academic-review.md).
 
 Update the LaTeX and its matching PDF together. Keep source and PDF links in the [main README](../README.md) and verify them on the public default branch before closing a publication task. The [previous ReportLab generators](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/tree/c8b17cd5ca5b0fb794cccc04802537f3dd3f7958/paper) remain in history. The LaTeX files are the editable sources for all current reading copies.

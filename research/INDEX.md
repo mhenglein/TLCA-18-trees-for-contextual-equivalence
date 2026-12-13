@@ -52,11 +52,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A012: Intermediate degrees by finite paths](../research/approaches/A012.md) (completed)
   - Owner: Released
-  - Next: See Q001 for the separate Turing question
+  - Next: See C026 for the exact oracle degree
 
-- [A013: Turing degrees via finite paths and finite injury](../research/approaches/A013.md) (active)
-  - Owner: Codex TLCA-18-turing
-  - Next: Check the relativized construction and both all-pairs reductions
+- [A013: Turing degrees via finite paths and finite injury](../research/approaches/A013.md) (completed)
+  - Owner: Released
+  - Next: See C026–C028 for the verified realization and its limits
 
 ## Claims
 
@@ -158,7 +158,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C025: A strict many-one degree between the second and third levels](../research/claims/C025.md) (established)
   - Owner: Released
-  - Next: Separate Turing degrees in Q001
+  - Next: Compare C026 with the different parameters in C028
+
+- [C026: Adaptive decisions, jumps and the earlier many-one example](../research/claims/C026.md) (established)
+  - Owner: Released
+  - Next: Use the configuration model for C027 and C028
+
+- [C027: Incomparable enumerable extensions of every oracle](../research/claims/C027.md) (established)
+  - Owner: Released
+  - Next: Apply with the second jump in C028
+
+- [C028: Realizing Σ₃ degrees above or equal to the second jump](../research/claims/C028.md) (established)
+  - Owner: Released
+  - Next: Classify further degrees beyond this interval
 
 ## Experiments
 
@@ -166,9 +178,9 @@ No records yet.
 
 ## Questions
 
-- [Q001: A strict Turing degree for a decidable parameter](../research/questions/Q001.md) (open)
-  - Owner: Codex TLCA-18-turing
-  - Next: Test the uniform realization in A013
+- [Q001: A strict Turing degree for a decidable parameter](../research/questions/Q001.md) (resolved)
+  - Owner: Released
+  - Next: Yes, two incomparable examples in C028
 
 - [Q002: Finite support in the earlier token construction](../research/questions/Q002.md) (open)
   - Owner: Unassigned

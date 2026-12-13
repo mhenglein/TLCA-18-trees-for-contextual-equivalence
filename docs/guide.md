@@ -17,7 +17,7 @@ Fix an observation and compare two input terms. The level counts alternating blo
 
 The last result covers every computably enumerable X of normal forms containing I. Every computably enumerable X has the Π₄ upper bound. The levels hold for the corresponding [response tree equalities](../verification/Comparison.lean#L12) by Peng's theorem. Literal Berarducci equality and top agreement can differ on the same pair. [Endrullis, Hendriks and Bakhshi](https://arxiv.org/pdf/1207.0158#page=34) gave the earlier bounds for literal trees. No publication priority is claimed.
 
-[Reading a label](../research/claims/C023.md) is a separate question. Lean proves the two reductions to finding differing labels. The oracle algorithms and the use of Post's theorem are ordinary mathematics. [Which parameters recover β-conversion](../research/claims/C018.md) is also a different decision problem. The [new result](../research/claims/C025.md) gives an intermediate many-one degree. The full range remains open.
+[Reading a label](../research/claims/C023.md) is a separate question. Lean proves the two reductions to finding differing labels. The oracle algorithms and the use of Post's theorem are ordinary mathematics. [Which parameters recover β-conversion](../research/claims/C018.md) is also a different decision problem. [C025](../research/claims/C025.md) gives an intermediate many-one degree. [C026](../research/claims/C026.md) verifies that example’s exact Turing degree. [C028](../research/claims/C028.md) realizes two strict intermediate Turing degrees on all pairs. The full range remains open.
 
 ## Original question and verification
 

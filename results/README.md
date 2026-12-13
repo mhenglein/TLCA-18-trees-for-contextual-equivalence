@@ -1,6 +1,18 @@
 # Replay evidence
 
-## Intermediate degree and publication audit
+## Adaptive degrees and academic revision
+
+[Clean replay](turing.json) for both degree papers at [116bc17](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/116bc17949ffc895ae24ddb4af6066558fa00b0b), 13 December 2026. On macOS arm64 with Python 3.12.5 and Lean 4.36.0 we ran
+
+```sh
+python3.12 scripts/reproduce.py --formal --output ../TLCA-18-turing-check-116bc17
+```
+
+All 29 tests and the formal gate passed. No registered experiments were scheduled. The resulting summary label `INFRASTRUCTURE_ONLY` is separate from the `formal` field, which reads `PASS`. The 65 upstream and 1,140 local axiom sets matched exactly, including all 139 new entries. Lean and Nanoda accepted the export of 6,638 declarations. All 234 source hashes were compared with the Git revision. The compact receipt retains the 102 verification and runner hashes, plus the final export report. See the [paper checks](papers.json), [many-one review](../reviews/degrees-publication.md), [Turing review](../reviews/turing.md) and [release record in issue 50](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/50).
+
+The [twelve-paper clean build](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/91d53560f56dc46ae07a961ddf81f1ae5ae0a17e) used Tectonic 0.17.0. Every compiled file matched its tracked PDF byte for byte. The final [Turing appendix](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/a03c6c75549d40cbdd181106746b12ba3347ff40) changed just that paper and its PDF, which were checked separately. The final 57 pages contain 434 link annotations matching their LaTeX. We checked 319 distinct pinned project links and 33 pinned Peng links against source objects and line ranges. All 14 external destinations outside the project returned HTTP 200 or 206. The paper now links Friedberg through the open archive after an automated request at the publisher returned HTTP 403. The comparison PDF at `output/pdf/trees.pdf` retains SHA-256 `9f8b52c6896429658d9b2ea72021580cd12f917e807b8351070a150eaf932e2a`.
+
+## Intermediate many-one degree and first publication audit
 
 [Clean replay](degrees.json) at [f76d619](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/f76d619e0583db4dccf7ebcde15e29e01c1a7c3f) on 13 December 2026. On macOS arm64 with Python 3.12.5 and Lean 4.36.0 we ran
 

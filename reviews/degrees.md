@@ -24,7 +24,7 @@ On rereading 27c813e, the second reader withdrew the substantive objections. The
 
 The [source reader](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/48) checked the sheet, Peng's Observation and Capture modules, all nine Degree modules and the two final exports in TLCA18.lean at f76d619. **Pass** for finite terms with finite beta reachability and named capture. The reader traced both edge orientations, clock eligibility, arbitrary substitution and copying, accidental exposure, the two stabilization thresholds, and invalid and empty paths. They checked the reduction domains, the diagonal polarity, totality of the reducing functions and the relation to the verified partial-recursive presentation. Their review used source inspection independently of the [fresh replay](../results/degrees.json).
 
-The claim is about computable many-one reductions. The Turing degree interpretation uses an external theorem. We neither classify the full spectrum nor claim a strict Turing gap. The [prior work search](../sources/README.md#intermediate-degrees) and [alternative attacks](../research/approaches/A012.md) supply context. No priority claim.
+This original review covered computable many-one reductions at f76d619. The Turing interpretation then used an external theorem. The [later review](degrees-publication.md) records the new Lean proof and the separate strict result. C025 alone leaves the strict Turing gap unresolved. C028 supplies different witnesses. The full spectrum remains unclassified here. The [prior work search](../sources/README.md#intermediate-degrees) and [alternative attacks](../research/approaches/A012.md) supply context. No priority claim.
 
 ## Publication and cleanup
 
