@@ -382,5 +382,22 @@
   "TLCA18.Representation.roundTrip": ["propext", "Classical.choice", "Quot.sound"],
   "TLCA18.Representation.betaCongruence": ["propext", "Quot.sound"],
   "TLCA18.Representation.twinsData": ["propext", "Classical.choice", "Quot.sound"],
-  "TLCA18.Representation.rebuilt": ["propext", "Classical.choice", "Quot.sound"]
+  "TLCA18.Representation.rebuilt": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Simulation.fixedLoop": [],
+  "TLCA18.Simulation.fixedRed": [],
+  "TLCA18.Simulation.unguard": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Simulation.Link.refl": [],
+  "TLCA18.Simulation.Link.symm": [],
+  "TLCA18.Simulation.Link.ren": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Simulation.Link.sub": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Simulation.Link.fill": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Simulation.Link.step": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Simulation.Link.red": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Simulation.Link.root": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Finite.largeSafe": ["propext", "Classical.choice", "Quot.sound"],
+  "TLCA18.Finite.Mark.swap": [],
+  "TLCA18.Classification.reductsSafe": [],
+  "TLCA18.Classification.Trace.mark": [],
+  "TLCA18.Classification.Inside.size": ["propext", "Quot.sound"],
+  "TLCA18.Classification.Recovers.large": ["propext", "Classical.choice", "Quot.sound"]
 }

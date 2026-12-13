@@ -124,108 +124,39 @@ theorem Direct.recovers (h : Direct X) : Recovers X := by
     reduction from interacting with the surrounding syntax. The two closed
     payloads can reduce independently. -/
 
-inductive Trace (A B : T) : T → T → Prop
-  | var (i) : Trace A B (.var i) (.var i)
-  | lam {p q : T} : Trace A B p q → Trace A B (.lam p) (.lam q)
-  | app {p q u v : T} : Trace A B p q → Trace A B u v → Trace A B (p ⬝ u) (q ⬝ v)
-  | mark {u v : T} : A.Closed → B.Closed → Red A u → Red B v →
-      Trace A B (loop ⬝ u) (loop ⬝ v)
+abbrev Trace (A B : T) := Simulation.Link A.Closed B.Closed (Red A) (Red B)
 
-theorem Trace.refl (p : T) : Trace A B p p := by
-  induction p with
-  | var => exact .var _
-  | lam _ x => exact .lam x
-  | app _ _ x y => exact .app x y
+theorem reductsSafe (A : T) : Simulation.Safe A.Closed (Red A) :=
+  ⟨fun a {_} d => d.closed a,fun d r => d.trans r.red⟩
 
-theorem Trace.symm (h : Trace A B p q) : Trace B A q p := by
-  induction h with
-  | var => exact .var _
-  | lam _ x => exact .lam x
-  | app _ _ x y => exact .app x y
-  | mark a b r t => exact .mark b a t r
+theorem Trace.mark (a : A.Closed) (b : B.Closed) (d : Red A u) (e : Red B v) :
+    Trace A B (loop ⬝ u) (loop ⬝ v) := Simulation.Link.mark a b d e
 
-theorem Trace.ren (h : Trace A B p q) (f) : Trace A B (p.ren f) (q.ren f) := by
-  induction h generalizing f with
-  | var => exact .var _
-  | lam _ x => exact .lam (x _)
-  | app _ _ x y => exact .app (x _) (y _)
-  | mark a b r t =>
-    rw [(loop_closed.app (r.closed a)).ren,(loop_closed.app (t.closed b)).ren]
-    exact .mark a b r t
+theorem Trace.refl (p : T) : Trace A B p p :=
+  Simulation.Link.refl p
+
+theorem Trace.symm (h : Trace A B p q) : Trace B A q p :=
+  Simulation.Link.symm h
+
+theorem Trace.ren (h : Trace A B p q) (f) : Trace A B (p.ren f) (q.ren f) :=
+  Simulation.Link.ren (reductsSafe _) (reductsSafe _) h f
 
 theorem Trace.sub (h : Trace A B p q) {s r : Nat → T} (e : ∀ i, Trace A B (s i) (r i)) :
-    Trace A B (p.sub s) (q.sub r) := by
-  induction h generalizing s r with
-  | var => exact e _
-  | lam _ ih =>
-    apply Trace.lam
-    apply ih
-    intro i
-    cases i with
-    | zero => exact .var 0
-    | succ i => exact (e i).ren _
-  | app _ _ x y => exact .app (x e) (y e)
-  | mark a b d t =>
-    rw [(loop_closed.app (d.closed a)).sub,(loop_closed.app (t.closed b)).sub]
-    exact .mark a b d t
+    Trace A B (p.sub s) (q.sub r) :=
+  Simulation.Link.sub (reductsSafe _) (reductsSafe _) h e
 
 theorem Trace.fill (h : Trace A B p q) (C : Context) (σ) :
-    Trace A B (C.fill p σ) (C.fill q σ) := by
-  induction C generalizing σ with
-  | hole => exact h.ren _
-  | bind _ _ ih => exact .lam (ih _)
-  | left _ _ ih => exact .app (ih _) (.refl _)
-  | right _ _ ih => exact .app (.refl _) (ih _)
+    Trace A B (C.fill p σ) (C.fill q σ) :=
+  Simulation.Link.fill (reductsSafe _) (reductsSafe _) h C σ
 
-theorem Trace.step (h : Trace A B p q) (r : Par p u) : ∃ v, Par q v ∧ Trace A B u v := by
-  induction h generalizing u with
-  | var => exact ⟨_,r,by cases r; exact .var _⟩
-  | lam _ ih =>
-    cases r with
-    | lam d =>
-      obtain ⟨_,a,b⟩ := ih d
-      exact ⟨_,.lam a,.lam b⟩
-  | app f _ left right =>
-    cases r with
-    | app a b =>
-      obtain ⟨_,c,x⟩ := left a
-      obtain ⟨_,d,y⟩ := right b
-      exact ⟨_,.app c d,.app x y⟩
-    | beta a b =>
-      obtain ⟨_,c,x⟩ := left (.lam a)
-      obtain ⟨_,d,y⟩ := right b
-      cases f
-      cases c with
-      | lam z =>
-        cases x with
-        | lam w =>
-          refine ⟨_,.beta z d,w.sub ?_⟩
-          intro k
-          cases k with
-          | zero => exact y
-          | succ => exact .var _
-  | mark a b d t =>
-    cases r with
-    | app g e =>
-      rw [Finite.fixedLoop g]
-      exact ⟨_,.refl _,.mark a b (d.trans e.red) t⟩
+theorem Trace.step (h : Trace A B p q) (r : Par p u) : ∃ v, Par q v ∧ Trace A B u v :=
+  Simulation.Link.step (reductsSafe _) (reductsSafe _) h r
 
-theorem Trace.red (h : Trace A B p q) (r : Red p u) : ∃ v, Red q v ∧ Trace A B u v := by
-  induction r generalizing q with
-  | refl => exact ⟨_,.refl,h⟩
-  | step a _ ih =>
-    obtain ⟨_,b,d⟩ := h.step a
-    obtain ⟨_,k,e⟩ := ih d
-    exact ⟨_,.step b k,e⟩
+theorem Trace.red (h : Trace A B p q) (r : Red p u) : ∃ v, Red q v ∧ Trace A B u v :=
+  Simulation.Link.red (reductsSafe _) (reductsSafe _) h r
 
-/-- The universal quantifier over reducts needs matching in both directions. -/
-theorem Trace.root (h : Trace A B p q) (d : Root p) : Root q := by
-  intro t r
-  obtain ⟨_,e,g⟩ := h.symm.red r
-  obtain ⟨_,_,k⟩ := d _ e
-  obtain ⟨_,f,w⟩ := g.symm.red k
-  cases w with
-  | app a _ => cases a; exact ⟨_,_,f⟩
+theorem Trace.root (h : Trace A B p q) (d : Root p) : Root q :=
+  Simulation.Link.root (reductsSafe _) (reductsSafe _) h d
 
 /-- Replace each marked payload by the very same B, then reduce each
     copy to the particular reduct required on the right. -/
@@ -254,7 +185,7 @@ theorem Trace.active (s : Returns X) (d : ¬ Escapes X A B)
   | app _ x ih =>
     cases h with
     | app l r =>
-      obtain ⟨_,e,g⟩ := r.edit
+      obtain ⟨_,e,g⟩ := Trace.edit r
       obtain ⟨_,k,t⟩ := keep s d x e g
       obtain ⟨_,f,w⟩ := ih l
       exact ⟨_,f.app k,.app w t⟩
@@ -277,8 +208,8 @@ theorem collision (s : Returns X) (a : A.Closed) (b : B.Closed)
 
 theorem unloop (r : loop ⬝ A ≋ loop ⬝ B) : A ≋ B := by
   obtain ⟨_,d,t⟩ := r
-  obtain ⟨_,_,rfl,_,e⟩ := d.app_inv loop_root.noLam
-  obtain ⟨_,_,g,_,k⟩ := t.app_inv loop_root.noLam
+  obtain ⟨_,rfl,e⟩ := Simulation.unguard d
+  obtain ⟨_,g,k⟩ := Simulation.unguard t
   cases g
   exact ⟨_,e,k⟩
 

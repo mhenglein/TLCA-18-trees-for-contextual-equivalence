@@ -156,12 +156,8 @@ theorem returns (s : Returns X) (pos : 0 < n) : Returns (Has X n) := by
 variable {A B : T} {k : Nat}
 
 theorem notAt {t : T} (d : Red (loop ⬝ A) t) : ∃ z, t = loop ⬝ z := by
-  obtain ⟨x,z,rfl,g,_⟩ := d.app_inv loop_root.noLam
-  have fixed {p q} (h : Red p q) (e : p = loop) : q = loop := by
-    induction h with
-    | refl => exact e
-    | step r _ ih => subst_vars; exact ih (Finite.fixedLoop r)
-  exact ⟨z,by rw [fixed g rfl]⟩
+  obtain ⟨z,e,_⟩ := Simulation.unguard d
+  exact ⟨z,e⟩
 
 theorem splitApp (e : Cuts (loop ⬝ A) B k (p ⬝ q) t) (ne : p ≠ loop) :
     ∃ a b i j, t = a ⬝ b ∧ k = i+j ∧ Cuts (loop ⬝ A) B i p a ∧ Cuts (loop ⬝ A) B j q b := by

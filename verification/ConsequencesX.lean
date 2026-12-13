@@ -43,11 +43,6 @@ theorem frozenCriteria : ¬ Returns exactSet ∧ Separates exactSet := by
     exact .inl ⟨_,_,hit freeze a,.lam (.app (.refl _) (.replace .refl)),
       fun h => ne (frozenRead h).eqv.symm⟩
 
-theorem boundedFailure {n} (bound : Finite.Bounded n X) : ¬ Recovers X := by
-  intro h
-  obtain ⟨a,b,_,_,ne,_,agree⟩ := Finite.obstruction n
-  exact ne ((h a b).mp ((Interaction.main (.active X) a b).mpr (agree _ bound)))
-
 /-- Literal syntax inside a term, including below any number of binders. -/
 inductive Inside (a : T) : T → Prop
   | here : Inside a a
@@ -71,12 +66,7 @@ theorem guarded (a : A.Closed) (b : B.Closed)
   | lam _ ih => exact .lam ih
   | app _ _ l r => exact .app l r
   | replace d =>
-    obtain ⟨_,_,rfl,e,t⟩ := d.app_inv loop_root.noLam
-    have fixed {x v : T} (r : Red x v) (hx : x = loop) : v = loop := by
-      induction r with
-      | refl => exact hx
-      | step k _ ih => subst_vars; exact ih (Finite.fixedLoop k)
-    rw [fixed e rfl]
+    obtain ⟨_,rfl,t⟩ := Simulation.unguard d
     exact .mark a b t .refl
 
 theorem surviving (h : Trace (pair A M) B p q) (ne : p ≠ q) :
@@ -124,11 +114,27 @@ theorem Recovers.persistent (h : Recovers X) (a : A.Closed) : Persistent X A := 
   exact (h.separates (loop_closed.app i) (loop_closed.app k) ne).elim
     (persistentOfEscape h.returns i k) (persistentOfEscape h.returns k i)
 
+theorem Inside.size (h : Inside A p) : Finite.nodes A ≤ Finite.nodes p := by
+  induction h <;> simp [Finite.nodes] <;> omega
+
+/-- One witness for both conclusions, uniformly over all its reducts. -/
+theorem Recovers.large (h : Recovers X) (n : Nat) :
+    ∃ x, X x ∧ ∀ q, Red x q → ¬ Normal q ∧ n < Finite.nodes q := by
+  obtain ⟨x,k,g⟩ := h.persistent (Finite.tagClosed n)
+  refine ⟨x,k,fun q r => ?_⟩
+  obtain ⟨_,t,d⟩ := g _ r
+  rw [Finite.fixedRed t] at d
+  have z := d.size
+  rw [Finite.tag,Finite.nodes,Finite.big] at z
+  exact ⟨fun norm => (loop_stack [Finite.payload n]).noWeak ⟨_,.refl,(d.normal norm).weak⟩,by omega⟩
+
+theorem boundedFailure {n} (bound : Finite.Bounded n X) : ¬ Recovers X := by
+  intro h
+  obtain ⟨_,x,g⟩ := h.large n
+  exact (bound _ x).elim (g _ .refl).1 (Nat.not_le.mpr (g _ .refl).2)
+
 theorem nonnormalizing (h : Recovers X) : ∃ p, X p ∧ ¬ Reaches Normal p := by
-  obtain ⟨p,x,g⟩ := h.persistent loop_closed
-  refine ⟨p,x,?_⟩
-  rintro ⟨q,r,n⟩
-  obtain ⟨a,t,d⟩ := g q r
-  exact (loop_stack []).noWeak ⟨a,t,(d.normal n).weak⟩
+  obtain ⟨p,x,g⟩ := h.large 0
+  exact ⟨p,x,fun ⟨q,r,n⟩ => (g q r).1 n⟩
 
 end TLCA18.Classification
