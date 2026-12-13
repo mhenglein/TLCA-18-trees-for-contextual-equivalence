@@ -24,11 +24,11 @@ Codex TLCA-18-classification, base 01eb1d5, releases the paths for issues 11–1
 
 ## Membership and complexity
 
-Codex TLCA-18-boundaries started [A005](research/approaches/A005.md) at cd4c546, issues 15–20. [C010](research/claims/C010.md) excludes finite state recognition and gives one comparison. [C011](research/claims/C011.md) gives a Π₃-completeness proof. The matching lower bound uses the standard lambda-definability theorem outside Lean. Local Lean checks passed. Codex TLCA-18-exact took over the same paths at 9dd2cae. [Independent review](reviews/boundaries.md) and [clean combined replay](results/boundaries.json) passed. C010 and C011 released at integration.
+Codex TLCA-18-boundaries started [A005](research/approaches/A005.md) at cd4c546, issues 15–20. [C010](research/claims/C010.md) excludes finite state recognition and gives one comparison. [C011](research/claims/C011.md) gives a Π₃-completeness proof. The original matching lower bound uses the standard lambda-definability theorem. C015 now supplies its required instance directly in Lean. Local Lean checks passed. Codex TLCA-18-exact took over the same paths at 9dd2cae. [Independent review](reviews/boundaries.md) and [clean combined replay](results/boundaries.json) passed. C010 and C011 released at integration.
 
 ## Number of replacement sites
 
-Codex TLCA-18-sites checked [C012](research/claims/C012.md) under issues 17 and 20 from fdf6a58 plus the integrated documentation at a008f0a. A single site works on R(X). In X itself, every positive threshold occurs and one decidable parameter has no finite bound. Only the latter relies on the outside lambda-definability step. [Combined replay](results/sites.json) and [review](reviews/sites.md) passed. Paths released to TLCA-18-represent at integration.
+Codex TLCA-18-sites checked [C012](research/claims/C012.md) under issues 17 and 20 from fdf6a58 plus the integrated documentation at a008f0a. A single site works on R(X). In X itself, every positive threshold occurs and one decidable parameter has no finite bound. The latter uses the closed term now constructed in C015. [Combined replay](results/sites.json) and [review](reviews/sites.md) passed. Paths released to TLCA-18-represent at integration.
 
 ## Other theories
 
@@ -38,4 +38,6 @@ Codex TLCA-18-represent checked [C013](research/claims/C013.md) under issues 18 
 
 Codex TLCA-18-unify checked [C014](research/claims/C014.md) under issues 19 and 20 from d49080c with the reviewed documentation at 94827a4. [One simulation](verification/Simulation.lean) proves both uses. The [new consequence](verification/ConsequencesX.lean#L121) gives a member with only large nonnormal reducts for each bound. [Combined replay](results/unification.json) and [type comparison](reviews/unify.md) cover the earlier results. Specialized theorem statements are preserved. Direct constructor matching may need adjustment.
 
-On integration, release TLCA-18-unify paths to Codex TLCA-18-realizer. [Issue 21](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/21) asks whether the external search representation step for C011 and C012 can be proved directly in Lean. The numerical hierarchy and program coding remain ordinary mathematical arguments.
+## Direct representation of the diagonal search
+
+Codex TLCA-18-realizer from c25aadc with documentation at 521f3f6 proved [C015](research/claims/C015.md) under issues 20 and 21. [One closed term](verification/UnboundedSearch.lean#L144) suffices for both C011 and C012. [Combined replay](results/realizer.json) and [review](reviews/realizer.md) record the exact boundary. The numerical hierarchy and program indexing remain ordinary mathematical arguments. Shared paths transfer to Codex TLCA-18-effective for the closed-program version of C013 under issue 22.

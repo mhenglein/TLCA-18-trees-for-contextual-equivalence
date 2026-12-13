@@ -257,8 +257,8 @@
       "title": "Expressiveness, complexity and simplification after the classification",
       "status": "active",
       "path": "research/approaches/A005.md",
-      "owner": "Codex TLCA-18-realizer",
-      "next_step": "Try to discharge the external search representative premise in Lean under issue 21",
+      "owner": "Codex TLCA-18-effective",
+      "next_step": "Review the new search representative and program transformations",
       "depends_on": [
         "C007"
       ],
@@ -299,7 +299,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "Released",
-      "next_step": "Keep the lambda-definability and index coding boundary explicit",
+      "next_step": "Keep program index interpretation distinct from the verified numerical search",
       "depends_on": [
         "A005"
       ],
@@ -311,7 +311,9 @@
         "verification/Coding.lean",
         "verification/axioms.json",
         "results/boundaries.json",
-        "output/pdf/boundaries.pdf"
+        "output/pdf/boundaries.pdf",
+        "verification/UnboundedSearch.lean",
+        "results/realizer.json"
       ],
       "reviews": [
         "reviews/boundaries.md"
@@ -334,7 +336,9 @@
         "verification/Hierarchy.lean",
         "verification/axioms.json",
         "results/sites.json",
-        "output/pdf/sites.pdf"
+        "output/pdf/sites.pdf",
+        "verification/UnboundedSearch.lean",
+        "results/realizer.json"
       ],
       "reviews": [
         "reviews/sites.md"
@@ -395,8 +399,8 @@
       "title": "A closed term for the numerical search",
       "status": "supported",
       "path": "research/claims/C015.md",
-      "owner": "Codex TLCA-18-realizer",
-      "next_step": "Reconstruct independently and check both applications in the combined export",
+      "owner": "Codex TLCA-18-effective",
+      "next_step": "Finish independent reconstruction and declaration review",
       "depends_on": [
         "C011",
         "C012"
@@ -407,9 +411,13 @@
         "verification/TermFolds.lean",
         "verification/SearchProgram.lean",
         "verification/UnboundedSearch.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/realizer.json",
+        "output/pdf/realizer.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/realizer.md"
+      ]
     }
   ]
 }

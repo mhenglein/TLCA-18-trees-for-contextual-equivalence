@@ -10,7 +10,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 
 ## The complexity of recovering beta conversion
 
-[Four pages and appendix](../output/pdf/boundaries.pdf) · [Finite recognition](../research/claims/C010.md) · [Full proof and external theorem](../research/claims/C011.md). Run `python3 paper/boundaries.py` with the same fonts. The proof links are pinned to fdf6a58.
+[Four pages and appendix](../output/pdf/boundaries.pdf) · [Finite recognition](../research/claims/C010.md) · [Full proof and formal scope](../research/claims/C011.md). Run `python3 paper/boundaries.py` with the same fonts. The proof links are pinned to fdf6a58.
 
 ## When is one replacement enough?
 
@@ -23,3 +23,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 ## A lower bound for every reduct
 
 [Two-page note](../output/pdf/unification.pdf) · [Proof](../research/claims/C014.md). Run `python3 paper/unification.py` with the same fonts. Links to the local Lean statements are pinned at b4b089d.
+
+## A closed term for the diagonal search
+
+[Four-page note](../output/pdf/realizer.pdf) · [Proof](../research/claims/C015.md). Run `python3 paper/realizer.py` with the same fonts. The pinned proofs at ccc3fa4 discharge the representation premise in the earlier complexity and replacement papers. Those earlier PDFs describe the proof boundary at their own revisions.

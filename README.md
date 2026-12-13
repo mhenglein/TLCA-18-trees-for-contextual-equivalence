@@ -2,6 +2,12 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
+## One closed term for two proofs
+
+[Four-page paper](output/pdf/realizer.pdf) · [Direct construction](research/claims/C015.md) · [The two theorems together](verification/UnboundedSearch.lean#L144) · [Review](reviews/realizer.md) · [Replay](results/realizer.json)
+
+The complexity lower bound and the unbounded replacement example both use one numerical search. Lean now proves that a closed lambda term implements that search, including failure on every input with no successful stage.
+
 ## What must every recovering X contain?
 
 [Two-page paper](output/pdf/unification.pdf) · [Proof](research/claims/C014.md) · [Shared simulation](verification/Simulation.lean#L34) · [Size bound](verification/ConsequencesX.lean#L121) · [Review](reviews/unify.md) · [Replay](results/unification.json)
@@ -18,13 +24,13 @@ No X gives beta-eta conversion, Böhm-tree equality or Lévy–Longo-tree equali
 
 [Three-page paper](output/pdf/sites.pdf) · [Proof](research/claims/C012.md) · [Finite thresholds](verification/Branches.lean#L248) · [Unbounded example](verification/Hierarchy.lean#L240) · [Review](reviews/sites.md) · [Replay](results/sites.json)
 
-One site suffices in terms that can reach X. In actual members, every positive threshold occurs. One decidable X has no uniform finite bound. The unbounded example uses the same external representation theorem as the complexity proof.
+One site suffices in terms that can reach X. In actual members, every positive threshold occurs. One decidable X has no uniform finite bound. The [later Lean proof](verification/UnboundedSearch.lean#L140) supplies the numerical representative used in the paper.
 
 ## How hard is recovery?
 
 [Four pages and appendix](output/pdf/boundaries.pdf) · [Full proof](research/claims/C011.md) · [Lean reduction](verification/Coding.lean#L102) · [Review](reviews/boundaries.md) · [Replay](results/boundaries.json)
 
-A fixed membership test with [one comparison](research/claims/C010.md) suffices. No bottom-up finite state recognizer does. Given a program deciding membership, deciding whether X recovers beta conversion is **Π₃-complete**, even when return is guaranteed. Return alone is Π₂-complete. Lean verifies the reduction given a representative for one explicit numerical search. Its existence uses the standard lambda-definability theorem in the ordinary proof.
+A fixed membership test with [one comparison](research/claims/C010.md) suffices. No bottom-up finite state recognizer does. Given a program deciding membership, deciding whether X recovers beta conversion is **Π₃-complete**, even when return is guaranteed. Return alone is Π₂-complete. Lean verifies the logical upper and lower bounds and now supplies the required term. The interpretation using program indices and the arithmetical hierarchy is mathematical.
 
 ## Exactly which sets X recover beta conversion?
 

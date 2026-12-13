@@ -23,8 +23,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recheck on a source change or a specific objection
 
 - [A005: Expressiveness, complexity and simplification after the classification](../research/approaches/A005.md) (active)
-  - Owner: Codex TLCA-18-realizer
-  - Next: Try to discharge the external search representative premise in Lean under issue 21
+  - Owner: Codex TLCA-18-effective
+  - Next: Review the new search representative and program transformations
 
 ## Claims
 
@@ -70,7 +70,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C011: Computational complexity of recovery](../research/claims/C011.md) (established)
   - Owner: Released
-  - Next: Keep the lambda-definability and index coding boundary explicit
+  - Next: Keep program index interpretation distinct from the verified numerical search
 
 - [C012: Number of replacement sites](../research/claims/C012.md) (established)
   - Owner: Released
@@ -85,8 +85,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Keep the two simulation instances covered when guard conditions change
 
 - [C015: A closed term for the numerical search](../research/claims/C015.md) (supported)
-  - Owner: Codex TLCA-18-realizer
-  - Next: Reconstruct independently and check both applications in the combined export
+  - Owner: Codex TLCA-18-effective
+  - Next: Finish independent reconstruction and declaration review
 
 ## Experiments
 
