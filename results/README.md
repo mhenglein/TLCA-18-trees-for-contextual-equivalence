@@ -1,12 +1,22 @@
 # Replay evidence
 
-## Tree comparisons and the ten paper editions
+## Intermediate degree and publication audit
+
+[Clean replay](degrees.json) at [f76d619](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/f76d619e0583db4dccf7ebcde15e29e01c1a7c3f) on 13 December 2026. On macOS arm64 with Python 3.12.5 and Lean 4.36.0 we ran
+
+```sh
+python3.12 scripts/reproduce.py --formal --output ../TLCA-18-degrees-check-f76d619
+```
+
+All 29 tests, the formal check and the gate passed. There were no experiments to run. This explains the infrastructure-only summary label. The formal verdict is separate. The 65 upstream and 1,001 local axiom sets matched exactly. Of the 92 additions, one used no axioms, one used propext and Quot.sound, and the other 90 used these plus Classical.choice. Lean and Nanoda accepted the same export of 6,230 declarations. All 215 source digests matched the pinned revision. The compact receipt retains the 84 proof and runner hashes and adds the final export report. The [publication evidence](papers.json) and [scope review](../reviews/degrees.md) are separate.
+
+## Tree comparisons and the ten earlier paper editions
 
 [Clean formal check](ber.json) at [b614548](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b61454872278c143de3e789a777009b7272dd994), 13 December 2026. Lean 4.36.0 and Nanoda accepted 6,044 declarations. All 65 upstream and 909 local axiom sets matched, including the 236 new roots from the comparison development. All 29 repository tests, the formal check and the gate passed on macOS arm64. No experiments were registered. The receipt retains all 75 proof and runner hashes. Its infrastructure status describes only the empty experiment suite. Read the formal and gate fields separately.
 
 Run `python3 scripts/reproduce.py --formal --output ../TLCA-18-ber-check` with the pinned Lean on PATH, Python 3.11+, GitHub access and an unused output path. The [review](../reviews/trees.md) separates what the kernels checked from the ordinary oracle analysis.
 
-The [publication record](papers.json) covers ten editable sources, the style, builder and matching PDFs. All ten papers were rebuilt from a clean checkout at 7674a51. Fresh checkouts at d92d70f and 8cc7744 reproduced the updated comparison paper after each review change. All matching PDFs were byte-identical in that environment. We checked all 41 rendered pages and the 330 PDF link annotations. See [build instructions](../paper/README.md) and [issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) for default branch readback.
+At that revision the [publication record](papers.json) covered ten editable sources, the style, builder and matching PDFs. All ten papers were rebuilt from a clean checkout at 7674a51. Fresh checkouts at d92d70f and 8cc7744 reproduced the updated comparison paper after each review change. All matching PDFs were byte-identical in that environment. We checked all 41 rendered pages and the 330 PDF link annotations. See [build instructions](../paper/README.md) and [issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) for default branch readback.
 
 ## Numerical completeness and combined proof check
 

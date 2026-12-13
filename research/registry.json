@@ -777,7 +777,7 @@
       "status": "completed",
       "path": "research/approaches/A011.md",
       "owner": "Released",
-      "next_step": "Determine whether an incomplete degree occurs on the full relation",
+      "next_step": "See C025 for the many-one gap and Q001 for the oracle question",
       "depends_on": [
         "C007",
         "C019",
@@ -800,7 +800,7 @@
       "status": "established",
       "path": "research/claims/C024.md",
       "owner": "Released",
-      "next_step": "Determine whether an incomplete degree occurs on the full relation",
+      "next_step": "See C025 for the many-one gap and Q001 for the oracle question",
       "depends_on": [
         "A011",
         "C014",
@@ -827,10 +827,10 @@
     {
       "id": "A012",
       "title": "Intermediate degrees by finite paths",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A012.md",
-      "owner": "Codex TLCA-18-degrees",
-      "next_step": "Test uniform stabilization on arbitrary open pairs",
+      "owner": "Released",
+      "next_step": "See Q001 for the separate Turing question",
       "depends_on": [
         "C018",
         "C019",
@@ -838,7 +838,81 @@
         "C024"
       ],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "sources/README.md",
+        "paper/degrees.tex",
+        "output/pdf/degrees.pdf",
+        "results/degrees.json"
+      ],
+      "reviews": [
+        "reviews/degrees.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "A strict many-one degree between the second and third levels",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "Released",
+      "next_step": "Separate Turing degrees in Q001",
+      "depends_on": [
+        "A012",
+        "C001",
+        "C019",
+        "C021",
+        "C024"
+      ],
+      "evidence": [
+        "verification/DegreeExposure.lean",
+        "verification/DegreeFrame.lean",
+        "verification/DegreeLimit.lean",
+        "verification/DegreeLink.lean",
+        "verification/DegreeParity.lean",
+        "verification/DegreePath.lean",
+        "verification/DegreeResult.lean",
+        "verification/DegreeStrict.lean",
+        "verification/DegreeUpper.lean",
+        "verification/TLCA18.lean",
+        "verification/axioms.json",
+        "scripts/check_formal.py",
+        "paper/degrees.tex",
+        "output/pdf/degrees.pdf",
+        "results/degrees.json",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/degrees.md"
+      ]
+    },
+    {
+      "id": "Q001",
+      "title": "A strict Turing degree for a decidable parameter",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "Unassigned",
+      "next_step": "Test whether restricting accessible rows can avoid full stream hardness",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Finite support in the earlier token construction",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "Unassigned",
+      "next_step": "Test whether two different reduction schedules can require unbounded replacement indices",
+      "depends_on": [
+        "C024",
+        "A012"
+      ],
+      "evidence": [
+        "research/approaches/A012.md",
+        "verification/Spectrum.lean"
       ],
       "reviews": []
     }

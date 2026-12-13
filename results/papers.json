@@ -23,6 +23,26 @@
       "commit": "8cc7744e8cc114509f9d03096264eb2bbd46ff33",
       "papers": "trees",
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "f05b2c99090c88614cceb05c161ed1557c4309e8",
+      "papers": "all",
+      "byte_comparison": "PASS"
+    },
+    {
+      "commit": "a42c3e257a954254212ce5c3a50ee98eb4fa6ce7",
+      "papers": "degrees",
+      "byte_comparison": "PASS"
+    },
+    {
+      "commit": "27c813ecf10fdad76fe09c470b4a6b84cfa71185",
+      "papers": "degrees",
+      "byte_comparison": "PASS"
+    },
+    {
+      "commit": "3d7338558e6eaef31f607b1a4fbe571dacd011fb",
+      "papers": "degrees",
+      "byte_comparison": "PASS"
     }
   ],
   "shared": {
@@ -44,6 +64,14 @@
       "sha256": {
         "paper/classification.tex": "8d94069874ffdad59e7abe9af65988364edba7994013fe958877498b54afb02d",
         "output/pdf/classification.pdf": "3a327cdcee807120e0bf1d814e1f81e0cacc8e8aa1082a0bdbd24da3ef1d7ab2"
+      }
+    },
+    "degrees": {
+      "pages": 5,
+      "links": 30,
+      "sha256": {
+        "paper/degrees.tex": "2c87127c7402b79e8952314566cb5608b70aa7e2f4073d58c076175907f4df1a",
+        "output/pdf/degrees.pdf": "f4ac93e0f887fc85b31c7f7f8fbf79dabca33283efb4a7179c4e74d5f9923dfa"
       }
     },
     "effective": {

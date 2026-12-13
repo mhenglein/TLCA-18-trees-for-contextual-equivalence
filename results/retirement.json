@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-13",
+  "issue": 46,
+  "main_at_audit": "c8b17cd5ca5b0fb794cccc04802537f3dd3f7958",
+  "retired": [
+    {
+      "branch": "codex/TLCA-18-active",
+      "tip": "7d7eb404fb9d86b4bcd5c30fd62c322f64263f8b",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-application",
+      "tip": "3e38a1bbbc177e8e9575e13e6dfd99f24b558b2a",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-ber",
+      "tip": "c8b17cd5ca5b0fb794cccc04802537f3dd3f7958",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-ber-pr",
+      "tip": "b9d3fc16581bdf4a2975c43931acc058e8381d7e",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-ber-upper",
+      "tip": "5e8c364ffad5c6710fb18cc84b03395824874fa7",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-boundaries",
+      "tip": "9dd2cae542e30ba6d5777eabd0a763e127f9db7f",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-ce-bound",
+      "tip": "c4ac4631f4b080b29ddbb544a5d3f1f9070b51b3",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-classification",
+      "tip": "cd4c5465158c932a8edd44c50577d4c4e47e7077",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-colours",
+      "tip": "da98e995e333c68cdf31cbad3da52c23db531ef1",
+      "local": true,
+      "remote": false
+    },
+    {
+      "branch": "codex/TLCA-18-effective",
+      "tip": "915700d095b91bb66173349ad3f279adf1b6c4b0",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-exact",
+      "tip": "a008f0ab85f1e2482348601a665ecca16d6017c9",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-indices",
+      "tip": "9202e04082686b329d70a373cd6d61d193d40483",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-kleene",
+      "tip": "0878b0f74bf00f8c9aacef811d64de3e99360356",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-latex",
+      "tip": "8cc7744e8cc114509f9d03096264eb2bbd46ff33",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-machine",
+      "tip": "9101e37522ed709533941db3d54d3c02fe3a29ee",
+      "local": true,
+      "remote": false
+    },
+    {
+      "branch": "codex/TLCA-18-oracles",
+      "tip": "d33210ca5394e9d1cb8f2d5ec9a1c893f4ecb57e",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-realizer",
+      "tip": "71a9b538735ead99144c982bae3686330047ec37",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-represent",
+      "tip": "94827a48ea3d9cfdc150c9733f9002bfd8274678",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-schemes",
+      "tip": "d693722bcb9037f50ab9fc2815b6cc61f6dcb55e",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-sites",
+      "tip": "be85f9a6ec24ba815851c016f4b777f23b8aded2",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-spectrum",
+      "tip": "ca750966167d78c015c2075aaf8045bb70f02c53",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-top",
+      "tip": "76b9880e5c430e0adf5fa2ab572fb848d9b55be9",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-unify",
+      "tip": "521f3f661e2fccb5e33e152f28fd43fef88535cd",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-universal",
+      "tip": "01eb1d582ae9f0722a53c8ba2930fb5c1a4f498f",
+      "local": true,
+      "remote": true
+    },
+    {
+      "branch": "codex/TLCA-18-verification",
+      "tip": "03f605ba2054acc84b831581fcdf8693b8deca43",
+      "local": true,
+      "remote": true
+    }
+  ],
+  "retained_unmerged_local": [
+    {
+      "tip": "40a4ed66618006bff9116c50640d46366cea334a",
+      "branch": "codex/TLCA-18-active-upper",
+      "reason": "Earlier specialized witness proof. See A009 and reviews/trees.md."
+    }
+  ],
+  "checks": {
+    "ancestor_of_main": "PASS",
+    "clean_worktrees": "PASS",
+    "preserved_ignored_hashes": "PASS",
+    "open_prs": 0,
+    "force_updates": 0
+  }
+}

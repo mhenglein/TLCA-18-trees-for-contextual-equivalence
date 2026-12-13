@@ -1,16 +1,20 @@
 # TLCA 18 verification
 
-## Active work on 13 December 2026
-
-Codex TLCA-18-degrees owns [A012](research/approaches/A012.md) at c8b17cd on codex/TLCA-18-degrees for [issue 42](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/42). Test finite chains of closed replacements for an intermediate many-one degree.
-
 ## Latest result on 13 December 2026
+
+**Yes for computable many-one degrees.** [C025](research/claims/C025.md) gives a single primitive recursive X whose relative strong-activity agreement on all finite open pairs is strictly between Π₂-complete and Π₃-complete. Both polarities have Π₃ definitions. The comparison with Ω asks a Π₂-complete question. Comparing the same term with Ω I asks its complement.
+
+[Paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L127) · [Review and objections](reviews/degrees.md) · [Replay](results/degrees.json) · [Cleanup](results/retirement.json)
+
+The clean proof revision f76d619 passed 1,066 exact axiom checks. Lean and Nanoda accepted 6,230 declarations. The [eleven editable papers](paper/README.md) have matching PDFs. Codex TLCA-18-degrees releases the paths for issues 42–49 on integration. [Issue 42](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/42) and [issue 46](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/46) record the public revision and readback.
+
+**Remaining question.** The intermediate example still has Turing degree 0″. [Q001](research/questions/Q001.md) asks if a strict Turing gap occurs for some other decidable X. The full spectrum remains open here. The [finite support question](research/questions/Q002.md) concerns the earlier construction only.
+
+## Previous comparison results
 
 [The comparison paper](output/pdf/trees.pdf) and [editable source](paper/trees.tex) cover [C020](research/claims/C020.md)–[C024](research/claims/C024.md). Literal Berarducci equality, top contextual equality and the empty parameter are Π₃-complete. Strong, head and singleton identity agreement are Π₄-complete. One primitive recursive parameter yields Π₂-complete agreement. All are comparisons of terms with the observation held fixed. The [label-reading argument](research/claims/C023.md) uses ordinary oracle mathematics beyond the Lean reductions.
 
-[Independent readings](reviews/trees.md) and [clean replay](results/ber.json) cover b614548. The [ten LaTeX papers](paper/README.md) and their PDFs are checked separately in [the publication record](results/papers.json). Codex TLCA-18-ber at base 9202e04 releases the paths for issues 29–41 at integration. [Issue 29](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/29) and [issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) record the public revision and remote checks.
-
-**Remaining research question.** Can a decidable X realize a genuinely intermediate many-one degree on all pairs? The token restriction in C024 does not settle this. A next test is to seek an upper reduction on all terms to the selected predicate together with β-convertibility, or show why testing unboundedly many token levels obstructs it. No such reduction is claimed here.
+[Independent readings](reviews/trees.md) and [clean replay](results/ber.json) cover b614548. The first [ten LaTeX papers](paper/README.md) and their PDFs were checked separately in [the publication record](results/papers.json). Codex TLCA-18-ber at base 9202e04 releases the paths for issues 29–41 at integration. [Issue 29](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/29) and [issue 41](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/41) record the public revision and remote checks.
 
 ## Original question
 

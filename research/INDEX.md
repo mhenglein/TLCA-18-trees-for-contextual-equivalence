@@ -48,11 +48,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A011: A decidable parameter at the second level](../research/approaches/A011.md) (completed)
   - Owner: Released
-  - Next: Determine whether an incomplete degree occurs on the full relation
+  - Next: See C025 for the many-one gap and Q001 for the oracle question
 
-- [A012: Intermediate degrees by finite paths](../research/approaches/A012.md) (active)
-  - Owner: Codex TLCA-18-degrees
-  - Next: Test uniform stabilization on arbitrary open pairs
+- [A012: Intermediate degrees by finite paths](../research/approaches/A012.md) (completed)
+  - Owner: Released
+  - Next: See Q001 for the separate Turing question
 
 ## Claims
 
@@ -150,7 +150,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C024: A primitive recursive X with Π₂-complete agreement](../research/claims/C024.md) (established)
   - Owner: Released
-  - Next: Determine whether an incomplete degree occurs on the full relation
+  - Next: See C025 for the many-one gap and Q001 for the oracle question
+
+- [C025: A strict many-one degree between the second and third levels](../research/claims/C025.md) (established)
+  - Owner: Released
+  - Next: Separate Turing degrees in Q001
 
 ## Experiments
 
@@ -158,4 +162,10 @@ No records yet.
 
 ## Questions
 
-No records yet.
+- [Q001: A strict Turing degree for a decidable parameter](../research/questions/Q001.md) (open)
+  - Owner: Unassigned
+  - Next: Test whether restricting accessible rows can avoid full stream hardness
+
+- [Q002: Finite support in the earlier token construction](../research/questions/Q002.md) (open)
+  - Owner: Unassigned
+  - Next: Test whether two different reduction schedules can require unbounded replacement indices
