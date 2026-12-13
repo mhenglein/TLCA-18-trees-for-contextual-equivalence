@@ -91,6 +91,26 @@
       "internal_links": 276,
       "external_annotations": 543,
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "0c0313fadcab0477d788cecb72c93861532d88df",
+      "papers": "all sixteen articles",
+      "source": "output/TLCA-18-sources.zip",
+      "archive_sha256": "b768ca4cb714929e2b6ba167a448d1e927dbc8341d1e9ef826134905eab6a09c",
+      "pages": 109,
+      "internal_links": 342,
+      "external_annotations": 583,
+      "byte_comparison": "PASS"
+    },
+    {
+      "commit": "07e2d70d95f74b57cca7dbc3b7c9313506e80c6a",
+      "papers": "cone revised, other fifteen unchanged and compared with previous clean build",
+      "source": "output/TLCA-18-sources.zip",
+      "archive_sha256": "4bd2a8b638f303d47956e930d743d6cbd946d3d73ab1ee9aeb610da25850fa02",
+      "pages": 109,
+      "internal_links": 344,
+      "external_annotations": 583,
+      "byte_comparison": "PASS"
     }
   ],
   "shared": {
