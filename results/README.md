@@ -1,10 +1,14 @@
 # Replay evidence
 
+## Recognition and complexity
+
+[Clean checkout receipt](boundaries.json) for [fdf6a58](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fdf6a585828c53ae982f3deaacbff0114551a1b4), 13 December 2026. All 29 infrastructure tests passed. The formal check and gate passed on macOS arm64. The runner audited 272 axiom reports, comprising 65 upstream and 207 local roots. Lean and Nanoda accepted the same 4,246 declarations. There are no empirical experiments. As in the classification receipt, the digest list covers proof inputs and the runner. See [C011](../research/claims/C011.md) for the external representation theorem and the distinction between formal statements and program indices.
+
 ## Classification of X
 
 [Clean checkout receipt](classification.json) for [a49d229](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/a49d2297466d8032fc0c7d254fba1136a012717d), 13 December 2026. The formal check and gate passed on macOS arm64. The 29 infrastructure tests passed. There are no empirical experiments. As with the earlier receipts, the compact JSON retains the runner and verification input hashes, the reproduction verdicts and the formal runner’s final JSON.
 
-- 187 exact axiom reports matched, including 62 additional local statements. The [ordinary beta theorem](../verification/TLCA18.lean#L70) uses propext, Classical.choice and Quot.sound.
+- 187 exact axiom reports matched, including 62 additional local statements. The [ordinary beta theorem](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/TLCA18.lean#L70) uses propext, Classical.choice and Quot.sound.
 - Lean 4.36.0 and Nanoda accepted the same export of 3,778 declarations, including dependencies. The local export included 122 roots in addition to 1,237 upstream roots.
 - The [review](../reviews/classification.md) records independent readings of the definitions and proof. The [paper](../output/pdf/classification.pdf) links to the checked sources. The command below checks the current checkout. Use the revision in the receipt for a historical comparison.
 

@@ -7,3 +7,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 ## Which sets recover beta conversion?
 
 [Classification paper](../output/pdf/classification.pdf) · [Proof and scope](../research/claims/C007.md). Build with `python3 paper/classification.py` using the fonts above. It is independent of the earlier paper build.
+
+## The complexity of recovering beta conversion
+
+[Four pages and appendix](../output/pdf/boundaries.pdf) · [Finite recognition](../research/claims/C010.md) · [Full proof and external theorem](../research/claims/C011.md). Run `python3 paper/boundaries.py` with the same fonts. The proof links are pinned to fdf6a58.

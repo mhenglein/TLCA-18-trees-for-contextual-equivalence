@@ -2,9 +2,15 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
+## How hard is recovery?
+
+[Four pages and appendix](output/pdf/boundaries.pdf) · [Full proof](research/claims/C011.md) · [Lean reduction](verification/Coding.lean#L102) · [Review](reviews/boundaries.md) · [Replay](results/boundaries.json)
+
+A fixed membership test with [one comparison](research/claims/C010.md) suffices. No bottom-up finite state recognizer does. Given a program deciding membership, deciding whether X recovers beta conversion is **Π₃-complete**, even when return is guaranteed. Return alone is Π₂-complete. Lean verifies the reduction given a representative for one explicit numerical search. Its existence uses the standard lambda-definability theorem in the ordinary proof.
+
 ## Exactly which sets X recover beta conversion?
 
-[Four-page paper](output/pdf/classification.pdf) · [Theorem in Lean](verification/TLCA18.lean#L70) · [Definitions and proof](verification/Classification.lean) · [Review](reviews/classification.md) · [Verification](results/classification.json)
+[Four-page paper](output/pdf/classification.pdf) · [Theorem in Lean](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a49d2297466d8032fc0c7d254fba1136a012717d/verification/TLCA18.lean#L70) · [Definitions and proof](verification/Classification.lean) · [Review](reviews/classification.md) · [Verification](results/classification.json)
 
 For finite pure terms, including open inputs, relative strong activity gives exactly beta conversion if and only if X meets two conditions.
 
