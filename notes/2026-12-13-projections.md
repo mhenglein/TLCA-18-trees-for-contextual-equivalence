@@ -16,6 +16,8 @@ There is a stronger obstacle to preserving arbitrary argument tests. For X consi
 
 ## A candidate normal form above B
 
+**Follow-up.** [C033](../research/claims/C033.md) now proves the single-witness statement and an equivalent relative 2-REA condition in Lean. It allows repeated birth certificates and keeps the least survivor. The following is the original argument.
+
 This is an ordinary argument about sets. It has not yet been used to establish a realization theorem. Assume B ≤ₜ F. Write U = R minus T with R and T c.e. in B. We can arrange at most one surviving witness per i.
 
 - For input i, create a candidate for j when R(i,j) is enumerated for the first time. Also create an uncancellable candidate if K(i) appears. Give each candidate a unique time code using a fixed computable order on finite stages and their outputs. Whether a particular time is a birth, and its label, are B-decidable. A regular candidate is cancelled exactly if T(i,j) ever appears, even before birth.

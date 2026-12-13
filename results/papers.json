@@ -87,7 +87,7 @@
     "paper/tlca18.sty": "533ac4adfc7de750b470be0e767679c6b0cff8817b55dae20946cce27127bc87",
     "paper/build_tex.py": "9693db2d2eddb82f69273fe33a96edc0a8dfd517e3ef903a0265aad063278ce9",
     "paper/package.py": "b2048bc589bfb06eaa73395c199797b98f53ca7f97fd5605f3f107483d656cdc",
-    "output/TLCA-18-sources.zip": "b5d7b17530fcd43a069bdc4ba2050c647eb98e589ee44269fbf41d0d8c78bc0b"
+    "output/TLCA-18-sources.zip": "9e3bb508197f6fd37f0e0a8a646b456faedcd67030cb1156be047fa03718e622"
   },
   "papers": {
     "boundaries": {
@@ -124,6 +124,15 @@
       "sha256": {
         "paper/effective.tex": "c93013277bc8f740ecf3e6e75737db66b581393c41ae8222f64892b0535bd3bb",
         "output/pdf/effective.pdf": "e7d146162a12d0e4fe055e222410481f4bb850beeab1d8f1c1466c2c44dc911a"
+      }
+    },
+    "enumerations": {
+      "pages": 4,
+      "links": 18,
+      "distinct_urls": 18,
+      "sha256": {
+        "paper/enumerations.tex": "a1649ef8a7573b031c18202bcde2c981a108f7a08e3174f4e16389300e040c67",
+        "output/pdf/enumerations.pdf": "5939a097ccdea71311d284c6336c5386f009ea023281e2521cac1ad16dcde1a1"
       }
     },
     "indices": {

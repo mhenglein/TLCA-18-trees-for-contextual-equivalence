@@ -4,8 +4,8 @@
 
 ## Reading order
 
-1. [An intermediate many-one degree for contextual equality](../output/pdf/degrees.pdf) · [LaTeX](../paper/degrees.tex) · [Lean](../verification/TLCA18.lean#L127) · [Review and changes](../reviews/degrees-publication.md). Sections 1–4 prove the separation on all finite open pairs. Section 5 compares prior results. Appendices A–D supply the simulation, finite matrices and both endpoints. Appendix E maps the proof to Lean. The [oracle corollary](../verification/TLCA18.lean#L143) puts this example exactly at 0″.
-2. [Intermediate Turing degrees for contextual equality](../output/pdf/turing.pdf) · [LaTeX](../paper/turing.tex) · [Lean](../verification/TLCA18.lean#L158) · [Review and changes](../reviews/turing.md). This separate construction realizes each Σ₃ degree computing 0″. It gives two incomparable strict intermediate Turing degrees. It does not classify all decidable parameters.
+1. [An intermediate many-one degree for contextual equality](../output/pdf/degrees.pdf) · [LaTeX](../paper/degrees.tex) · [Lean](../verification/TLCA18.lean#L128) · [Review and changes](../reviews/degrees-publication.md). Sections 1–4 prove the separation on all finite open pairs. Section 5 compares prior results. Appendices A–D supply the simulation, finite matrices and both endpoints. Appendix E maps the proof to Lean. The [oracle corollary](../verification/TLCA18.lean#L144) puts this example exactly at 0″.
+2. [Intermediate Turing degrees for contextual equality](../output/pdf/turing.pdf) · [LaTeX](../paper/turing.tex) · [Lean](../verification/TLCA18.lean#L159) · [Review and changes](../reviews/turing.md). This separate construction realizes each Σ₃ degree computing 0″. It gives two incomparable strict intermediate Turing degrees. It does not classify all decidable parameters.
 
 Credit Xuyang Peng for the five finite representation theorems. The contribution under review concerns the complexity of his fourth equality as X varies. [Sources](../sources/README.md#adaptive-degrees) include the classical priority theorem, an earlier Lean formalization and competing notions of equality. Claims of publication priority would go beyond the evidence.
 

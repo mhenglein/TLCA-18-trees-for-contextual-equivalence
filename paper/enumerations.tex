@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca18}
+\newcommand{\jj}{0''}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/6f5080795babc2ada959cc9b2db27581b159072f/verification/#1.lean\#L#2}{\texttt{#3}}}
+\title{Two relative enumerations for contextual disagreement}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a decidable set of allowed arguments for relative strong activity
+in the pure lambda calculus. If contextual disagreement computes the
+second Turing jump, it is 2-REA relative to that jump. In other words,
+one can reach disagreement from the second jump by two successive
+enumerations, each computing its predecessor. We prove that this
+condition is exactly the previously established projection restriction
+on this cone. A second equivalent form gives at most one witness per
+input, with both its graph and all tail queries decidable from
+disagreement. The numerical equivalences and their application are
+formalized in Lean. Realizability of every such degree remains open.
+\end{abstract}
+
+\section{The restriction and its meaning}
+
+Which Turing degrees can occur as the cost of comparing two lambda
+terms in all contexts? We consider the fourth observation of
+TLCA problem~18 \cite{sheet}. Peng proved the tree characterizations
+for all five finite observations \cite{peng}. We study the dependence
+of the fourth equality on its set \(X\) of allowed arguments.
+
+Terms are finite pure lambda terms, possibly open, up to renaming of
+bound variables. Use finite beta reduction, including zero steps,
+with capture-avoiding substitution. A term is root-active if each
+reduct can reach a redex at the root. The observation succeeds if
+the term reduces to \(R\,A_1\cdots A_k\) for root-active \(R\) and
+\(A_i\in X\), allowing \(k=0\). Both \(R\) and the arguments may be open. A context is a hole, an abstraction
+over a context, or an application with one context and one fixed
+term. Plugging may capture free names. Let \(E_X\) mean agreement
+on success in every such named context. Write \(F_X=\overline{E_X}\)
+for disagreement on all pairs, with no closedness restriction.
+The two problems have the same Turing degree.
+
+Write \(B=\jj\) for the halting problem relative to the halting
+problem. We use total Turing reductions, denoted by \(\leq_T\),
+allowing adaptive queries. A set is computably enumerable (c.e.)
+in an oracle if a program with that oracle accepts exactly its
+members, with no termination requirement on other inputs.
+
+\begin{theorem}\label{thm:lambda}
+Suppose membership in \(X\) on term codes is computable and
+\(B\leq_T E_X\). There is a set \(G\) such that
+\[
+ B\leq_T G\leq_T E_X,\qquad
+ G\text{ is c.e.\ in }B,\qquad F_X\text{ is c.e.\ in }G .
+\]
+\end{theorem}
+
+This is the standard relative 2-REA condition on \(F_X\)
+\cite[pp.~1--2]{split}. The inequalities may be equalities.
+It is the complement of equality that we enumerate. In particular the theorem does not assert that the same oracle
+enumerates equality. This distinction matters when \(G<_T F_X\). If both answers were enumerable in \(G\), running
+the searches together would decide \(E_X\) in \(G\).
+
+\begin{definition}[Projection condition]\label{def:proj}
+Use the Cantor pairing \(\langle a,r\rangle=(a+r)(a+r+1)/2+a\),
+with primitive recursive inverses.
+Write \(U(i,j)\) for membership of the code of \((i,j)\) in \(U\).
+A difference over \(B\) is \(A\setminus T\) for \(A,T\) c.e.\ in \(B\).
+A set \(F\) satisfies the projection condition if \(0'\leq_T F\)
+and, for some \(K\) c.e.\ in \(B\) and a difference \(U\) over \(B\),
+\begin{equation}\label{eq:projection}
+ U\leq_T F,\qquad F(i)\iff K(i)\lor\exists j\,U(i,j).
+\end{equation}
+\end{definition}
+
+We use one earlier result about lambda terms. The projection theorem
+\cite[Theorem 1.4]{projection} gives \cref{def:proj} for \(F_X\)
+even for c.e.\ \(X\). Its proof splits a distinguishing context
+according to whether the unsuccessful term has a weak head form.
+That case contributes \(K\). Otherwise the two filled terms lack
+weak head forms. Disagreement restricted to such pairs gives the
+difference test. Crucially the full comparison can decide that
+restricted test. The rest of the argument concerns sets of numbers.
+
+\begin{theorem}\label{thm:forms}
+Let \(B\leq_T F\). The following are equivalent.
+\begin{enumerate}
+\item\label{it:project} \(F\) satisfies the projection condition.
+\item\label{it:tower} Some \(G\) satisfies \(B\leq_T G\leq_T F\),
+with \(G\) c.e.\ in \(B\) and \(F\) c.e.\ in \(G\).
+\item\label{it:single} There is a difference \(V\) over \(B\)
+with domain \(F\) and at most one witness per input. Both \(V\)
+and the predicate \(\exists j\geq k\,V(i,j)\) on \((i,k)\)
+are Turing reducible to \(F\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:lambda} from \cref{thm:forms}]
+Apply the projection theorem to \(X\). Negating an oracle reply
+shows \(B\leq_T F_X\). Use the second condition and replace
+\(F_X\) by the equivalent \(E_X\) in the reduction only.
+\end{proof}
+
+\section{Giving each witness a finite time}\label{sec:candidates}
+
+\begin{lemma}\label{lem:dead}
+Under the hypotheses of \cref{thm:forms}, the first condition gives
+a set \(D\) c.e.\ in \(B\), with \(D\leq_T F\), such that
+\[
+ F(i)\iff\exists t\,\neg D(i,t).
+\]
+\end{lemma}
+\begin{proof}
+Write \(U=A\setminus T\) in \cref{eq:projection}. Let \(K_s,A_s\)
+be the positive tests by stage \(s\) in fixed enumerations relative
+to \(B\). They are decidable in \(B\), imply the corresponding
+membership, and eventually succeed on each member.
+For \(t=\langle j,s\rangle\), declare the candidate dead exactly when
+\[
+ D(i,t)\iff
+ \neg K_s(i)\ \land\ \bigl(\neg A_s(i,j)\lor T(i,j)\bigr).
+\]
+The test for \(T\) uses final membership, even if entry occurs after
+stage \(s\). Only this test can require unbounded waiting, so \(D\)
+is c.e.\ in \(B\). A surviving candidate gives \(K(i)\) or
+\(U(i,j)\). Conversely a positive answer from \(K\) supplies a
+stage and permits any \(j\). If \(U(i,j)\) holds, choose a stage
+at which \(A_s(i,j)\) holds. No enumeration into \(T\) can then
+invalidate that witness.
+
+For the decision procedure, compute the two stage tests using
+\(B\leq_T F\). Whenever \(A_s(i,j)\) holds we have \(A(i,j)\),
+so \(\neg T(i,j)\) is equivalent to \(U(i,j)\) there. Thus
+\[
+ \neg D(i,t)\iff K_s(i)\lor
+       \bigl(A_s(i,j)\land U(i,j)\bigr)
+\]
+is decidable in \(F\) regardless of the order of entry.
+\end{proof}
+
+\begin{proof}[From condition \ref{it:project} to \ref{it:tower}]
+Take \(G=B\oplus D\), the disjoint union with a computable tag.
+It computes \(B\), is c.e.\ in \(B\), and is computable in \(F\)
+by \cref{lem:dead}. With oracle \(G\), enumerate \(F\) by searching
+all rows for surviving candidates.
+\end{proof}
+
+\begin{proof}[From condition \ref{it:project} to \ref{it:single}]
+Let
+\[
+ H(i,t)\iff\forall j<t\,D(i,j),\qquad
+ V(i,t)\iff H(i,t)\land\neg D(i,t).
+\]
+To enumerate \(H\), wait for the finitely many deaths in its
+definition. At zero no wait is required. Thus \(V=H\setminus D\)
+is a difference over \(B\). Each of its two components is decidable
+from \(F\). The first surviving candidate is the unique witness
+when one exists. Consequently
+\[
+ \exists j\geq k\, V(i,j)\iff F(i)\land H(i,k).
+\]
+This gives the asserted tail decision even on an empty row.
+Conversely \ref{it:single} gives \ref{it:project} by setting
+\(K=\varnothing\) and \(U=V\), since \(0'\leq_T B\leq_T F\).
+\end{proof}
+
+\begin{example}
+Let \(D(i,t)\) mean \(i=0\) or \(t=0\). Row zero has no witness.
+In row one both 1 and 2 survive, but only 1 satisfies \(V\).
+Hence the tail question at 1 is true and at 2 is false.
+For a boundary case at a higher degree let \(G=B'\) and \(F=B''\),
+where the prime denotes the Turing jump. Each jump is enumerable
+in and computes its base. The theorem gives the single-witness
+form even at the fourth jump.
+\end{example}
+
+\section{Checking an oracle computation}
+
+\begin{proof}[From condition \ref{it:tower} to \ref{it:project}]
+Given \(G\), use a primitive recursive Boolean test \(f(i,l)\)
+on an input \(i\) and a finite list \(l\) of natural numbers such
+that
+\[
+ F(i)\iff\exists k\, f(i,G{\upharpoonright}k)=1.
+\]
+Here \(G{\upharpoonright}k\) lists the first \(k\) characteristic
+bits. Simulate the fixed \(G\)-oracle program accepting \(F\) for at most
+\(|l|\) steps, rejecting any query outside the supplied prefix.
+Every accepting computation takes finitely many steps and asks
+finitely many questions. Increasing the prefix eventually suffices
+for both bounds. The bound may depend on the input and every earlier reply.
+
+Every natural number is allowed as a list code. Decode zero as
+the empty list and \(1+\langle a,r\rangle\) as \(a\) followed by
+the list coded by \(r\). Since \(r\leq\langle a,r\rangle\), decoding
+terminates within the initial code bound by primitive recursion.
+For each proposed list \(l\) of length
+\(k\), require
+\begin{align*}
+ P(i,l)&\iff f(i,l)=1\ \land\
+   \forall j<k\,\bigl(l_j=0\lor(l_j=1\land G(j))\bigr),\\
+ Q(i,l)&\iff\exists j<k\,\bigl(l_j=0\land G(j)\bigr).
+\end{align*}
+Both sets are c.e.\ in \(B\). The first requires a finite
+conjunction of positive answers. The second searches for a
+contradicted zero. The difference \(U=P\setminus Q\) holds exactly
+for accepting correct lists. A value other than 0 or 1 fails \(P\).
+The empty list requires only the finite test. Since \(G\) can
+compare the whole list with its own prefix, \(U\leq_T G\leq_T F\).
+Project over all list codes and take \(K=\varnothing\).
+This proves the last implication of \cref{thm:forms}.
+\end{proof}
+
+\subsection{What remains to be shown}
+
+A single witness gives a potential way to encode disagreement by
+a sequence of pairs of programs. The oracle can tell when no
+further pair should disagree. This numerical fact gives no decision
+procedure for arbitrary contexts with duplication and binding.
+To prove sufficiency one must construct a computable \(X\) and
+reduce the comparison of \emph{all} term pairs back to the proposed
+degree. The use of \(B\leq_T F\) in \cref{lem:dead} also leaves
+degrees below or incomparable with \(B\) outside the equivalence.
+
+\section{Formal verification and reproducibility}
+
+The proof uses Lean 4.36.0 and the pinned first-visit development
+\cite{peng}. The reduction model uses numerical configurations with
+primitive recursive transitions and a query selected from the
+current configuration. The equivalence with enumeration of both
+answers from finite prefixes is checked in
+\lean{OracleMachine}{127}{adaptive\_iff}. The usual identification
+of a tape computation with a finite coded configuration is mathematical.
+The proof uses finite beta reduction throughout.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration at the proof revision\\
+\midrule
+\Cref{thm:lambda} & \lean{TLCA18}{303}{twoEnumerations}\\
+\Cref{def:proj} and its application &
+ \lean{DivergentProjection}{87}{Projects}, \lean{TLCA18}{247}{projectionBound}\\
+\Cref{thm:forms} & \lean{TLCA18}{290}{projectionForms}\\
+\Cref{lem:dead} & \lean{UniqueRows}{49}{rows}\\
+First survivor and tail &
+ \lean{UniqueChoice}{59}{tailIff}, \lean{UniqueChoice}{102}{singleIff}\\
+Prefix test and converse &
+ \lean{UniqueTower}{35}{split}, \lean{UniqueTower}{82}{ofTwoSteps}\\
+Boundary cases &
+ \lean{UniqueControls}{16}{absent}, \lean{UniqueControls}{20}{competing},
+ \lean{UniqueControls}{36}{atFourth}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From a clean checkout with Git, Python 3.11 or later and the pinned
+Lean distribution on the path, use a new output directory and run
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+The check compares exact axiom lists and replays the export with
+Lean and Nanoda. Only propositional extensionality, classical choice
+and quotient soundness are permitted.
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematics, formalization, writing
+and internal review. There has been no external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{sheet}
+M. Dezani-Ciancaglini, P. Severi and F.-J. de Vries.
+\href{https://tlca.di.unito.it/opltlca/problem18.pdf}{Trees for contextual equivalences}.
+TLCA problem 18, item 4, 2014 edition.
+\bibitem{peng}
+X. Peng.
+\href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus}.
+Manuscript and \href{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{formalization}, 12 December 2026.
+\bibitem{split}
+T. A. Slaman and R. A. Shore.
+\href{https://richardashore.github.io/papers/pdf/dsplit5.pdf}{A Discrete Splitting Theorem for the 2-REA Degrees}.
+Section 1, pp.~1--2.
+\bibitem{projection}
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/0768c99da234574e905c08f853c3d6072da85fe6/output/pdf/projection.pdf}{An excluded Turing degree for contextual equality under relative strong activity}.
+Companion manuscript, 13 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1039,7 +1039,7 @@
       "status": "active",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test realization of a single surviving witness using 0″",
+      "next_step": "Test all-pairs realization of relative 2-REA degrees above 0″",
       "depends_on": [
         "C001",
         "C003",
@@ -1058,11 +1058,15 @@
         "notes/2026-12-13-projections.md",
         "results/projection.json",
         "paper/projection.tex",
-        "output/pdf/projection.pdf"
+        "output/pdf/projection.pdf",
+        "results/enumerations.json",
+        "paper/enumerations.tex",
+        "output/pdf/enumerations.pdf"
       ],
       "reviews": [
         "reviews/spectrum.md",
-        "reviews/projection.md"
+        "reviews/projection.md",
+        "reviews/enumerations.md"
       ]
     },
     {
@@ -1071,17 +1075,21 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Determine sufficiency of the projection condition",
+      "next_step": "Test all-pairs realization of relative 2-REA degrees above 0″",
       "depends_on": [
         "A014",
         "C029",
         "C030",
         "C031",
-        "C032"
+        "C032",
+        "C033"
       ],
       "evidence": [
         "research/approaches/A014.md",
-        "notes/2026-12-13-projections.md"
+        "notes/2026-12-13-projections.md",
+        "results/enumerations.json",
+        "paper/enumerations.tex",
+        "output/pdf/enumerations.pdf"
       ],
       "reviews": []
     },
@@ -1238,10 +1246,10 @@
     {
       "id": "A019",
       "title": "Two enumerations above the second jump",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A019.md",
-      "owner": "Codex TLCA-18-unique",
-      "next_step": "Check both implications, review and replay",
+      "owner": "Released",
+      "next_step": "Use the two equivalent forms in C033",
       "depends_on": [
         "C026",
         "C031"
@@ -1251,9 +1259,15 @@
         "verification/UniqueChoice.lean",
         "verification/UniqueTower.lean",
         "verification/UniqueControls.lean",
-        "verification/TLCA18.lean"
+        "verification/TLCA18.lean",
+        "results/enumerations.json",
+        "paper/enumerations.tex",
+        "output/pdf/enumerations.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/enumerations.md"
+      ]
     },
     {
       "id": "C031",
@@ -1312,6 +1326,33 @@
       ],
       "reviews": [
         "reviews/projection.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "Two relative enumerations above the second jump",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "Released",
+      "next_step": "Test realization of every relative 2-REA degree on this cone",
+      "depends_on": [
+        "A019",
+        "C026",
+        "C031"
+      ],
+      "evidence": [
+        "verification/UniqueRows.lean",
+        "verification/UniqueChoice.lean",
+        "verification/UniqueTower.lean",
+        "verification/UniqueControls.lean",
+        "verification/TLCA18.lean",
+        "results/enumerations.json",
+        "paper/enumerations.tex",
+        "output/pdf/enumerations.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/enumerations.md"
       ]
     }
   ]

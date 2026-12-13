@@ -69,3 +69,5 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 ## Numerical condition in the upper interval
 
 [A019](approaches/A019.md) tests whether a disagreement problem computing 0″ meets the projection condition exactly when it can be built by two successive relative enumerations from 0″. Test an equivalent single-witness form, including tail queries. Keep the realization problem and the cases without access to 0″ open.
+
+[C033](claims/C033.md) verifies these two descriptions. For a realization, a useful target is a pair of streams with at most one differing row. Require a decision procedure in the proposed degree for arbitrary pairs and contexts. No conclusion about unrestricted sufficiency follows from the numerical equivalences.

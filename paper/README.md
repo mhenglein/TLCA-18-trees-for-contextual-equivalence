@@ -2,10 +2,11 @@
 
 [Download all articles and build instructions](https://raw.githubusercontent.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/main/output/TLCA-18-sources.zip) · [Publication review](../reviews/journal.md) · [Build evidence](../results/papers.json)
 
-All fourteen articles use A4, 11 pt, Latin Modern and 3 cm margins. Twelve use the [shared style](tlca18.sty). The spectrum and exclusion papers load their packages directly. References are inline. No external figures or bibliography files are required. Xuyang Peng proved the [original five equivalences](../research/claims/C001.md). The papers here cover subsequent questions.
+All articles use A4, 11 pt, Latin Modern and 3 cm margins. The spectrum and exclusion papers load their packages directly. The others use the [shared style](tlca18.sty). References are inline. No external figures or bibliography files are required. Xuyang Peng proved the [original five equivalences](../research/claims/C001.md). The papers here cover subsequent questions.
 
 | Paper | Source | Read | Length | Proof pin |
 | --- | --- | --- | --- | --- |
+| Two relative enumerations for contextual disagreement | [LaTeX](enumerations.tex) | [PDF](../output/pdf/enumerations.pdf) | 4 pages | `6f50807` |
 | An excluded Turing degree for contextual equality under relative strong activity | [LaTeX](projection.tex) | [PDF](../output/pdf/projection.pdf) | 12 pages | `fde7f86` |
 | Sharp bounds and first-jump degrees for relative strong activity | [LaTeX](spectrum.tex) | [PDF](../output/pdf/spectrum.pdf) | 7 pages | `b93c1be` |
 | An intermediate many-one degree for contextual equality | [LaTeX](degrees.tex) | [PDF](../output/pdf/degrees.pdf) | 10 pages | `116bc17` |
@@ -35,6 +36,6 @@ In the repository, run `python3 paper/package.py` to rebuild the [standalone arc
 
 ## Reading the claims
 
-The earlier papers preserve their original proof boundaries. C015 supplies the closed numerical search used by C011 and C012. C016 supplies the closed programs for C013. C018–C019 verify numerical completeness in Lean for indices of parameters. C020–C024 concern comparisons of terms with fixed observations. In the comparison paper Lean proves the two finite-mismatch reductions in Appendix B. The label-reading algorithms of C023 are mathematical arguments. C025 proves a strict many-one gap. C026 verifies the Turing degree of that example in Lean. C027–C028 give the separate strict Turing result, including the oracle and finite-injury proofs. C029–C032 give sharp endpoints, further realizations and an excluded degree. The full spectrum remains open. See the [review package](../docs/academic-review.md).
+The earlier papers preserve their original proof boundaries. C015 supplies the closed numerical search used by C011 and C012. C016 supplies the closed programs for C013. C018–C019 verify numerical completeness in Lean for indices of parameters. C020–C024 concern comparisons of terms with fixed observations. In the comparison paper Lean proves the two finite-mismatch reductions in Appendix B. The label-reading algorithms of C023 are mathematical arguments. C025 proves a strict many-one gap. C026 verifies the Turing degree of that example in Lean. C027–C028 give the separate strict Turing result, including the oracle and finite-injury proofs. C029–C032 give sharp endpoints, further realizations and an excluded degree. C033 identifies the projection restriction above the second jump with the relative 2-REA condition on disagreement. The full spectrum remains open. See the [review package](../docs/academic-review.md).
 
 Update the LaTeX and its matching PDF together. Keep source and PDF links in the [main README](../README.md) and verify them on the public default branch before closing a publication task. The [previous ReportLab generators](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/tree/c8b17cd5ca5b0fb794cccc04802537f3dd3f7958/paper) remain in history. The LaTeX files are the editable sources for all current reading copies.

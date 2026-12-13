@@ -2,29 +2,33 @@
 
 **Can a tree capture each of the five ways to compare pure lambda terms in every context?** Yes. Xuyang Peng proved the five finite cases of [TLCA 18](https://tlca.di.unito.it/opltlca/problem18.pdf). We checked his [paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against the original open terms and capturing contexts.
 
-[Read the comparison paper](output/pdf/trees.pdf) · [LaTeX](paper/trees.tex) · [Lean](verification/Comparison.lean) · [Original scope and limits](research/claims/C001.md) · [Download all 14 LaTeX sources](https://raw.githubusercontent.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/main/output/TLCA-18-sources.zip) · [Build the papers](paper/README.md#build)
+[Read the comparison paper](output/pdf/trees.pdf) · [LaTeX](paper/trees.tex) · [Lean](verification/Comparison.lean) · [Original scope and limits](research/claims/C001.md) · [Download all LaTeX sources](https://raw.githubusercontent.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/main/output/TLCA-18-sources.zip) · [Build the papers](paper/README.md#build)
 
 ## Which Turing degrees can decidable X realize?
 
 **The minimum is 0′ and the maximum is the fourth jump.** Every degree enumerable in and computing 0′ occurs. These include two incomparable degrees strictly between 0′ and 0″. One pair of closed programs per halting question gives the same lower bound for every X, even without decidability.
 
-[Read the spectrum paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](verification/TLCA18.lean#L191) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json)
+[Read the spectrum paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](verification/TLCA18.lean#L192) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json)
 
 **Some degrees strictly between 0″ and 0‴ occur, and others cannot occur.** We construct an omitted degree even for enumerable X. The key restriction is on pairs without a weak head form. On those pairs disagreement is a difference of two sets enumerable in 0″. The full problem can decide that restricted comparison.
 
-[Read the exclusion paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Lean](verification/TLCA18.lean#L246) · [Review](reviews/projection.md) · [Replay](results/projection.json)
+[Read the exclusion paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Lean](verification/TLCA18.lean#L247) · [Review](reviews/projection.md) · [Replay](results/projection.json)
 
-**The full classification remains open.** We do not know whether the new necessary condition suffices. [Exact question and plan](research/questions/Q003.md)
+**Above 0″ the restriction has a precise form.** If equality computes 0″, disagreement is enumerable in some G that computes 0″ and is enumerable in 0″. Equality can decide G. This is the relative 2-REA condition on disagreement.
+
+[Read the two-enumeration paper](output/pdf/enumerations.pdf) · [LaTeX](paper/enumerations.tex) · [Lean](verification/TLCA18.lean#L290) · [Review](reviews/enumerations.md) · [Replay](results/enumerations.json)
+
+**The full classification remains open.** We do not know whether every degree meeting the projection condition occurs. [Exact question and plan](research/questions/Q003.md)
 
 ## Earlier comparison results
 
 **Many-one reductions.** One fixed primitive recursive set X of allowed arguments puts contextual equality strictly between Π₂-complete and Π₃-complete problems on **all finite term pairs**, including open terms. Comparing a closed program against two different constants asks opposite questions. With adaptive queries this example has Turing degree exactly 0″.
 
-[Read the many-one paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L127) · [Reviews](reviews/degrees-publication.md) · [Review package](docs/academic-review.md)
+[Read the many-one paper](output/pdf/degrees.pdf) · [LaTeX](paper/degrees.tex) · [Lean](verification/TLCA18.lean#L128) · [Reviews](reviews/degrees-publication.md) · [Review package](docs/academic-review.md)
 
 **Turing reductions.** Can a decidable X give a strict gap between 0″ and 0‴? **Yes.** Two choices even give incomparable degrees in this interval. For every Σ₃ set S computing 0″, one primitive recursive X gives the full equality problem the Turing degree of S. The full spectrum remains unclassified here.
 
-[Read the Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L169) · [Reviews](reviews/turing.md) · [Clean replay for both papers](results/turing.json)
+[Read the Turing paper](output/pdf/turing.pdf) · [LaTeX](paper/turing.tex) · [Lean](verification/TLCA18.lean#L170) · [Reviews](reviews/turing.md) · [Clean replay for both papers](results/turing.json)
 
 ## Check the result
 

@@ -1,8 +1,12 @@
 # Replay evidence
 
+## Two relative enumerations
+
+[Clean replay](enumerations.json) at [6f50807](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/6f5080795babc2ada959cc9b2db27581b159072f) on 13 December 2026. Run `python3.12 scripts/reproduce.py --formal --output ../TLCA-18-enumerations-check` in a clean checkout. All 29 tests and both the formal and infrastructure checks passed. We matched 289 source hashes against Git. The compact receipt retains 123 proof, toolchain and checker inputs. All 1,489 axiom sets matched, including 44 new declarations. Lean 4.36.0 and Nanoda checked 7,092 declarations. The experiment suite is empty, which accounts for the separate `INFRASTRUCTURE_ONLY` status. See [the review](../reviews/enumerations.md) and [issue 75](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/75).
+
 ## Journal articles and standalone sources
 
-The [journal edition](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/578ec2b6fbe0ce62a2e3a765b3a1365c667adfe3) has fourteen articles. From a clean clone, `python3.12 paper/package.py` reproduced the [standalone ZIP](../output/TLCA-18-sources.zip). From the unpacked folder alone, `python3.12 paper/build_tex.py --cached` rebuilt all 94 pages sequentially with Tectonic 0.17.0. Every PDF matched its committed copy byte for byte. The [receipt](papers.json) includes both the TeX and PDF hashes and the archive digest. The [review](../reviews/journal.md) records page and link checks, manuscript comparisons and corrections. All 119 inputs of the preceding proof audit matched. See [issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) for the integrated SHA and public readback.
+The [journal edition](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/578ec2b6fbe0ce62a2e3a765b3a1365c667adfe3) has fourteen articles. From a clean clone, `python3.12 paper/package.py` reproduced the [fourteen-paper ZIP](https://raw.githubusercontent.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/0768c99da234574e905c08f853c3d6072da85fe6/output/TLCA-18-sources.zip). From the unpacked folder alone, `python3.12 paper/build_tex.py --cached` rebuilt all 94 pages sequentially with Tectonic 0.17.0. Every PDF matched its committed copy byte for byte. The [receipt](papers.json) includes both the TeX and PDF hashes and the archive digest. The [review](../reviews/journal.md) records page and link checks, manuscript comparisons and corrections. All 119 inputs of the preceding proof audit matched. See [issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) for the integrated SHA and public readback.
 
 ## An excluded Turing degree
 
