@@ -1,0 +1,249 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{An intermediate degree for contextual equality}{4}{An intermediate degree}
+\newcommand{\prooflink}[3]{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/f76d619e0583db4dccf7ebcde15e29e01c1a7c3f/verification/#1.lean\#L#2}{#3}}
+\newcommand{\red}{\mathrel{\rightarrow_\beta^*}}
+\newcommand{\Rt}{\mathop{\rm Root}}
+\newcommand{\mx}{\mathbin{<_{\rm m}}}
+\newcommand{\sa}{A_X}
+\begin{document}
+\noteBody{11.55}{16.1}{7}
+
+\notePage{Result}{An intermediate degree for\\contextual equality}
+
+\highlight{\rmfamily}{12.3}{16.9}{ink}{%
+A decidable choice of allowed arguments can make comparison strictly harder than a
+\(\Pi_2\)-complete problem and strictly easier than a \(\Pi_3\)-complete one.
+The key is to count changes of answer along a finite proof, in each context separately.}
+
+\heading{Theorem\sep One fixed parameter, all pairs}
+
+Write \(E_X\) for relative strong-activity agreement. There are primitive recursive sets
+\(Y,X\) of finite pure lambda terms with
+\[
+             E_Y \ \mx\ E_X \ \mx\ E_{\emptyset}.
+\]
+The endpoints are \(\Pi_2\)-complete and \(\Pi_3\)-complete respectively. Both \(E_X\)
+and its complement lie in \(\Pi_3\). Here \(A\mx B\) means a total computable map
+\(f\) satisfies \(n\in A\) if and only if \(f(n)\in B\), with no such map back.
+We use the arithmetical hierarchy, with alternating number quantifiers over a computable
+matrix, starting universally for \(\Pi_n\).
+
+\heading{What the observer sees}
+
+Write \(P\red Q\) for zero or more finite beta steps anywhere. A term \(R\) is
+root-active if every reduct can reach a redex at its root. Equivalently, it has no top
+form reachable by reduction. Top forms are variables, abstractions and applications
+\(U V\) where \(U\) can never expose an abstraction.
+Set \(\sa(P)\) true if \(P\red R\,A_1\cdots A_j\) for a root-active \(R\)
+and \(A_i\in X\), allowing \(j=0\). Then \(P\,E_X\,Q\) means that
+\(\sa(C[P])\) and \(\sa(C[Q])\) agree for every one-hole context. Inputs may be open.
+Plugging can capture names. Beta substitution avoids capture. We code pairs of
+terms up to bound renaming by natural numbers. The grammar for contexts allows
+a hole, binding over a context, and application with the context on either side.
+We use finite reachability throughout. No closure property of \(X\) is assumed.
+
+Xuyang Peng's first-visit trees solve the five finite representation problems of TLCA 18.
+His fourth equality is exactly \(E_X\). We study its complexity as \(X\) varies.
+We use the earlier endpoint proofs in this project and construct the middle parameter below.
+
+\heading{Example\sep Two comparisons ask opposite questions}
+
+Let \(I=\lambda x.x\), \(\Omega=(\lambda x.xx)(\lambda x.xx)\).
+For a fixed \(\Pi_2\)-complete set \(S\), we build closed terms \(M_n\) such that
+\[
+        M_n\,E_X\,\Omega \ \Longleftrightarrow\ n\in S,\qquad
+        M_n\,E_X\,(\Omega I) \ \Longleftrightarrow\ n\notin S.
+\]
+The empty context already distinguishes the two constants. Every reduct of
+\(\Omega\) is the same root redex. Every reduct of \(\Omega I\) is \(\Omega I\)
+itself, a top form with a permanent argument \(I\) excluded by our \(X\).
+The main issue is to control comparison on all other pairs.
+
+\vfill
+\sources{\source{https://tlca.di.unito.it/opltlca/problem18.pdf}{Problem 18, item 4}\sep
+\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Peng, Theorem 1.1}\sep
+\prooflink{SpectrumResult}{43}{Lower endpoint}\sep \prooflink{BerHard}{45}{Upper endpoint}\\
+\source{https://www.cs.le.ac.uk/people/fdv1/fdv1/Distribution/csl05.pdf\#page=6}{Severi and de Vries, Def. 5(8)}\sep
+\prooflink{TLCA18}{118}{Ordinary beta and Peng's trees}\sep
+\prooflink{TLCA18}{127}{Main theorem in Lean}\sep \prooflink{DegreeResult}{63}{Two comparisons}}
+
+\notePage{Construction}{What a finite path certifies}
+
+\heading{A sequence of closed terms}
+
+Take \(S(n)\) of the form \(\forall j\,\exists k\,F(n,j,k)\) with \(F\) primitive
+recursive. A computable matrix can be put in this form by including a computation
+certificate with \(k\). Start at \(j=0\). At stage \(t\), emit a pulse and increment
+\(j\) if some \(k\le t\) works for the current row. Otherwise keep \(j\).
+There are infinitely many pulses exactly for \(n\in S\). A missing row blocks all later rows.
+
+We recall the finite program from the endpoint proof. With \(n\) fixed, use a closed
+Church-boolean program for the pulse at \(t\), written \(B_t\), and run
+\(M_n=P_0 I\). Self-application implements weak-head rounds with
+a root contraction in \(P_t\) before the choice.
+\[
+     P_t \red B_t\,(\lambda z.P_{t+1} I)\,P_{t+1}.
+\]
+Explicitly, with successor \(s\) and pulse program \(B\), take
+\(D=\lambda r t.B\,t\,(\lambda z.r\,r\,(s\,t)\,I)\,(r\,r\,(s\,t))\)
+and \(P_t=D\,D\,(s^t\overline{0})\). The unused \(z\) is fresh. The Lean term
+also passes a dummy row index. All program syntax depends primitive recursively on \(n\).
+
+A true pulse selects the first branch, so \(P_t I\) reaches
+\((\lambda z.P_{t+1}I)I\) and contracts at its root. A false pulse selects
+\(P_{t+1}\) and leaves the argument \(I\) pending. Both rounds reach
+\(P_{t+1}I\). Infinitely many pulses therefore give root activity. Indeed, weak-head factorization would expose any
+reachable top form along this deterministic run, after which a root redex is impossible.
+After a last pulse, or with none, the remaining \(P_t\) itself contracts at its root
+in every round. Thus \(M_n\red R I\) with \(R\) root-active, a top form. In both cases
+\(M_n\) never reaches an abstraction, by confluence. Let
+\(U_0=\Omega,\ U_1=\Omega I,\ U_{n+2}=M_n\). Call these terms marks.
+
+\heading{A decidable test for finite paths}
+
+Join terms by a path of beta reductions in either direction and replacements of one
+mark by another anywhere in the syntax. Allow the empty path. Connectivity \(D_0\)
+is a congruence. Every edge has a finite certificate, either a bounded reduction
+or the two indices and the surrounding syntax. For reductions, iterate the
+finite list of parallel beta successors a specified number of times. Its union
+over all stages is ordinary beta reachability. For replacements, rebuild each
+term from its closed mark and a list of constructors. Check the endpoints and
+all consecutive joins. These are primitive recursive operations on finite codes.
+
+Let \(H=\lambda r z.r\,r\) and \(K_t=\lambda^t.(H H)\) with vacuous binders.
+The only possible contraction advances the clock by one. Define \(X\) to contain
+exactly the terms \(v_i\,v_j\,K_t\,P\,Q\) with variable tags and a valid path
+certificate from \(P\) to \(Q\) of code at most \(t\). No member is closed.
+
+\vfill
+\sources{\prooflink{DegreeResult}{20}{Machines}\sep \prooflink{BerRun}{18}{Recurring contractions}\sep
+\prooflink{RealPR}{135}{Boolean programs}\sep \prooflink{DegreePath}{31}{Paths}\sep
+\prooflink{DegreePath}{122}{Verifier}\sep \prooflink{DegreeFrame}{40}{Parameter}}
+
+\notePage{Replacement lemma}{When can one edge change the answer?}
+
+Write \(W(P)\) for reachability of \(X\). A frame \(v_i\,v_j\,K_t\,P\,Q\)
+satisfies \(W\) exactly when \(P\,D_0\,Q\). Reducing its payloads preserves connectivity,
+and the clock can reach any larger code. Every reduct of a member can therefore return
+to \(X\). By confluence \(W\) is invariant under beta. So is \(\sa\).
+Indeed, after a successful reduct, further reduction preserves its root-active head
+and the arguments can each return to \(X\). Join any competing reduction to this one.
+
+Now \(\sa(\Omega P)\) holds exactly when \(W(P)\) holds, since \(\Omega\) only
+reduces to itself. Use the context \(\Omega(v_0\,v_0\,K_0\,P\,[\,])\).
+It succeeds on \(P\). Thus \(P\,E_X\,Q\) implies \(P\,D_0\,Q\).
+For closed terms \(\sa\) is just root activity, since every outer argument of a
+closed reduct is closed.
+
+\heading{Tracking a single replacement}
+
+Fix marks \(U,V\). Link identical variables, link under abstraction and application,
+and link any reduct of \(U\) to any reduct of \(V\). This covers a replacement after
+plugging in any capturing context. A beta step on either side can be matched by zero
+or more steps on the other. Inside a mark let the other side stand still. Elsewhere,
+an abstraction in function position must match an abstraction, since neither mark
+can expose one. Substitution preserves links by structural induction. Marked reducts
+are closed, so renaming leaves them fixed and copying preserves every link.
+Linked terms are connected and reach an abstraction together.
+
+If one linked term belongs to \(X\), the other can reach \(X\). In the frame,
+the variable spine and the clock cannot be marked. Outside the two payloads
+every subterm admits a weak head form, whereas a closed marked reduct admits none.
+The payloads are linked,
+hence connected to their counterparts. Use the frame test.
+
+\heading{Exposure lemma}
+
+Say \(p\) exposes \(U\) if \(p\red u\,A_1\cdots A_j\) with \(U\red u\)
+and all \(A_i\in X\). Then \(\sa(p)\) equals \(\Rt(U)\). Indeed, if \(u\) can never become
+an abstraction and \(A\in X\), then \(\sa(uA)\) is equivalent to \(\sa(u)\).
+The outer application persists in every reduct. It cannot itself be root-active,
+so a successful reduct must already have a successful function. Conversely
+append \(A\) to any successful reduct of \(u\). Iterate and use beta invariance.
+
+For linked \(p,q\), the answers differ exactly
+when they expose \(U,V\) respectively and the two root bits differ.
+
+For necessity reduce the successful side to a witness and match its steps.
+Strip the passing arguments one by one. Unless the whole term is marked, the
+other side has a matching application and its argument can reach \(X\).
+Its function must still fail. At a marked pair we have both exposures. If we
+reach a root-active term first, the failing side can reach a top form. Match this
+reduction. A structural link would reflect that top form, since reaching an
+abstraction is preserved. Hence the pair is marked. Restore the stripped
+arguments, reducing them to hits. This proves necessity and the first assertion
+gives sufficiency. In particular two marks agree in every context exactly when
+their root bits agree, proving the example on page 1.
+
+\vfill
+\sources{\prooflink{DegreeFrame}{64}{Frame test}\sep \prooflink{DegreeLink}{90}{Simulation}\sep
+\prooflink{DegreeExposure}{86}{Exposure lemma}\sep \prooflink{DegreeExposure}{103}{Mark equality}}
+
+\notePage{Strictness}{A uniform bound over all contexts}
+
+Fix any valid path from \(P\) to \(Q\) and plug each vertex into the same context \(C\).
+The parity of the number of edges where the answer changes is precisely the
+disagreement bit of the endpoints. For example, the path from \(\Omega\)
+through \(\Omega I\) back to \(\Omega\) changes twice in the empty context and
+zero times in \((\lambda z.I)[\,]\). Both give even parity. The count is over edges,
+even when a context duplicates an input.
+
+\heading{Two finite bounds}
+
+Beta edges contribute zero. On a replacement edge use the exposure lemma.
+Exposure is computably enumerable. Search certificates up to \(s\) for both
+exposures. For each mark write its root bit as \(\forall a\,\exists b\,R(a,b)\),
+where \(a\) tests a finite reduction and \(b\) witnesses a further root redex.
+An invalid challenge passes automatically. Test just \(a\le k,\ b\le s\).
+Let \(p(C,k,s)\) be the resulting parity on this path.
+
+For every sufficiently large \(k\), in every context \(C\), the parity is correct
+for all sufficiently large \(s\). For each false root bit include one failing
+challenge in \(k\). There are finitely many marks on the path, independent of \(C\).
+For fixed \(k,C\), choose \(s\) large enough for all positive bounded root tests
+and all true exposures. A later stage cannot change the result. In symbols,
+writing \(\delta(C)\) for actual disagreement, the order is
+\[
+  \exists K\ \forall k\ge K\ \forall C\ \exists s_0\ \forall s\ge s_0
+         \quad p(C,k,s)=\delta(C).
+\]
+
+Agreement requires a path and, for every valid path, every \(C\) and every \(h\),
+\[
+       \exists k\ge h\ \exists t\ \forall s\ge t\quad p(C,k,s)=0.
+\]
+Disagreement requires, for every valid path and every \(h\),
+\[
+       \exists C\ \exists k\ge h\ \exists t\ \forall s\ge t\quad p(C,k,s)=1.
+\]
+With no path this is vacuous. Both tests are \(\Pi_3\).
+Put the positive path witness into the existential block. For the converse in
+either test take \(h\) at the uniform threshold. This is why the context must
+not affect that threshold.
+
+\heading{Why both inequalities are strict}
+
+For a set \(A\) let \(d(A)\) contain \(e\) if every output of program \(e\) on
+input \(e\) lies in \(A\). This preserves \(\Pi_2\) and \(\Pi_3\) by adding
+the output and its finite run certificate to the first universal block.
+No total computable map reduces \(d(A)\) to the complement of \(A\).
+For such a map \(f\) with program index \(e\), totality and determinism give
+\(e\in d(A)\) iff \(f(e)\in A\), contradicting the reduction.
+
+If \(E_X\) reduced to \(S\), page 1 would give \(\overline S\le_{\rm m} S\),
+hence \(S\le_{\rm m}\overline S\), contradicting \(d(S)\le_{\rm m} S\).
+If \(E_X\) were \(\Pi_3\)-hard, \(d(\overline{E_X})\) would reduce to \(E_X\),
+also impossible. The forward reductions follow from the first comparison on
+page 1 and the \(\Pi_3\) upper bound, by completeness of \(S\) and the endpoints.
+
+Both polarities in \(\Pi_3\) put \(E_X\) in \(\Delta_3\). By Post's theorem and
+\(\Pi_2\)-hardness its Turing degree is \(0''\), the lower endpoint's degree.
+This oracle interpretation is outside Lean.
+
+\vfill
+\sources{\prooflink{DegreeParity}{52}{Path limit}\sep \prooflink{DegreeUpper}{48}{Both matrices}\sep
+\prooflink{DegreeStrict}{27}{Diagonal}\sep \prooflink{DegreeStrict}{84}{Strictness}\sep
+\source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Marks, Thm. 16.7}}
+\end{document}
