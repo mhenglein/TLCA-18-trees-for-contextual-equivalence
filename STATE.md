@@ -24,4 +24,4 @@ Codex TLCA-18-classification, base 01eb1d5, releases the paths for issues 11–1
 
 ## Active follow-up
 
-Codex TLCA-18-boundaries owns [A005](research/approaches/A005.md) from cd4c546. Issues 15–20. Goal active. Classify finite recognition first and verify the clock construction. Keep each unresolved question distinct from [C007](research/claims/C007.md).
+Codex TLCA-18-boundaries owns [A005](research/approaches/A005.md) from cd4c546. Issues 15–20. Goal active. [C010](research/claims/C010.md) excludes finite state recognition and gives one comparison. [C011](research/claims/C011.md) puts recovery between Π₂-hard and Π₃. Local Lean checks passed. Independent review and replay pending. Keep each unresolved question distinct from [C007](research/claims/C007.md).

@@ -258,7 +258,7 @@
       "status": "active",
       "path": "research/approaches/A005.md",
       "owner": "Codex TLCA-18-boundaries",
-      "next_step": "Prove the recognition boundary and effective complexity bounds",
+      "next_step": "Check the complexity gap, literal edits and other theories",
       "depends_on": [
         "C007"
       ],
@@ -270,30 +270,33 @@
     {
       "id": "C010",
       "title": "The recognition boundary",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C010.md",
       "owner": "Codex TLCA-18-boundaries",
-      "next_step": "Prove compositional injectivity and one-comparison recovery",
+      "next_step": "Independent review and clean replay",
       "depends_on": [
         "A005"
       ],
       "evidence": [
-        "research/approaches/A005.md"
+        "verification/Recognition.lean",
+        "verification/axioms.json"
       ],
       "reviews": []
     },
     {
       "id": "C011",
       "title": "Computational complexity of recovery",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C011.md",
       "owner": "Codex TLCA-18-boundaries",
-      "next_step": "Bound index complexity using a clock and reduction witnesses",
+      "next_step": "Match the bounds for recovery, including separation",
       "depends_on": [
         "A005"
       ],
       "evidence": [
-        "research/approaches/A005.md"
+        "verification/Complexity.lean",
+        "verification/Upper.lean",
+        "verification/axioms.json"
       ],
       "reviews": []
     },

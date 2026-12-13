@@ -4,6 +4,9 @@ import Finite
 import Classification
 import ConsequencesX
 import Labels
+import Recognition
+import Complexity
+import Upper
 
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
