@@ -1,7 +1,7 @@
 % Compile with Tectonic or XeLaTeX. See paper/README.md.
 \documentclass{article}
 \usepackage{tlca18}
-\note{Intermediate Turing degrees for contextual equality}{6}{Intermediate Turing degrees}
+\note{Intermediate Turing degrees for contextual equality}{7}{Intermediate Turing degrees}
 \newcommand{\prooflink}[3]{\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/116bc17949ffc895ae24ddb4af6066558fa00b0b/verification/#1.lean\#L#2}{#3}}
 \newcommand{\red}{\mathrel{\rightarrow_\beta^*}}
 \newcommand{\sa}{A_X}
@@ -193,15 +193,11 @@ The application persists and cannot itself be root-active. Strip it from any
 witness or append it to one, then iterate and use beta invariance.
 
 For linked \(p,q\) the answers differ exactly when they expose \(U,V\)
-respectively and the mark bits differ. For necessity match a reduction to
-success and induct on its number of arguments. A marked link already exposes
-both. Otherwise strip the last application. Its argument has a mate reaching
-\(X\), so the opposite function must fail. Apply induction and restore the
-arguments, reducing to hits. At length zero the failing side can reach top.
-Match this reduction. A structural link would reflect the top form by lambda
-exposure, impossible on the root-active side. Thus the final link is marked.
-Reverse the orientation for the other direction. The exposure identity gives
-sufficiency.
+respectively and the mark bits differ. For necessity, match the reduction to success and strip passing arguments
+until a marked pair is found. If none has appeared by the root-active head,
+reduce its failing mate to top. Only a marked link can account for the
+difference. Restore the stripped arguments. Page 7 proves this induction
+in detail. The exposure identity gives sufficiency.
 
 \vfill
 \sources{\prooflink{DegreePath}{31}{Paths}\sep \prooflink{Complexity}{24}{Clock}\sep \prooflink{MarkFrame}{41}{Frames}\sep
@@ -402,4 +398,67 @@ The \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalenc
 \prooflink{OracleMachine}{170}{Halting}\sep \prooflink{OracleMachine}{186}{Empty oracle}\sep
 \prooflink{OracleJump}{50}{Jump strictness}\sep \prooflink{DegreeLink}{55}{Substitution}\sep
 \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence}{Reproduce}}
+\noteBody{11.1}{15.3}{5.7}
+\notePage{Appendix}{The change test under capture and copying}
+
+Fix \(U=U_i,V=U_j\). Write \(L=L_{ij}\) for the least relation with
+the three structural rules of page 3 and the axiom \(u\,L\,v\) whenever
+\(U\red u\) and \(V\red v\). Identical terms are related by structure
+alone. Reversal exchanges indices. Write \(D\) for connectivity and
+\(H_i(p)\) for exposure of \(U_i\) at \(p\). We prove that if \(p\,L\,q\) then
+\[
+ [\sa(p)\ne\sa(q)]\quad\Longleftrightarrow\quad
+ H_i(p)\land H_j(q)\land[\sa(U_i)\ne\sa(U_j)] .
+\]
+
+\heading{What survives a reduction}
+
+Induct on the link derivation. In the mark case \(u\,D\,v\) via
+\(u\leftarrow^* U\), then \(U\) to \(V\), then \(V\red v\), using one replacement. The remaining rules lift
+paths under constructors. Thus every link implies connectivity. The renaming
+and substitution proof on page 6 uses no constraint on free indices. A raw
+replacement in one position gives a link by the constructors. A further
+capturing context preserves the link by using the same renaming on both sides
+of the hole, with identity links elsewhere.
+
+To match a beta step in a structural link, descend through the matched
+constructors until either a marked pair is reached or the redex is at the
+root. In the former case the new left term is still a reduct of \(U\).
+In the latter case the left operator is an abstraction. It cannot be marked,
+so the right operator is an abstraction with related body. Contract both roots
+and invoke related substitution. Iteration gives a matching reduction to
+linked terms. In particular an exposed abstraction must be matched by one.
+
+A reduct of a mark is closed and cannot become an abstraction. It also cannot
+reach a variable-headed weak head form, since the head variable would be free.
+Thus when a literal hit is linked, every link in the fixed syntax of \(I\)
+or of the frame down to the two payload positions is structural. The clock body
+\(H H\) itself reaches a lambda. This fixes the tags and clock and links the
+two pairs of payloads. A connected pair remains connected after moving either
+endpoint along a link. By advancing the clock the other side reaches a hit.
+
+\heading{Induction on a successful witness}
+
+Suppose the left answer is positive and the right negative. Reduce the left to
+a witness \(r\,a_1\cdots a_m\), matching on the right. The new right term still
+fails. Exposures pull back along reduction. It suffices to exhibit exposures for
+this last linked pair. If the link is marked, use empty lists on both sides.
+
+For \(m>0\) a structural link gives \(p_0\,a_m\) and \(q_0\,b\) with
+\(p_0\,L\,q_0\). Since \(b\) reaches a hit, success of \(q_0\) would give
+success of \(q_0\,b\) by independent reductions. Thus \(q_0\) fails.
+Induct at \(m-1\) and append \(a_m\) and a hit reached by \(b\) respectively.
+
+For \(m=0\) the left term is root-active. The right cannot be root-active, so
+reduce it to top and match back. Its linked mate is still root-active. A
+structural link would transfer top, since an operator reaching a lambda on
+one side forces the same on the other. Hence the link is marked. This proves
+both exposures. Interchange sides for the other orientation. Finally each
+exposure equates the answer to its mark bit by page 3, giving both implications.
+
+\vfill
+\sources{\prooflink{DegreeLink}{70}{Filling}\sep \prooflink{DegreeLink}{121}{Simulation}\sep
+\prooflink{DegreeLink}{149}{Clock rigidity}\sep \prooflink{MarkFrame}{65}{Transport}\sep
+\prooflink{MarkExposure}{61}{Root case}\sep \prooflink{MarkExposure}{75}{Induction}\sep
+\prooflink{MarkExposure}{101}{Exact test}}
 \end{document}
