@@ -16,6 +16,7 @@ import UnboundedSearch
 import Obstructions
 import Basis
 import Effective
+import IndexTheorem
 
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
@@ -84,5 +85,20 @@ theorem recovery (X : T → Prop) :
       Classification.Returns X ∧ Classification.Separates X := by
   simp only [compare,← reduction]
   exact Classification.classify X
+
+/-- A natural number is a yes instance exactly when its program always
+returns a bit and the fourth observation recovers ordinary beta conversion
+on all finite terms in the original capturing contexts. -/
+theorem index_complete :
+    Index.Complete₃ (fun e => (∀ x, Index.Run e x 0 ∨ Index.Run e x 1) ∧
+      ∀ M N, agrees (Active (fun p => Index.Run e (Index.serial p) 1)) M N ↔
+        ∃ t, Steps Beta M t ∧ Steps Beta N t) := by
+  have h (e : Nat) : Index.RecoversAt e =
+      ((∀ x, Index.Run e x 0 ∨ Index.Run e x 1) ∧
+       ∀ M N, agrees (Active (fun p => Index.Run e (Index.serial p) 1)) M N ↔
+         ∃ t, Steps Beta M t ∧ Steps Beta N t) := by
+    rw [recovery]
+    exact congrArg (And (Index.BooleanIndex e)) (propext (Classification.classify _))
+  exact congrArg Index.Complete₃ (funext h) ▸ Index.recovery_complete
 
 end TLCA18
