@@ -85,7 +85,7 @@ pulses. Thus \(j\) pulses infinitely often precisely when every row passes.
 
 Use a primitive recursive pairing with projections bounded by its argument and
 \(\langle0,0\rangle=0\). At \(n=\langle j,s\rangle\) put \(d_n=j+1\) on a
-pulse and \(d_n=n+1\) otherwise. Then \(d_0=1\). A depth recurs infinitely
+pulse and \(d_n=n+1\) otherwise. Then \(d_0=1\). Some depth recurs infinitely
 often exactly when \(S(e)\) holds, since a default contributes to a given value
 at most once.
 
@@ -291,8 +291,8 @@ is computable in \(B\). No freshness test is required.
 \heading{Why the strategy works}
 
 Inductively there are only finitely many higher actions for each \(p\). After
-they stop, \(p\) can act at most once by test 1. If an action survives all
-later injuries, all later actions have lower priority, so they add only values
+they stop, \(p\) can act at most once by test 1. If an action suffers no
+later injury, all later actions have lower priority, so they add only values
 greater than \(s\) by test 2. The action itself changes only \(L\). The prefix
 of length \(k\le s\) used in test 3 is therefore correct forever, since pair
 projections do not increase indices. Thus \(x\) is accepted and belongs to
@@ -377,7 +377,9 @@ Including \(I\) lets this paper use relative activity bits instead.
 A. A. Muchnik, Dokl. Akad. Nauk SSSR 108 (1956), 194--197, and
 R. M. Friedberg, \source{https://doi.org/10.1073/pnas.43.2.236}{PNAS 43 (1957), 236--238}.
 See A. Marks, \source{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=88}{Computability theory} (2024),
-Theorems 16.7 and 24.1. The finite arguments here are checked in Lean 4.36.0.
+Theorems 16.7 and 24.1. A. Aslyan's
+\source{https://github.com/aaslyan/friedberg-muchnik-lean/blob/d5b34637724cdcb55c7fc20be4c89ac60fec4954/FriedbergMuchnik/Main.lean\#L30}{earlier Lean formalization}
+(2026) proves unrelativized incomparability. Our Lean 4.36.0 proof takes an arbitrary base oracle.
 The \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/main/sources/README.md}{source notes} distinguish earlier work and external identifications.
 
 \vfill
