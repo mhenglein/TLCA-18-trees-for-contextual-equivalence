@@ -58,6 +58,11 @@
       "commit": "66518fdc3e959c4886f5a906cfdbf42698409964",
       "papers": "spectrum",
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "6e4e819a49e8cc0e94c54c197ed30ad6ddc76a82",
+      "papers": "projection",
+      "byte_comparison": "PASS"
     }
   ],
   "shared": {
@@ -171,6 +176,18 @@
       "sha256": {
         "paper/spectrum.tex": "70b77c2b1ac71d7058d078d6c566dab8d5970f69f08a63e080c000049d2cd04d",
         "output/pdf/spectrum.pdf": "34e3392ac8c22861be13e078d565c5354239314440d8cf25438cad0204f7ab79"
+      }
+    },
+    "projection": {
+      "pages": 11,
+      "links": 30,
+      "distinct_urls": 30,
+      "fonts": [
+        "Latin Modern"
+      ],
+      "sha256": {
+        "paper/projection.tex": "297fd4af3ba24ebb28e1b5a5177ccd947b50f3500ccccbec84df4089cfe67fe7",
+        "output/pdf/projection.pdf": "1f6506d08aef8ebd36e13059352c3c206830e9e898d7b22ff94d42d244a9f623"
       }
     }
   }

@@ -1039,7 +1039,7 @@
       "status": "active",
       "path": "research/approaches/A014.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test restrictions to terms with no weak head form",
+      "next_step": "Test realization of a single surviving witness using 0″",
       "depends_on": [
         "C001",
         "C003",
@@ -1054,10 +1054,15 @@
         "results/spectrum.json",
         "paper/spectrum.tex",
         "output/pdf/spectrum.pdf",
-        "results/papers.json"
+        "results/papers.json",
+        "notes/2026-12-13-projections.md",
+        "results/projection.json",
+        "paper/projection.tex",
+        "output/pdf/projection.pdf"
       ],
       "reviews": [
-        "reviews/spectrum.md"
+        "reviews/spectrum.md",
+        "reviews/projection.md"
       ]
     },
     {
@@ -1066,14 +1071,17 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "Codex TLCA-18-degrees-all",
-      "next_step": "Test sufficiency or find a stricter necessary condition",
+      "next_step": "Determine sufficiency of the projection condition",
       "depends_on": [
         "A014",
         "C029",
-        "C030"
+        "C030",
+        "C031",
+        "C032"
       ],
       "evidence": [
-        "research/approaches/A014.md"
+        "research/approaches/A014.md",
+        "notes/2026-12-13-projections.md"
       ],
       "reviews": []
     },
@@ -1160,10 +1168,10 @@
     {
       "id": "A016",
       "title": "Pairs without weak head forms",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A016.md",
-      "owner": "Codex TLCA-18-dark",
-      "next_step": "Test whether disagreement here is a difference of two sets enumerable in the second jump",
+      "owner": "Released",
+      "next_step": "See C031",
       "depends_on": [
         "A014",
         "C001",
@@ -1172,26 +1180,99 @@
         "C029"
       ],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "notes/2026-12-13-projections.md",
+        "results/projection.json",
+        "paper/projection.tex",
+        "output/pdf/projection.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/projection.md"
+      ]
     },
     {
       "id": "A017",
       "title": "An excluded intermediate degree",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A017.md",
-      "owner": "Codex TLCA-18-exclusion",
-      "next_step": "Test the projection condition on a relative generic",
+      "owner": "Released",
+      "next_step": "See C032",
       "depends_on": [
         "A016",
         "C026",
         "C029"
       ],
       "evidence": [
-        "research/PLAN.md"
+        "research/PLAN.md",
+        "notes/2026-12-13-projections.md",
+        "results/projection.json",
+        "paper/projection.tex",
+        "output/pdf/projection.pdf",
+        "results/papers.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/projection.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "Projecting disagreement on divergent pairs",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "Released",
+      "next_step": "Use the condition to test degrees in Q003",
+      "depends_on": [
+        "A016",
+        "C001",
+        "C022",
+        "C026",
+        "C029"
+      ],
+      "evidence": [
+        "verification/DivergentClosure.lean",
+        "verification/DivergentCodes.lean",
+        "verification/DivergentCost.lean",
+        "verification/DivergentEnumeration.lean",
+        "verification/DivergentEquality.lean",
+        "verification/DivergentFloor.lean",
+        "verification/DivergentProjection.lean",
+        "verification/DivergentTests.lean",
+        "verification/TLCA18.lean",
+        "results/projection.json",
+        "paper/projection.tex",
+        "output/pdf/projection.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/projection.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "An omitted degree between the second and third jumps",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "Released",
+      "next_step": "Distinguish the omitted degree from the realizations of C028",
+      "depends_on": [
+        "A017",
+        "C026",
+        "C031"
+      ],
+      "evidence": [
+        "verification/GenericCover.lean",
+        "verification/GenericDecision.lean",
+        "verification/GenericWords.lean",
+        "verification/TLCA18.lean",
+        "results/projection.json",
+        "paper/projection.tex",
+        "output/pdf/projection.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/projection.md"
+      ]
     }
   ]
 }

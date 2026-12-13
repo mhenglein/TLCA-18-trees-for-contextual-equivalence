@@ -1,9 +1,10 @@
 # Editable papers
 
-Each document is a complete LaTeX source with inline references and links to the exact proofs used. The spectrum article uses standard LaTeX with Latin Modern. The earlier papers use the [shared style](tlca18.sty). These papers use no external figures or bibliography files. Xuyang Peng proved the [original five equivalences](../research/claims/C001.md). The papers here cover subsequent questions.
+Each document is a complete LaTeX source with inline references and links to the exact proofs used. Each of the spectrum and projection articles uses standard LaTeX with Latin Modern. The earlier papers use the [shared style](tlca18.sty). These papers use no external figures or bibliography files. Xuyang Peng proved the [original five equivalences](../research/claims/C001.md). The papers here cover subsequent questions.
 
 | Paper | Source | Read | Length | Proof pin |
 | --- | --- | --- | --- | --- |
+| An excluded Turing degree for contextual equality under relative strong activity | [LaTeX](projection.tex) | [PDF](../output/pdf/projection.pdf) | 11 pages | `fde7f86` |
 | Sharp bounds and first-jump degrees for relative strong activity | [LaTeX](spectrum.tex) | [PDF](../output/pdf/spectrum.pdf) | 7 pages | `b93c1be` |
 | An intermediate many-one degree for contextual equality | [LaTeX](degrees.tex) | [PDF](../output/pdf/degrees.pdf) | 4 pages, 4 appendices and references | `116bc17` |
 | Intermediate Turing degrees for contextual equality | [LaTeX](turing.tex) | [PDF](../output/pdf/turing.pdf) | 6 pages and appendix | `116bc17` |
@@ -28,7 +29,7 @@ python3 paper/build_tex.py
 
 The [builder](build_tex.py) processes one file at a time. It checks for pages, overfull boxes, missing characters, undefined citations and unresolved references before replacing a PDF. It uses a fixed build date and a two-minute timeout per paper. To build only the comparison paper use `python3 paper/build_tex.py trees`. With the Tectonic packages already cached, add `--cached` to avoid network access. Alternatively, run `tectonic --outdir ../output/pdf trees.tex` from this folder.
 
-For just the spectrum paper, run `python3 paper/build_tex.py spectrum`. It needs no system fonts. The older papers use standard macOS fonts. Other systems can use the same fonts if installed. Latin Modern is the fallback. Line breaks and file hashes may vary with the fonts and engine. The [Lean check](../README.md#check-the-result) is independent of the PDF tools.
+For the two latest papers, run `python3 paper/build_tex.py spectrum projection`. They need no system fonts. The older papers use standard macOS fonts. Other systems can use the same fonts if installed. Latin Modern is the fallback. Line breaks and file hashes may vary with the fonts and engine. The [Lean check](../README.md#check-the-result) is independent of the PDF tools.
 
 ## Reading the claims
 

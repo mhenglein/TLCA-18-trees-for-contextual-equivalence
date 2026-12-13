@@ -2,11 +2,15 @@
 
 ## Active on 13 December 2026
 
+[C031](research/claims/C031.md) gives a necessary condition by projecting disagreement on pairs without a weak head reduct. [C032](research/claims/C032.md) excludes one degree strictly between 0″ and 0‴ even for c.e. parameters. Thus the two outer bounds do not suffice. The proof at [fde7f86](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fde7f862928ac19a1add2e0fae9e87e35dbf7f94) passed all 1,445 axiom checks. Lean and Nanoda accepted 7,023 declarations.
+
+[Paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Adaptive statements](verification/TLCA18.lean#L246) · [Review](reviews/projection.md) · [Replay](results/projection.json) · [Integration](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/70)
+
 [The full spectrum](research/questions/Q003.md) is open. [C029](research/claims/C029.md) gives the least and greatest degrees, 0′ and the fourth jump. [C030](research/claims/C030.md) realizes every degree enumerable in and computing 0′. This includes two incomparable examples between the first two jumps. The full proof on [b93c1be](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b93c1be31bacfb1431916c5c6ef7b7f5688da816) passed 1,294 exact axiom checks and both kernels accepted 6,774 declarations.
 
 [Paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Adaptive statements](verification/TLCA18.lean#L191) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json) · [Public integration and hashes](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/67)
 
-Codex TLCA-18-exclusion owns [A017](research/approaches/A017.md) and the combined checks for [issue 70](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/70). The same integrator in Codex TLCA-18-dark owns [A016](research/approaches/A016.md) and the projection analysis under [issue 69](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/69). The same integrator retains [A014](research/approaches/A014.md) and [issue 61](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/61). The next test concerns what the full relation can compute about its own restriction to terms with no weak head form. See [the fourth-level limit](notes/2026-12-13-high.md). The earlier two-sided [Q002](research/questions/Q002.md) is independent. A015 and the C029–30 paths are released on integration. [Issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) tracks manuscript standards and standalone sources after the current extension.
+On integration Codex TLCA-18-exclusion and TLCA-18-dark release A016 and A017 and their review paths. The same integrator retains [A014](research/approaches/A014.md) and [issue 61](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/61). The next question is whether a [single surviving witness](notes/2026-12-13-projections.md) can be realized when the degree computes 0″. [Q002](research/questions/Q002.md) remains independent. [Issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) tracks the publication checkpoint for the completed papers.
 
 ## Earlier results on 13 December 2026
 

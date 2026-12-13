@@ -10,7 +10,11 @@
 
 [Read the spectrum paper](output/pdf/spectrum.pdf) · [LaTeX](paper/spectrum.tex) · [Lean](verification/TLCA18.lean#L191) · [Review](reviews/spectrum.md) · [Replay](results/spectrum.json)
 
-**The full classification is open here.** Every realized degree computes 0′ and has a representative enumerable in 0‴. We do not know if these two conditions suffice. [Exact question and plan](research/questions/Q003.md)
+**Some degrees strictly between 0″ and 0‴ occur, and others cannot occur.** We construct an omitted degree even for enumerable X. The key restriction is on pairs without a weak head form. On those pairs disagreement is a difference of two sets enumerable in 0″. The full problem can decide that restricted comparison.
+
+[Read the exclusion paper](output/pdf/projection.pdf) · [LaTeX](paper/projection.tex) · [Lean](verification/TLCA18.lean#L246) · [Review](reviews/projection.md) · [Replay](results/projection.json)
+
+**The full classification remains open.** We do not know whether the new necessary condition suffices. [Exact question and plan](research/questions/Q003.md)
 
 ## Earlier comparison results
 
@@ -36,6 +40,7 @@ This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom set
 
 | Read the PDF | Edit | Claims |
 | --- | --- | --- |
+| [An excluded Turing degree for contextual equality under relative strong activity](output/pdf/projection.pdf) | [LaTeX](paper/projection.tex) | [C031](research/claims/C031.md)–[C032](research/claims/C032.md) |
 | [Sharp bounds and first-jump degrees for relative strong activity](output/pdf/spectrum.pdf) | [LaTeX](paper/spectrum.tex) | [C029](research/claims/C029.md)–[C030](research/claims/C030.md) |
 | [An intermediate many-one degree for contextual equality](output/pdf/degrees.pdf) | [LaTeX](paper/degrees.tex) | [C025](research/claims/C025.md) |
 | [Intermediate Turing degrees for contextual equality](output/pdf/turing.pdf) | [LaTeX](paper/turing.tex) | [C026](research/claims/C026.md)–[C028](research/claims/C028.md) |

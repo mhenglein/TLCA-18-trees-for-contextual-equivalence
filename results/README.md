@@ -1,5 +1,9 @@
 # Replay evidence
 
+## An excluded Turing degree
+
+[Clean replay](projection.json) at [fde7f86](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fde7f862928ac19a1add2e0fae9e87e35dbf7f94) records 119 proof and checker input hashes. Run `python3 scripts/reproduce.py --formal --output ../TLCA-18-projection-check` from a clean checkout with a fresh output path. All 29 tests passed. All 1,445 axiom sets matched. Lean 4.36.0 and Nanoda accepted 7,023 declarations. The formal verdict is `PASS`. No computational experiments were registered. See [review and limits](../reviews/projection.md).
+
 ## Sharp bounds and the first interval
 
 [Clean replay](spectrum.json) for [b93c1be](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/b93c1be31bacfb1431916c5c6ef7b7f5688da816) with the 108 proof and checker input hashes. Run from a clean checkout with a fresh output path.

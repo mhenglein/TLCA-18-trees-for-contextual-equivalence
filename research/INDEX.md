@@ -60,19 +60,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: The full degree spectrum](../research/approaches/A014.md) (active)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Test restrictions to terms with no weak head form
+  - Next: Test realization of a single surviving witness using 0″
 
 - [A015: Fixed targets and groups of rigid tokens](../research/approaches/A015.md) (completed)
   - Owner: Released
   - Next: See C030 for the two directed tests
 
-- [A016: Pairs without weak head forms](../research/approaches/A016.md) (active)
-  - Owner: Codex TLCA-18-dark
-  - Next: Test whether disagreement here is a difference of two sets enumerable in the second jump
+- [A016: Pairs without weak head forms](../research/approaches/A016.md) (completed)
+  - Owner: Released
+  - Next: See C031
 
-- [A017: An excluded intermediate degree](../research/approaches/A017.md) (active)
-  - Owner: Codex TLCA-18-exclusion
-  - Next: Test the projection condition on a relative generic
+- [A017: An excluded intermediate degree](../research/approaches/A017.md) (completed)
+  - Owner: Released
+  - Next: See C032
 
 ## Claims
 
@@ -196,6 +196,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use in the full spectrum question Q003
 
+- [C031: Projecting disagreement on divergent pairs](../research/claims/C031.md) (established)
+  - Owner: Released
+  - Next: Use the condition to test degrees in Q003
+
+- [C032: An omitted degree between the second and third jumps](../research/claims/C032.md) (established)
+  - Owner: Released
+  - Next: Distinguish the omitted degree from the realizations of C028
+
 ## Experiments
 
 No records yet.
@@ -212,4 +220,4 @@ No records yet.
 
 - [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (open)
   - Owner: Codex TLCA-18-degrees-all
-  - Next: Test sufficiency or find a stricter necessary condition
+  - Next: Determine sufficiency of the projection condition

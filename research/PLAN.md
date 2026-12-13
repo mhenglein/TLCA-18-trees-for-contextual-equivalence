@@ -59,3 +59,5 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 [A016](approaches/A016.md) tests a necessary difference-of-enumerations condition on pairs without weak head forms. Keep the realization question open. See [issue 68](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/68) for formalization and [issue 69](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/69) for the independent computability question.
 
 [A017](approaches/A017.md) tests whether the necessary condition of A016 excludes an intermediate degree. Publish the two implications together if verified.
+
+[C031](claims/C031.md) and [C032](claims/C032.md) establish the projection condition and an omitted degree. Next test [unique witnesses](../notes/2026-12-13-projections.md) under the explicit assumption that the degree computes 0″. Keep the other cases open. The proof checkpoint also starts [issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) on the completed papers. Preserve every existing public PDF path, source, authorship and active worktree.
