@@ -48,9 +48,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
 
-- [C007: Exact criterion for recovering beta conversion](../research/claims/C007.md) (conjectured)
+- [C007: Exact criterion for recovering beta conversion](../research/claims/C007.md) (supported)
   - Owner: Codex TLCA-18-classification
-  - Next: Prove and test against counterexamples
+  - Next: Independent review and clean kernel replay
 
 - [C008: Subterm coverage and independent controls](../research/claims/C008.md) (conjectured)
   - Owner: Codex TLCA-18-classification

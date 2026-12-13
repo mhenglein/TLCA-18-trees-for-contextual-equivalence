@@ -189,15 +189,17 @@
     {
       "id": "C007",
       "title": "Exact criterion for recovering beta conversion",
-      "status": "conjectured",
+      "status": "supported",
       "path": "research/claims/C007.md",
       "owner": "Codex TLCA-18-classification",
-      "next_step": "Prove and test against counterexamples",
+      "next_step": "Independent review and clean kernel replay",
       "depends_on": [
         "A004"
       ],
       "evidence": [
-        "research/approaches/A004.md"
+        "verification/Classification.lean",
+        "verification/TLCA18.lean",
+        "verification/axioms.json"
       ],
       "reviews": []
     },

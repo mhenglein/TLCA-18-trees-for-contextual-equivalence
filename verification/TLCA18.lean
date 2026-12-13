@@ -1,6 +1,7 @@
 import Interaction
 import Universal
 import Finite
+import Classification
 
 /-! Scope checks for Xuyang Peng's Interaction.main. No new solution is asserted. -/
 namespace TLCA18
@@ -62,5 +63,12 @@ theorem parameter :
     Red (ident ⬝ ident) ident ∧
       ¬ agrees (Active (· = ident ⬝ ident)) (ident ⬝ ident) ident :=
   ⟨redex_parameter.1, fun h => redex_parameter.2 ((relative _ _ _).mp h)⟩
+
+/-- The recovery criterion using only ordinary beta steps in the statement of recovery. -/
+theorem recovery (X : T → Prop) :
+    (∀ M N, agrees (Active X) M N ↔ ∃ t, Steps Beta M t ∧ Steps Beta N t) ↔
+      Classification.Returns X ∧ Classification.Separates X := by
+  simp only [compare,← reduction]
+  exact Classification.classify X
 
 end TLCA18
