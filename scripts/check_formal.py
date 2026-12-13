@@ -74,7 +74,11 @@ def verify(root):
                "DivergentFloor", "DivergentTests", "DivergentClosure", "DivergentEquality",
                "DivergentCodes", "DivergentCost", "DivergentEnumeration", "DivergentProjection",
                "GenericWords", "GenericDecision", "GenericCover",
-               "UniqueRows", "UniqueChoice", "UniqueTower", "UniqueControls", "TLCA18")
+               "UniqueRows", "UniqueChoice", "UniqueTower", "UniqueControls",
+               "SeriesPath", "SeriesCodes", "SeriesFrame", "SeriesExposure", "SeriesWrap",
+               "SeriesParity", "SeriesCompare", "SeriesRefine", "SeriesSelect", "SeriesData",
+               "SeriesTapes", "SeriesMirror", "SeriesMirrorTest", "SeriesMirrorActive",
+               "SeriesResult", "SeriesControls", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

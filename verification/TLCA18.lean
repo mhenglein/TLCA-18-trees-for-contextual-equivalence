@@ -19,7 +19,7 @@ import Effective
 import Kleene
 import Comparison
 import GenericCover
-import UniqueControls
+import SeriesControls
 import PairedDegree
 namespace TLCA18
 open Interaction
@@ -311,5 +311,42 @@ theorem twoEnumerations {x : T → Bool}
   obtain ⟨G,i,e,r,t⟩ := (UniqueRows.twoStepsIff
     ((Oracle.adaptive_iff.mp d).trans b)).mp (projectionBound h)
   exact ⟨G,Oracle.adaptive_iff.mpr i,e,Oracle.adaptive_iff.mpr (r.trans a),t⟩
+
+
+/-- Realization is by a primitive recursive parameter. The given
+representative maps many-one to disagreement, on closed tape pairs. -/
+theorem realizeTwoSteps {F : Oracle.Pred}
+    (h : ∃ G, Oracle.Adaptive Oracle.second G ∧ Oracle.CE Oracle.second G ∧
+      Oracle.Adaptive G F ∧ Oracle.CE G F) :
+    ∃ x : T → Bool, Index.P x ∧ Index.ManyOne F (Oracle.neg (agreementAt x)) ∧
+      Oracle.Adaptive F (agreementAt x) ∧ Oracle.Adaptive (agreementAt x) F := by
+  simp only [Oracle.adaptive_iff] at h ⊢
+  obtain ⟨x,a,m,b⟩ := Series.realize h
+  refine ⟨x,a,?_⟩
+  rw [(agreement_eq x).1]
+  exact ⟨m,(Oracle.ofManyOne m).trans (Oracle.Reduces.refl _).flip,b⟩
+
+/-- Exactly the degrees which are 2-REA relative to the second jump
+occur on its upper cone. Enumerability concerns a representative
+of the degree and need not hold for an arbitrary equivalent set. -/
+theorem upperCone {S : Oracle.Pred} (d : Oracle.Adaptive Oracle.second S) :
+    (∃ x : T → Bool, Index.Computable (fun n => Index.code (x (Index.read n))) ∧
+      Oracle.Adaptive S (agreementAt x) ∧ Oracle.Adaptive (agreementAt x) S) ↔
+    ∃ F G, Oracle.Adaptive S F ∧ Oracle.Adaptive F S ∧
+      Oracle.Adaptive Oracle.second G ∧ Oracle.CE Oracle.second G ∧
+      Oracle.Adaptive G F ∧ Oracle.CE G F := by
+  simp only [Oracle.adaptive_iff] at d ⊢
+  constructor
+  · rintro ⟨x,h,a,b⟩
+    have c := d.trans a
+    have eq := (Oracle.Reduces.refl (Oracle.neg (agreementAt x))).flip
+    rw [Divergent.doubleNeg] at eq
+    obtain ⟨G,u,v,k,l⟩ := (UniqueRows.twoStepsIff (c.trans eq)).mp (projectionBound h)
+    exact ⟨_,G,a.trans eq,b.flip,u,v,k,l⟩
+  · rintro ⟨F,G,a,b,u,v,k,l⟩
+    obtain ⟨x,p,m,t⟩ := Series.realize (F := F) ⟨G,u,v,k,l⟩
+    refine ⟨x,((p.comp Index.P.self.decode).encode.num.computable),?_⟩
+    rw [(agreement_eq x).1]
+    exact ⟨a.trans ((Oracle.ofManyOne m).trans (Oracle.Reduces.refl _).flip),t.trans b⟩
 
 end TLCA18
