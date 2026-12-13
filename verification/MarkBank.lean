@@ -1,7 +1,7 @@
 import MarkExposure
 
-/-! A Pi-3 predicate can be written into the marked bank using Peng's active
-    row machine.  The auxiliary matrix ignores the machine's row index and
+/-! A Sigma-3 predicate can be written into the marked bank using the
+    active-row machine from C022.  The auxiliary matrix ignores the machine's row index and
     negates the original Pi-3 matrix, so `good` is exactly the source set. -/
 namespace TLCA18.Degree
 open Interaction T Index Ber Complexity Realizer Coding Levels
@@ -83,7 +83,7 @@ theorem markFamilyFacts (a : f.Closed) (b : g.Closed) (c : s.Closed)
   · exact ⟨markTermClosed a b c u (n-1),
       (Ber.activeRow a b c u downH riseH (n-1) 0).2.1⟩
 
-/-! Every Pi-3 set is the sequence of marked answers of one primitive-recursive
+/-! Every Sigma-3 set is the sequence of marked answers of one primitive-recursive
     bank.  The zeroth entry is the divergent control term; positive entries
     are the active-row machines for the complemented source matrix. -/
 theorem markBankBits {S : Nat → Prop}
