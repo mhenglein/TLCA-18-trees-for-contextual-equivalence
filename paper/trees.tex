@@ -436,12 +436,15 @@ reduction, recurse on the operator and retain the argument reduction. Conversely
 each listed argument to its witness independently, rebuilding the spine. This proves the
 floor criterion used on pages 3–4. It avoids assuming stability of X under reduction.
 
-On a silent refined panel, no slot is visited along the operator. By Peng’s synchronization
+At every answer prefix the family f is a symbolic Form with Bound n, by Peng’s Panel.answer and
+read\_correct, for any input, including open terms and capturing binders. For relative mode
+scout\_weak identifies each differing slot with a visit. No slot beyond the bound can differ.
+So if all screens agree, f is silent. By Peng’s synchronization
 lemma, each weak-head step at blank follows the same contraction position at every board.
-The rules for a visited slot are excluded. Application decomposition and the remaining
+Application decomposition and the remaining
 operator inherit silence. At the end, root activity transfers by invariance of top success
-across the silent family. A floor trace on any board therefore gives one list of argument
-functions that works on all boards. Given the trace, evaluation on a tuple of n codes is
+across the silent family. This is Form.floor. For a silent Form,
+a floor on any board yields argument functions giving floors on every board, independently of X. Given the trace, evaluation on a tuple of n codes is
 ordinary finite computation. No oracle is needed inside the enumeration of P on page 6.
 
 \heading{The finite simulation on page 4}
@@ -463,5 +466,10 @@ closure under head steps only. Full witnesses enter through factorization and th
 \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Visit.lean\#L67}{Steps}\sep
 \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Residual.lean\#L7}{Global list}\sep
 \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/TopSync.lean\#L60}{Substitution}\sep
-\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveSync.lean\#L21}{Application split}}
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveSync.lean\#L21}{Application split}\\
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Recovery.lean\#L128}{Panel.answer}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L203}{read\_correct}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L88}{scout\_weak}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L131}{tail\_correct}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L212}{Floor.unique}}
 \end{document}
