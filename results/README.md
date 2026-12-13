@@ -1,5 +1,9 @@
 # Replay evidence
 
+## Representation by decidable parameters
+
+[Combined replay](representation.json) at [d49080c](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/d49080c4101b425effb49ce4c240fb89027802d7), 13 December 2026. All 29 tests and 384 axiom reports passed. Lean and Nanoda accepted the same 4,685 declarations. Formal and gate checks passed. See [scope and review](../reviews/representation.md) for the mathematical interpretation of the Boolean programs.
+
 ## Replacement costs
 
 [Combined replay](sites.json) at [bfef0a0](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/bfef0a06833e5b19393496775071e22795f0f06b), 13 December 2026. All 29 infrastructure tests, 337 axiom audits and both checks of the 4,539 exported declarations passed. The formal and gate fields report PASS. No experiments registered. See [review and scope](../reviews/sites.md).

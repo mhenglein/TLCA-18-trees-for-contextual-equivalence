@@ -61,3 +61,11 @@ Searches included relative strong activity, recognizability, least lambda theori
 ## Replacement sites
 
 Checked 13 December 2026. [C012](../research/claims/C012.md) builds on C007 and the family of tests in C011. Peng's [Below.many](https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Programs.lean#L62-L86) changes several uses in a program. Our cost counts disjoint cuts in an actual member before any restoration. The two counts differ because a reduction can duplicate a surviving occurrence. Search terms included simultaneous replacement, multihole contexts, duplication and relative strong activity. This is a follow-up to the classification and makes no priority claim.
+
+## Representing other theories
+
+Checked 13 December 2026. [C013](../research/claims/C013.md) concerns the fourth observation only, with arbitrary capturing contexts.
+
+- Rémy Cerda, [Taylor Approximation and Infinitary Lambda-Calculi](https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf#page=88), doctoral thesis defended 10 June 2024, Definitions 2.30 and 2.31, p. 78. Only the ordinary bottom clauses for finite terms without a head or weak head normal form are needed. No assumption of a language with additional operators or an extensional quotient.
+- Xuyang Peng, [Observation.lean](https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean#L159-L250), especially Floor.push, Floor.unique and floor_iff, and [Probes.lean](https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Probes.lean#L30). The list in this argument comes from weak head steps. The membership tests use ordinary beta reachability. This distinction matters for the uniqueness proof.
+- The [Leibniz congruence reference](#classification-of-x) explains the algebraic step. The proof here treats each free name as a potential binder and supplies two transformations for the effective part. Searches covered decidable generators for reachability, enumerable saturated sets, finite closed reduction graphs and relative strong activity. No priority claim.

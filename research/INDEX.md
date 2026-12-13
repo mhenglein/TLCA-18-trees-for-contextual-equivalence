@@ -76,9 +76,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Keep literal costs separate from one-site interpolation on the closure
 
-- [C013: Other lambda theories](../research/claims/C013.md) (supported)
-  - Owner: Codex TLCA-18-represent
-  - Next: Check the tree clauses, program transformations and algebraic criterion
+- [C013: Other lambda theories](../research/claims/C013.md) (established)
+  - Owner: Released
+  - Next: Recheck if the observed predicate or tree definitions change
 
 - [C014: Simplifying the Lean proofs](../research/claims/C014.md) (conjectured)
   - Owner: Codex TLCA-18 integration

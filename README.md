@@ -2,6 +2,12 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
+## Which other equalities can X represent?
+
+[Four-page paper](output/pdf/representation.pdf) · [Criterion](research/claims/C013.md) · [Obstructions](verification/Obstructions.lean) · [Program transformations](verification/Representation.lean#L116) · [Review](reviews/representation.md) · [Replay](results/representation.json)
+
+No X gives beta-eta conversion, Böhm-tree equality or Lévy–Longo-tree equality by relative strong activity. The criterion for a beta-extending congruence uses a subset of its classes and a decision procedure on finite reduction graphs.
+
 ## When is one replacement enough?
 
 [Three-page paper](output/pdf/sites.pdf) · [Proof](research/claims/C012.md) · [Finite thresholds](verification/Branches.lean#L252) · [Unbounded example](verification/Hierarchy.lean#L240) · [Review](reviews/sites.md) · [Replay](results/sites.json)

@@ -57,7 +57,7 @@ def start(num, label, title):
     line(47)
     pdf.setFont("Sans", 9)
     pdf.drawString(left, 30, "Relative strong activity    /    AI-assisted research and Lean verification")
-    pdf.drawRightString(W-left, 30, f"{num}  /  3")
+    pdf.drawRightString(W-left, 30, f"{num}  /  4")
     y = H - 72
     text(title, "Bold", 23, 27, ink, 12)
 
@@ -85,25 +85,24 @@ def end(*rows):
     pdf.showPage()
 
 
-marks = "https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72"
-olp = "https://builds.openlogicproject.org/content/lambda-calculus/lambda-calculus.pdf#page=8"
 criterion = repo + "/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/output/pdf/classification.pdf"
-proofnote = repo + "/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/research/claims/C011.md"
 obs = "Obstructions"
 cerda = "https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf#page=88"
 algebra = "https://moraschini.github.io/files/2021/poset-all-logics-1.pdf#page=4"
 start(1,"Other theories","Which lambda theories are representable?")
 text("Every parameter accepts Ω = (λx.x x)(λx.x x) for relative strong activity. No parameter accepts its η-expansion λx.Ω x. This single distinction already rules out βη-conversion. Another distinction rules out both Böhm and Lévy–Longo tree equality. We give an exact criterion for any proposed theory, including when the parameter can be decidable.")
 head("The observation")
-text("Use finite pure terms, possibly open, up to bound renaming. A one-hole context may capture free names. All reductions are finite β-reductions in any position. For a set X, relative success means reaching R A₁ … Aₙ, where each Aᵢ belongs to X and every reduct of R can reach a root redex. We call such R root-active. The empty list is allowed. A theory is represented when equality is precisely agreement on this success in every context.")
+text("This follow-up treats only the fourth observation in " + link("https://tlca.di.unito.it/opltlca/problem18.pdf","TLCA 18") + ". Use finite pure terms, possibly open, up to bound renaming. A one-hole context may capture free names. All reductions are finite β-reductions in any position. For a set X, relative success means reaching R A₁ … Aₙ, where each Aᵢ belongs to X and every reduct of R can reach a root redex. We call such R root-active. The empty list is allowed. A theory is represented when equality is precisely agreement on this success in every context.")
 text("Ω is itself root-active. An abstraction remains an abstraction under reduction, so cannot succeed. Already the empty context distinguishes the terms in the opening example.")
 head("Two terms with the same bottom tree")
 text("Put I = λx.x, G = λx.x x I and T = G G. Then T takes one head step to T I. Its reducts consist exactly of T followed by finitely many copies of I. Indeed G and I are normal. The only contraction adds another I. No such reduct is an abstraction or has a variable head. Neither T nor Ω has a weak head normal form. Neither has a head normal form either, since that would itself be a weak head normal form.")
 text("Thus both terms give bottom under each of the " + link(cerda,"two ordinary tree definitions") + ". This uses only their bottom clauses. A head normal form here means a variable head with arguments under a finite prefix of lambdas. Head activity in TLCA 18 is a different observation.")
-text("Yet T fails for every X. Use the finite permanent argument list of " + link(peng,"Peng") + ". Root-active terms have the empty list. If a term takes weak head steps to P Q and P has list l, prepend Q to l. Such a list is unique when it exists. A term succeeds precisely when it has a list and every entry reaches X. If T had list l, the step to T I would also give I followed by l, contradicting uniqueness.")
+text("Yet T fails for every X. Use the finite permanent argument list of " + link(peng,"Xuyang Peng") + ". His results cover finite open de Bruijn terms. A " + link(upstream+"Basic.lean#L50","weak head step") + " contracts the root or steps in the function position, never under a binder. Root-active terms have the empty list. If a term takes weak head steps to P Q and P has list l, prepend Q to l. Such a list is unique when it exists. A term succeeds precisely when it has a list and every entry reaches X. Given a list l for T, use T as P in the rule above. With Q = I and the step from T to T I, the rule gives T a second list, one longer. This contradicts uniqueness.")
 text("The result excludes any relation identifying all terms without a weak head normal form. It also excludes every extension of the three proposed equalities.")
 end([lean("noEta",21,obs),lean("noFloor",37,obs),lean("noWeak",74,obs),lean("noWeakBottom",95,obs),lean("noHeadBottom",114,obs)],
-    [link(upstream+"Observation.lean#L212","Peng, argument lists and success"),link(cerda,"Cerda, Definitions 2.30 and 2.31")])
+    [link(upstream+"Observation.lean#L159","Peng, Floor.push"),link(upstream+"Observation.lean#L212","uniqueness"),link(upstream+"Observation.lean#L230","floor_iff"),link(cerda,"Cerda, Definitions 2.30 and 2.31")],
+    [link(peng,"X. Peng, First-Visit Trees for Contextual Equivalence in the Lambda Calculus (2026), §2")],
+    [link(cerda,"R. Cerda, Taylor Approximation and Infinitary Lambda-Calculi (2024), p. 78")])
 
 start(2,"Characterization","A test on the quotient")
 text("Let E be any congruence containing β-conversion. A congruence is an equivalence preserved by application on either side and by abstracting any specified free name. A subset of E-classes can be read as a predicate on terms constant on each class.")
@@ -114,10 +113,11 @@ text("2. No strictly larger congruence preserves P.")
 text("3. Y is computably enumerable on terms. A total Boolean program also decides Y(t) given t and any finite list containing t and closed under all single β-steps. Its answer on invalid data is immaterial.")
 text("These are algebraic and program conditions, with no quantification over observing contexts. This is an existence criterion. It does not give a decision procedure for arbitrary E.")
 head("Proof of the algebraic part")
-text("For any predicate P, agreement in all contexts is the largest congruence preserving it. This is the familiar " + link(algebra, "Leibniz congruence") + " argument. The empty context gives preservation. Composing contexts gives compatibility with both application positions and abstraction. Conversely, induction over a context shows any congruence preserving P implies agreement there.")
-text("For capture, abstracting name x maps it to index zero and increments all other free indices. Renaming free indices after insertion agrees with insertion using the renamed environment. Under each binder lift the renaming, fixing index zero and shifting its other values. This proves composition even with repeated binder names.")
+text("For any predicate P, agreement in all contexts is the largest congruence preserving it. This is the familiar " + link(algebra, "Leibniz congruence") + " argument. The empty context gives preservation. Composing contexts gives compatibility with both application positions and abstraction. Conversely, induction over a context shows any congruence preserving P implies agreement there. Page 4 gives the induction with capture.")
 text("Suppose X represents E. Set Y = R(X), the terms reaching X. Relative success on Ω t is exactly Y(t), by the one-entry list. This context makes Y constant on E-classes. Now P is precisely relative success, giving 1 and 2. Condition 3 follows on page 3.")
 text("Conversely, page 3 builds a decidable X with R(X) = Y. Here Y is β-invariant since E contains β. Thus P is relative success. By 1, agreement in all contexts contains E. By 2 it equals E.")
+head("Positive example")
+text("Let X consist of λz.z U U for closed U. A reduct of such a pair can return to X. Its two components reduce independently and confluence joins them. Thus R(X) is β-invariant by confluence. Peng’s stability criterion then gives contextual agreement on β-convertible terms. For open M and N, close both using the same prefix of binders, yielding A and B. Apply Ω to a pair with fixed first component A and the prefixed hole second. The test succeeds for M. Success for N forces A and B to have a common reduct, hence M and N too after removing the prefix. See the " + link(proof+"Universal.lean#L182","full theorem") + ".")
 end([lean("plug",50,tests),lean("nested",65,tests),lean("criterion",93,tests),lean("extract",116,tests),lean("realize",121,tests)])
 
 start(3,"Effective bases","How to build the membership test")
@@ -132,7 +132,17 @@ text("Finite reachability can be checked by testing every subset containing the 
 text("Every accepted t belongs to Y by β-invariance or correctness on closed graphs. This gives R(X) contained in Y. Now take p enumerated at stage s. If a reduction from p attains rank at least s, stop at the first such point t. Its rank bounds the whole prefix and the enumeration time. Test 1 accepts t, even if the prefix is empty.")
 text("Otherwise every reduct has rank below s. Choose a reduct t of maximum rank. All reducts of p form a finite closed graph within the pool at that rank. Since t belongs to Y, test 2 accepts. The maximum is used only in the proof.")
 head("Why both conditions matter")
-text("For each i put i unused binders over I to form a distinct normal numeral. Mark the β-classes of numerals with indices in an enumerable undecidable set. This union is enumerable and β-invariant. Each numeral is normal, so any basis must answer its membership directly. That would decide the index set. A positive example is the set of λz.z U U with U closed. Rebuilding this parameter preserves its ability to recover β-conversion.")
+text("For each i put i unused binders over I to form a distinct normal numeral. Mark the β-classes of numerals with indices in an enumerable undecidable set. This union is enumerable and β-invariant. Each numeral is normal, so any basis must answer its membership directly. That would decide the index set. The " + link(criterion,"earlier test") + " on page 2 recovers β. Rebuilding X from its two programs preserves Y = R(X).")
 text("Lean checks the two transformations for Boolean functions. Actual computable inputs give computable outputs because each program uses only bounded finite operations and calls to its inputs.", "Sans", 10.4, 14, gray)
 end([lean("presentOk",114),lean("crossing",158),lean("recoverBasis",206),lean("mustDecide",219),lean("rebuilt",147,tests)])
+start(4,"Proof details","Capturing contexts and finite tests")
+head("Insertion and composition")
+text("Contexts are a hole, C A, A C or λx.C. The side term A is arbitrary. Number free names by natural numbers. Bound variables use the distance to their binder, starting at zero. Entering a binder named x changes a free-name environment ρ to e(x,ρ), sending x to 0 and any other i to ρ(i)+1.")
+text("Write C[p,ρ] for insertion, using ρ to rename the free indices of p in the hole and of each side term, and entering each binder as above. For any function σ from natural numbers to natural numbers put τ(i) = σ(ρ(i)). Renaming C[p,ρ] by σ gives C[p,τ]. At a hole use composition of term renamings. This law holds on variables by definition, on applications child by child and under a lambda because lifting preserves composition. In either application case it follows from the induction hypothesis and the same law on the other child. At a binder, the lifted σ fixes 0 and maps i+1 to σ(i)+1. Composing this lift with e(x,ρ) gives e(x,τ), by separating i = x from the other names.")
+text("In particular C[p,id] renamed by σ is C[p,σ]. If p E q, induction gives C[p,id] E C[q,id]. At a hole use the premise. Applications use left or right compatibility. Under λx apply compatibility for abstraction at x to the induction hypothesis, then use (λx.C)[p,id] = λ.(C[p,id] renamed by e(x,id)), and likewise for q.")
+text("Write C[D] for replacing the hole of C by D. Then C[D[p,id],ρ] = C[D][p,ρ]. At a hole this is the identity just proved. Each application retains its side term. Each binder uses induction with the entered environment. So agreement in all contexts persists under every constructor, by taking D to be that constructor with a hole.")
+head("What the programs receive")
+text("Use finite constructor codes for terms and ordinary lists of such codes, with the edges given by one-step β-reduction. Both tests are total. The first takes (p,i) and returns a bit, with Y(p) true exactly if some stage i returns true. Test 1 on page 3 tries all i from 0 to n. The second takes (p,L). Its bit must equal Y(p) whenever p is in L and L contains all immediate reducts of each member.")
+text("To obtain the first program from X at stage i, search within Uᵢ for a path from p to a member of X, failing if p is absent. Every finite witness eventually fits. Generate the pool of rank at most n+1 from indices through n and all lambdas and binary applications with children in Uₙ, starting with the empty pool. Enumerate all sublists by keeping or deleting each entry. These operations terminate even when β-reduction itself cycles.")
+end([lean("renameEnv",34,tests),lean("ordinary",47,tests),lean("compatible",75,tests),lean("via",64),lean("present",110),lean("accept",139)])
 pdf.save()
