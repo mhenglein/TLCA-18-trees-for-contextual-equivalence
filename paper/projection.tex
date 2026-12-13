@@ -73,9 +73,11 @@ contrast, specify which free names are to be captured. Thus
 \(x\). We perform alpha conversion of the result only after plugging.
 
 \begin{lemma}[Scope of item 4]\label{lem:bridge}
-On finite inputs, contexts and argument terms, the success test
-in item 4 is \(A\), even if the target convention admits strongly
-convergent reduction.
+Read item 4 with \(X\) a set of finite terms modulo renaming
+of bound variables, and with the relative form and its closure from
+Definitions 5(8) and 7(3) of \cite{sdv}. On finite inputs and finite
+contexts, its contextual equivalence is \(E_X\), also when the
+target convention uses strongly convergent reduction.
 \end{lemma}
 \begin{proof}
 Definition 5(8) of Severi and de Vries \cite{sdv} takes a root-active
@@ -86,22 +88,41 @@ convergent reduction. It places no closure requirement on \(X\).
 We spell out the finite-parameter argument of Peng
 \cite[Proposition 2.4]{peng}. Use the coinductive description of
 strong convergence \cite[Definition 4.2 and Corollary 6.6]{czajka}.
-One unfolding from a finite source reduces finitely to the target's
-outer constructor, with coinductive reductions remaining on its
-children. Unfold the \(k\) spine applications of a witness. Lifting
+The external facts used here are that strongly convergent beta
+reduction is the coinductive relation below, and that a predecessor
+of a root-active tree by this relation is root-active
+\cite[Theorem 5.46]{czajka}. The finite degree theorems do not
+require transfinite reduction theory.
+
+Here is the finite-target argument. Write \(u\Rightarrow v\)
+for the coinductive relation, and suppose \(u\) is finite. One
+unfolding gives a finite prefix exposing the outer constructor of
+\(v\). We prove \(u\red v\) for finite \(v\) by induction on \(v\),
+uniformly in \(u\). At a variable the prefix already ends there.
+For \(v=\lambda.b\) the prefix ends at \(\lambda.a\) with
+\(a\Rightarrow b\). The body \(a\) is finite, since the prefix is
+finite. Induction gives \(a\red b\). Lift the steps under the binder.
+For \(v=v_1\,v_2\) the prefix ends at \(u_1\,u_2\) with finite
+\(u_i\Rightarrow v_i\). Apply induction to each and concatenate
+the two lifted reductions. This induction makes no bound on the
+length of a strongly convergent sequence.
+
+For a possibly infinite target with a relative witness, unfold just
+the \(k\) spine applications. Lifting
 the successive finite prefixes gives a finite reduction to a finite
 head with \(k\) finite arguments. The head is root-active since
 root activity is preserved under infinitary expansion
 \cite[Theorem 5.46]{czajka}. On finite terms the top-form criterion
 of \cite[Definition 7(2)]{sdv} gives precisely our root test, as
 also seen by the finite argument below. Each argument has a
-coinductive reduction to a finite member of \(X\). Induct on that
-target's syntax, combining its children's finite reductions, to
-obtain a finite reduction of the argument. This proves \(A\).
+coinductive reduction to a finite member of \(X\), so the
+finite-target argument applies separately to each one. This proves \(A\).
 Conversely a finite witness suffices for strong convergence.
 The further finite beta prefix in the problem sheet is absorbed by
-transitivity, and may be empty. No part of this argument closes
-the input or its reduct. The degree results use only the finite
+transitivity, and may be empty. Each filled term is finite
+by induction on the context constructors. Applying the equivalence
+of success tests to both fillings and quantifying over the same
+capturing contexts gives exactly \(E_X\). The degree results use only the finite
 predicate. They make no assertion about parameters on infinite terms.
 \end{proof}
 
@@ -357,10 +378,10 @@ renaming binders to avoid both names. Each marked variable remains
 free until erased, so none survives. The same reduction works on
 the other side, in either direction.
 
-But the context \((\lambda x y.\Omega\,[\,])\,I\,(\lambda a b.a)\)
+In contrast to this substitution, plugging in the next context
+binds the displayed free variables. The context \((\lambda x y.\Omega\,[\,])\,I\,(\lambda a b.a)\)
 yields an argument of \(\Omega\) reaching \(X\) only on the \(M\)
-side. Thus replacing condition 1 by \(\sim\) alone would omit
-capture, even with condition 2.
+side. Thus \(\sim\) together with condition~2 misses capture.
 \end{example}
 
 \begin{lemma}[Exchange]\label{lem:exchange}
@@ -397,8 +418,13 @@ the two sides.
 If \(p\mathrel{\mathcal R}q\), then \(p\sim q\).
 \end{lemma}
 \begin{proof}
-Induct on the derivation of \(\mathcal R\). Only the
-last needs more than the exchange argument. First use \(s\) on both
+Use structural induction on the evidence for \(\mathcal R\).
+At the last two rules there is one smaller derivation per index.
+The induction hypothesis holds for each, with only finitely many
+instances used in any exchange. The variable case is reflexive, the
+application case uses the last assertion of \cref{lem:exchange},
+and the shared-term case uses its first assertion.
+For the last rule fix any test \(z\). First use \(s\) on both
 sides. Inside the \(k\) surrounding binders put
 \[
   (\lambda y.\Omega\,z[y])\,C
@@ -423,28 +449,44 @@ applications with related components, or two lambdas whose bodies
 give related terms on instantiation by related arguments.
 \end{lemma}
 \begin{proof}
-The last rule with the empty context
-gives a settled pair. Absorb \(\rho\) into the substitutions and
-compare \(Ms\) with \(Ns\) by condition 2. To compare \(Ns\) with
-\(Nt\), use \cref{lem:sub}. Either both lists are missing or each
+First consider any pointwise related substitutions \(r,w\).
+Condition 2 compares \(Mr\) and \(Nr\). To compare \(Nr\) with
+\(Nw\), use \cref{lem:sub}. Either both lists are missing or each
 entry is a common term under pointwise related substitutions.
 Use \(\sim\) and exchange on each entry. The same lemma excludes
 lambdas. Also, applying a settled pair to related arguments gives
 a settled pair by \cref{lem:floor}.
 
-Induct on the derivation of \(\mathcal R\). The first two rules
-give the variable and application alternatives directly. A shared variable selects an environment pair and uses
-its induction hypothesis. An application exposes its components.
-Under a lambda, instantiation extends each environment by the new
-argument at zero, shifting the old domain by one. In the context
-rule this also updates \(\rho\) and increases \(k\) by one, preserving
-the tail condition. Explicitly, the new substitution sends zero to
-the argument \(a\) and \(i+1\) to \(s(i)\), since instantiating
-\(u\,s^+\) at \(a\) gives \(u\) under that substitution. This identity
-follows by induction on \(u\) with lifting, or substitution
-composition. At every index the extended images are related by the
-assumption on the arguments or by the old environment premise.
-The hole case was just proved.
+Now induct on the evidence for \(\mathcal R\). The first two
+rules give the variable and application cases directly. For the
+shared-term rule inspect \(u\). A variable selects a strictly
+smaller environment derivation, to which the induction hypothesis
+applies. An application gives the two required pairs by the
+shared-term rule on its children.
+
+For the context rule inspect \(C\). At the hole the terms are
+\(Mr,Nw\), with \(r(i)=s(\rho(i))\), \(w(i)=t(\rho(i))\).
+These images are related at every index, so the first paragraph
+gives settlement. For either application constructor use the
+context rule on the child with the hole, with the same
+\(k,\rho,s,t\), and the shared-term rule on the fixed child.
+
+It remains to check a binder in either rule. Let
+\(a::s\) send zero to \(a\) and \(i+1\) to \(s(i)\).
+For any body \(u\), instantiating \(u\,s^+\) at \(a\) gives
+\(u(a::s)\). Indeed, in the composite substitution zero becomes
+\(a\), and at \(i+1\) instantiation removes exactly the shift of
+\(s(i)\). Substitution composition follows by induction on the
+body. At an application apply it to each child. Under a binder
+both lifts fix zero and on successors shift the same composite
+image, by the variable calculation. Thus related arguments
+\(a,b\) give pointwise related environments \(a::s,b::t\).
+Use the shared-term rule on the body in the first case. In the
+context case use the inner context with the map obtained by
+entering the label \(x\) and depth \(k+1\). At \(i+1\ge k+1\)
+both new images are \(\mathsf{var}(i-k)\), the required tail.
+These are applications of the defining rules, with no induction
+hypothesis about evaluating a newly formed pair.
 \end{proof}
 
 \begin{lemma}[Simulation]\label{lem:run}
@@ -454,8 +496,16 @@ terms agree on the ability to reach a lambda.
 \end{lemma}
 \begin{proof}
 For one weak head step induct on its derivation, using \cref{lem:view}.
-At a root redex the operator pair must be lambdas, and the body
-clause applies. For a step on the left, lift the matching step or
+For either kind of step the source is an application. If the
+original pair is settled we are done. Otherwise decomposition gives
+two applications with related operators and related arguments.
+At a root redex the first operator is literally a lambda.
+Decompose the operator pair. Settlement is impossible since zero
+steps reach that lambda. The variable and application cases have
+the wrong outer constructor. Thus both are lambdas, and the body
+clause gives related contracta. This uses only syntax, before any
+transfer of lambda reachability. For a step in the operator,
+apply induction to that shorter derivation, lift its matching step or
 propagate settlement through application by \cref{lem:kept,lem:floor}.
 Induct now on the number of steps. The empty prefix keeps the pair.
 If the induction hypothesis gives settlement after the first matched
@@ -495,7 +545,12 @@ checking a proposed finite beta reduction are primitive recursive
 on the codes. All quantifiers over substitutions below reduce to
 quantifiers over finite lists. Any one test inspects only the free
 names of a fixed finite collection of terms. Supply all their images
-and leave other names unchanged.
+and leave other names unchanged. Each image ranges over every finite
+term, including terms with arbitrarily many fresh free names. The
+algorithms below are uniform in an enumeration index for \(X\).
+A witness for \(W\) gives a complete finite beta trace and a
+stage when its endpoint is enumerated. A weak head trace lists
+every successive term and checks each deterministic step.
 
 \begin{lemma}\label{lem:difference}
 The relation
@@ -533,7 +588,9 @@ Indeed a mismatch has the same existential-universal form, with
 a substitution and positive traces for every entry on one side,
 and one failing entry with no trace on the other. Root activity
 is a \(\Pi^0_2\) test, quantifying over finite reduction
-certificates and then asking for a further reduction. Guessing a weak
+certificates from the proposed head. Each valid one requires a
+second finite trace from its endpoint to a syntactic root redex.
+Invalid first certificates pass automatically. Guessing a weak
 head prefix and testing its head with \(B\) enumerates the graph of
 \(\fl\). Thus \(A\), and then \(L\), are c.e.\ in \(B\).
 
@@ -561,8 +618,15 @@ successor. The Boolean \(F_e\,k\) selects one of two closed branches
 by weak-head reduction when \(k\) represents \(n\). Use the terms
 \(k_0=\overline{0}\), \(k_{n+1}=s\,k_n\), \(K=\lambda x y.x\) and
 \(D=\lambda x.x\,I\). Write \(J(k,t)=k\,K\,(\overline{0}\,D\,t)\).
-On a stack with \(n\) pending identities, \(J(k_n,t)\) discards
-exactly those identities and yields \(t\), by Church iteration.
+Write \(\overline n=\lambda f z.f^n z\) with \(n\) iterates and take
+\(s=\lambda m f z.f(m f z)\). Write \(u\,I^n\) for \(n\)
+successive left-associated applications to \(I\). The stack identity is
+\[
+             J(k_n,t)\,I^n\wh t.
+\]
+At zero both Church zeros select their last argument. At \(n+1\)
+the successor exposes \(K\,(J(k_n,t))\). It discards the first
+identity and leaves the instance for \(n\).
 
 Form two closed programs, with \(F_e\) abbreviated to \(F\),
 \begin{align*}
@@ -572,28 +636,41 @@ Form two closed programs, with \(F_e\) abbreviated to \(F\),
    \bigl(J(k,a\,a\,b\,\overline{0})\bigr)\,(b\,a\,b\,(s\,k)\,I).
 \end{align*}
 Let \(P_n=p\,p\,q\,k_n\) and \(Q_n=(q\,p\,q\,k_n)\,I^n\),
-where \(I^n\) denotes \(n\) successive arguments. At a failing
+using the same stack convention. At a failing
 stage both advance to their next state. At a passing stage \(P_n\wh Q_0\)
 and \(Q_n\wh P_0\). Hence any first passing stage gives mutual reduction
 of \(P_0,Q_0\).
 
 Suppose no stage passes. In each \(P_n\) round the first two
 contractions supply \(p,q\) inside the operator. The third consumes
-\(k_n\) at the root of the whole term. Writing \(V_n=q\,p\,q\,k_n\),
+\(k_n\) at the root of the whole term. Thus the unique weak head
+run contracts the root infinitely often. If any unrestricted reduct
+of \(P_0\) could not reach a root redex, it would be a top form.
+By the factorization argument preceding \cref{lem:floor}, the
+weak head run would reach a top form. No later root contraction
+would then be possible. Hence \(P_0\) is root-active. This also
+handles reductions inside \(F_e\) before its arguments are supplied.
+
+Writing \(V_n=q\,p\,q\,k_n\),
 the other run has the form
 \[
  Q_0=V_0\wh V_1\,I\wh (V_2\,I)\,I
                   \wh ((V_3\,I)\,I)\,I\wh\cdots .
 \]
 The bare computation \(V_n\wh V_{n+1}\,I\) continues forever
-for every \(n\). By factorization, \(V_n\) cannot reduce to an
-abstraction. From \(V_1\,I\) onward every contraction in the run
+for every \(n\). Each finite point of this deterministic run has
+a next step, whereas a lambda has none. An unrestricted reduction
+of \(V_n\) to a lambda would expose one on this run by factorization.
+Thus no such reduction exists. From \(V_1\,I\) onward every contraction in the run
 is strictly inside the operator. For every \(n\), \(V_n\) has a reduct
 \(V_{n+1}\,I\) that cannot reach a root redex even by unrestricted
 reduction. Thus \(V_n\) is not root-active. Invariance of root
 activity under reduction rules out every root-active reduct of
 \(Q_0=V_0\), settling \(k=0\). The growing stack and \cref{lem:floor} rule
-out every finite \(k>0\) as well. The empty context separates the
+out every finite \(k>0\) as well. Indeed the prefix ending at
+\(V_{k+1}\,I^{k+1}\) must preserve a putative list of length \(k\).
+Each of its outer \(k+1\) applications has a permanently non-lambda
+operator, so each must contribute an entry. The empty context separates the
 two initial terms for every \(X\). Their codes are primitive
 recursive in \(e\), since only its numeral varies.
 
