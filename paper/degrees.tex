@@ -125,14 +125,16 @@ the range of the sequence. These tests and the checks of consecutive joins
 are primitive recursive on finite codes.
 
 Let \(H=\lambda r z.r\,r\) and \(K_t=\lambda^t.(H H)\) with vacuous binders.
-The only possible contraction advances the clock by one. Define \(X\) to contain
+Both copies of \(H\) are normal. The unique redex \(H\,H\) contracts to
+\(\lambda z.H\,H\) under the \(t\) binders. Thus \(K_t\to_\beta K_{t+1}\)
+even when the clock is an argument. Define \(X\) to contain
 exactly the terms \(v_i\,v_j\,K_t\,P\,Q\) with variable tags and a valid path
 certificate from \(P\) to \(Q\) of code at most \(t\). No member is closed.
 
 \vfill
 \sources{\prooflink{DegreeResult}{20}{Machines}\sep \prooflink{BerRun}{18}{Recurring contractions}\sep
 \prooflink{RealPR}{135}{Boolean programs}\sep \prooflink{DegreePath}{31}{Paths}\sep
-\prooflink{DegreePath}{122}{Verifier}\sep \prooflink{DegreeFrame}{40}{Parameter}}
+\prooflink{DegreePath}{122}{Verifier}\sep \prooflink{Complexity}{24}{Clock}\sep \prooflink{DegreeFrame}{40}{Parameter}}
 
 \notePage{Replacement lemma}{When can one edge change the answer?}
 
