@@ -18,7 +18,7 @@ import Basis
 import Effective
 import Kleene
 import Comparison
-import DivergentProjection
+import GenericCover
 import PairedDegree
 namespace TLCA18
 open Interaction
@@ -265,5 +265,23 @@ theorem lowerDifference {x : T → Bool}
   obtain ⟨U,u,r,t⟩ := (projectionBound h).below w
   exact ⟨U,u,Oracle.adaptive_iff.mpr (r.trans (Oracle.Reduces.refl _).flip),
     fun g => t (Oracle.adaptive_iff.mp g)⟩
+
+/-- The sharp bounds are insufficient. The interval from the second
+to the third jump contains a degree absent even for enumerable X. -/
+theorem excludedDegree :
+    ∃ S, Oracle.Adaptive Oracle.second S ∧ ¬ Oracle.Adaptive S Oracle.second ∧
+      Oracle.Adaptive S Oracle.third ∧ ¬ Oracle.Adaptive Oracle.third S ∧
+      ∀ X : T → Prop, Ber.Enumerable X →
+        ¬ (Oracle.Adaptive (Ber.AtPair (agrees (Active X))) S ∧
+          Oracle.Adaptive S (Ber.AtPair (agrees (Active X)))) := by
+  have ⟨⟨a,b⟩,u,v⟩ := Generic.interval Oracle.second
+  simp only [Oracle.adaptive_iff]
+  refine ⟨_,a,b,u,v,fun X d z => ?_⟩
+  have h : agrees (Active X) = NamedEquiv (SA X) :=
+    funext fun _ => funext fun _ => propext (compare _ _ _)
+  rw [h] at z
+  exact Generic.exclude (Divergent.projects d) ⟨z.1.flip,z.2.trans (by
+    have k := (Oracle.Reduces.refl (Oracle.neg (Spectrum.decision X))).flip
+    rwa [Divergent.doubleNeg] at k)⟩
 
 end TLCA18

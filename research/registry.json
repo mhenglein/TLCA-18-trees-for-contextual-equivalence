@@ -1175,6 +1175,23 @@
         "research/PLAN.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A017",
+      "title": "An excluded intermediate degree",
+      "status": "active",
+      "path": "research/approaches/A017.md",
+      "owner": "Codex TLCA-18-exclusion",
+      "next_step": "Test the projection condition on a relative generic",
+      "depends_on": [
+        "A016",
+        "C026",
+        "C029"
+      ],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -73,7 +73,7 @@ def verify(root):
                "PairedLink", "PairedList", "PairedFrame", "PairedDegree",
                "DivergentFloor", "DivergentTests", "DivergentClosure", "DivergentEquality",
                "DivergentCodes", "DivergentCost", "DivergentEnumeration", "DivergentProjection",
-               "TLCA18")
+               "GenericWords", "GenericDecision", "GenericCover", "TLCA18")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)

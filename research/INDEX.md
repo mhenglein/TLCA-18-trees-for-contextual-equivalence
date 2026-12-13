@@ -70,6 +70,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-18-dark
   - Next: Test whether disagreement here is a difference of two sets enumerable in the second jump
 
+- [A017: An excluded intermediate degree](../research/approaches/A017.md) (active)
+  - Owner: Codex TLCA-18-exclusion
+  - Next: Test the projection condition on a relative generic
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)

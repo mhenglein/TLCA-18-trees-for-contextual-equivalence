@@ -57,3 +57,5 @@ Follow [A013](approaches/A013.md) on [Q001](questions/Q001.md). Check both stric
 [A015](approaches/A015.md) tests the first interval with frozen targets. [Issue 67](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/67) covers separate review and verification for C029 and C030. [Issue 66](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/66) records the permanent journal style and standalone LaTeX package for all papers. Complete the ongoing investigation before changing earlier manuscripts. Use journal style for new articles.
 
 [A016](approaches/A016.md) tests a necessary difference-of-enumerations condition on pairs without weak head forms. Keep the realization question open. See [issue 68](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/68) for formalization and [issue 69](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/69) for the independent computability question.
+
+[A017](approaches/A017.md) tests whether the necessary condition of A016 excludes an intermediate degree. Publish the two implications together if verified.
