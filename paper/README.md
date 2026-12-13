@@ -15,3 +15,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 ## When is one replacement enough?
 
 [Three-page note](../output/pdf/sites.pdf) · [Proof](../research/claims/C012.md). Use `python3 paper/sites.py` with the same fonts. The links to its Lean statements are pinned at 12a82d5.
+
+## Which lambda theories are representable?
+
+[Four-page note](../output/pdf/representation.pdf) · [Proof](../research/claims/C013.md). Run `python3 paper/representation.py` with the same fonts. The links to the local Lean statements are pinned at dc132e1. The last page gives the capture argument and specifies the two programs.

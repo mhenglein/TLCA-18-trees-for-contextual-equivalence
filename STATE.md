@@ -32,4 +32,4 @@ Codex TLCA-18-sites owns [C012](research/claims/C012.md) under issues 17 and 20 
 
 ## Other theories
 
-Codex TLCA-18-represent owns [C013](research/claims/C013.md) under issues 18 and 20 at bfef0a0 plus the reviewed integration at be85f9a. The three named theories are excluded for every X. The general criterion combines a subset of classes with a finite reduction graph test. Local checks passed. Independent review and combined replay pending.
+Codex TLCA-18-represent owns [C013](research/claims/C013.md) under issues 18 and 20 at bfef0a0 plus the reviewed integration at be85f9a. The three named theories are excluded for every X. The general criterion combines a subset of classes with a finite reduction graph test. [Review](reviews/representation.md) and [combined replay](results/representation.json) passed. Lean proves the uniform Boolean transformations. Their program interpretation is mathematical. Paths released to TLCA-18-unify at integration.

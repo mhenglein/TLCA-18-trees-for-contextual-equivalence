@@ -337,10 +337,10 @@
     {
       "id": "C013",
       "title": "Other lambda theories",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C013.md",
-      "owner": "Codex TLCA-18-represent",
-      "next_step": "Check the tree clauses, program transformations and algebraic criterion",
+      "owner": "Released",
+      "next_step": "Recheck if the observed predicate or tree definitions change",
       "depends_on": [
         "C001",
         "C007",
@@ -350,9 +350,13 @@
         "verification/Obstructions.lean",
         "verification/Basis.lean",
         "verification/Representation.lean",
-        "verification/axioms.json"
+        "verification/axioms.json",
+        "results/representation.json",
+        "output/pdf/representation.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/representation.md"
+      ]
     },
     {
       "id": "C014",
