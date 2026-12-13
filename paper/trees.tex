@@ -102,7 +102,7 @@ at any iteration type.
 The bare \(B_s\) takes its three arguments, then selects \(\lambda z.\,B_{s+1}\,I\) on true
 and \(B_{s+1}\) on false. In either case the deterministic weak-head run takes \(B_s\,I\)
 to \(B_{s+1}\,I\). An event consumes I at the
-root and replaces it. Infinitely many events imply root activity. Indeed any full reduction to top
+root and replaces it. Infinitely many events imply root activity, using Peng’s observation after Theorem 3.6. Any full reduction to top
 factors through a weak-head prefix already at top, which excludes a later root redex. After silence,
 each bare \(B_{s}\) still passes a whole redex when W takes n. The bare tail is therefore root
 active. The row then has tree \(\bot\) applied to I, just like \(\Omega\) I, where \(\Omega\) =
@@ -332,7 +332,7 @@ blank, using respectively jumps 1, 2, 3 and 3. Any further address below a leaf 
 
 For relative mode with an enumerable X, absence of a difference means silence. Test unrestricted
 strong activity at blank by the third jump. If false there is no floor anywhere, by Peng’s
-synchronized floor theorem (page 8). Otherwise find a finite floor trace there by enumeration with a
+Lemma 3.4 and Proposition 3.5 (page 8 here). Otherwise find a finite floor trace there by enumeration with a
 second-jump check of root activity. Replay its finite head steps and operator projections on each
 assignment. Silence ensures that the same steps exist, so this gives all permanent arguments
 effectively. Uniqueness gives the same list at each board as any classical choice. With that trace fixed, P is enumerable on finite tuples of codes, testing each argument for reachability of X.
@@ -439,13 +439,11 @@ floor criterion used on pages 3–4. It avoids assuming stability of X under red
 At every answer prefix the family f is a symbolic Form with Bound n, by Peng’s Panel.answer and
 read\_correct, for any input, including open terms and capturing binders. For relative mode
 scout\_weak identifies each differing slot with a visit. No slot beyond the bound can differ.
-So if all screens agree, f is silent. By Peng’s synchronization
-lemma, each weak-head step at blank follows the same contraction position at every board.
+So if all screens agree, f is silent. By Peng’s Lemma 3.4 and Proposition 3.5, each weak-head step at blank follows the same contraction position at every board.
 Application decomposition and the remaining
 operator inherit silence. At the end, root activity transfers by invariance of top success
 across the silent family. This is Form.floor. For a silent Form,
-a floor on any board yields argument functions giving floors on every board, independently of X. Given the trace, evaluation on a tuple of n codes is
-ordinary finite computation. No oracle is needed inside the enumeration of P on page 6.
+a floor on any board yields argument functions giving floors on every board, independently of X. Given that trace, extracting the arguments from n codes terminates. Reachability into an enumerable X is only semidecidable. This suffices for P on page 6.
 
 \heading{The finite simulation on page 4}
 
