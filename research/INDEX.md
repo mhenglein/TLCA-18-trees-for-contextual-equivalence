@@ -52,9 +52,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-18-classification
   - Next: Independent review and clean kernel replay
 
-- [C008: Subterm coverage and independent controls](../research/claims/C008.md) (conjectured)
+- [C008: Persistent subterms and independent controls](../research/claims/C008.md) (supported)
   - Owner: Codex TLCA-18-classification
-  - Next: Prove and test against counterexamples
+  - Next: Independent review and clean kernel replay
+
+- [C009: The limits of finite membership information](../research/claims/C009.md) (supported)
+  - Owner: Codex TLCA-18-classification
+  - Next: Independent review and clean kernel replay
 
 ## Experiments
 

@@ -49,7 +49,8 @@ def verify(root):
     lean = ("lake", "env", "lean", "-DwarningAsError=true")
     report = output(*lean, "Audit.lean")
     roots = output(*lean, "ExportRoots.lean").splitlines()
-    for module in ("Universal", "Finite", "Classification", "TLCA18"):
+    modules = ("Universal", "Finite", "Classification", "ConsequencesX", "Labels", "TLCA18")
+    for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)
         run(*lean, "-o", f".lake/build/lib/lean/{module}.olean", source)

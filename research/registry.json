@@ -205,16 +205,34 @@
     },
     {
       "id": "C008",
-      "title": "Subterm coverage and independent controls",
-      "status": "conjectured",
+      "title": "Persistent subterms and independent controls",
+      "status": "supported",
       "path": "research/claims/C008.md",
       "owner": "Codex TLCA-18-classification",
-      "next_step": "Prove and test against counterexamples",
+      "next_step": "Independent review and clean kernel replay",
       "depends_on": [
         "C007"
       ],
       "evidence": [
-        "research/approaches/A004.md"
+        "verification/ConsequencesX.lean",
+        "verification/axioms.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C009",
+      "title": "The limits of finite membership information",
+      "status": "supported",
+      "path": "research/claims/C009.md",
+      "owner": "Codex TLCA-18-classification",
+      "next_step": "Independent review and clean kernel replay",
+      "depends_on": [
+        "C007",
+        "C005"
+      ],
+      "evidence": [
+        "verification/Labels.lean",
+        "verification/axioms.json"
       ],
       "reviews": []
     }
