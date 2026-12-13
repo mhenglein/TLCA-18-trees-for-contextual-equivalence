@@ -1,4 +1,62 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Preliminary search and finite folds",
+      "status": "abandoned",
+      "path": "research/approaches/A001.md",
+      "owner": "Codex TLCA-18-verification",
+      "next_step": "Keep superseded",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Check Peng’s first-visit trees",
+      "status": "active",
+      "path": "research/approaches/A002.md",
+      "owner": "Codex TLCA-18-verification",
+      "next_step": "Review and replay",
+      "depends_on": [],
+      "evidence": [
+        "research/PLAN.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "All five finite statements",
+      "status": "supported",
+      "path": "research/claims/C001.md",
+      "owner": "Codex TLCA-18-verification",
+      "next_step": "Review and replay",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "verification/TLCA18.lean",
+        "verification/axioms.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "Coinductive extension to infinite targets",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "Codex TLCA-18-verification",
+      "next_step": "Review and replay",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    }
+  ]
 }

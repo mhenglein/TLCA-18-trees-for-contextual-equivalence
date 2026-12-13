@@ -1,37 +1,5 @@
-# Current research state
+# TLCA 18 verification
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+Peng supplies an existing solution. The [five finite statements](verification/TLCA18.lean) compiled locally. [Infinite targets](research/claims/C002.md) have a separate interpretation. No original theorem claimed.
 
-## Problem
-
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+Codex TLCA-18-verification owns integration, checks and source notes from da98e99 under [issue 5](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/5). The preliminary attempt released its paths. Fresh replay, review and integration pending. See [plan](research/PLAN.md).

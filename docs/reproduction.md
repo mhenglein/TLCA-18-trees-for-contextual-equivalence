@@ -67,7 +67,7 @@ hand.
 To reproduce the exact local `HEAD`, with no uncommitted changes:
 
 ```sh
-python3 scripts/reproduce.py --output /tmp/research-reproduction
+python3 scripts/reproduce.py --output /tmp/TLCA-18-reproduction
 ```
 
 Reproduction always runs the registered manifest. Add `--formal` to also run
@@ -75,7 +75,7 @@ the pinned formal job:
 
 ```sh
 python3 scripts/reproduce.py \
-  --output /tmp/research-reproduction \
+  --output /tmp/TLCA-18-reproduction \
   --formal
 ```
 

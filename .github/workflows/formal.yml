@@ -1,17 +1,17 @@
-name: Optional formal checks
+name: Peng proof replay
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "formal/**"
+      - "verification/**"
       - "scripts/check_formal.py"
       - "tests/test_formal.py"
       - ".github/workflows/formal.yml"
   pull_request:
     paths:
-      - "formal/**"
+      - "verification/**"
       - "scripts/check_formal.py"
       - "tests/test_formal.py"
       - ".github/workflows/formal.yml"
@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install Lean 4.33.1
+      - name: Install Lean 4.36.0
         shell: bash
         run: |
           set -euo pipefail
@@ -38,7 +38,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/elan-installer"
           tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan-installer"
           export ELAN_HOME="$RUNNER_TEMP/elan-home"
-          "$RUNNER_TEMP/elan-installer/elan-init" -y --default-toolchain v4.33.1 --no-modify-path
+          "$RUNNER_TEMP/elan-installer/elan-init" -y --default-toolchain v4.36.0 --no-modify-path
           echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
           echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
           "$ELAN_HOME/bin/elan" --version

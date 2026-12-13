@@ -1,100 +1,21 @@
-# Frontier research template
+# TLCA 18 · First-visit trees
 
-This repository is a starter for a hard, open research problem. It keeps the
-scientific state, attempted routes, evidence, reviews, and reproducibility
-checks in one clone that humans and agents can share.
+**Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
-It is a new implementation inspired by the structure and working practices of
-[subtype-entailment](https://github.com/mhenglein/subtype-entailment), especially
-its stable research records, explicit uncertainty, independent checking, and
-fresh-clone reproduction. The reference snapshot was commit
-`7df2216127d065e952e6b639a4074608df78ba7c`.
+Take Ω, the term that repeats its own beta step. Both Ω and Ω I fail weak head normalization. Yet Ω I already has top normal form because Ω can never become an abstraction. Now compare Ω I with Ω K, where I returns its argument and K returns the first of two. Four observations agree in every context. Relative activity with X = {I} separates them immediately. The permanent argument matters even though the computation never runs it.
 
-## Start a new problem
+[Five Lean statements](verification/TLCA18.lean) · [Proof guide](research/claims/C001.md) · [Infinite targets](research/claims/C002.md) · [Sources](sources/README.md) · [Status](STATE.md) · [Index](research/INDEX.md)
 
-Use [Use this template](https://github.com/mhenglein/frontier-research-template/generate)
-to create your own remote repository. If you are inspecting the starter itself,
-clone it read-only; do not push project work back to the template repository.
-Use Python 3.11 or newer. The default macOS `python3` can still be 3.9, so
-check `python3 --version` first.
+## Check the result
 
-```sh
-git clone https://github.com/YOUR-ACCOUNT/YOUR-PROBLEM.git my-problem
-cd my-problem
-python3 --version
-python3 scripts/check.py
-python3 scripts/research.py new A "First discriminating investigation"
-```
-
-Then edit `research/problem.md`, commit the problem statement, and create the
-first issue or workstream before doing substantial research.
-
-The repository can also be used as a GitHub template. Template settings do not
-transfer to a repository created from it, so enable Issues, Actions, and the
-research checks after the first workflow run. This template does not claim that
-branch protection or required reviews are active.
-
-## The working model
-
-`research/problem.md` defines the question and its scope. `STATE.md` is the
-short current frontier. `research/registry.json` is the canonical metadata for
-approaches (`Axxx`), claims (`Cxxx`), experiments (`Exxx`), and conjectures
-(`Qxxx`). `research/INDEX.md` is generated from that registry and is navigation,
-not a second source of truth.
-
-Each record names an owner, status, dependencies, evidence, reviews, and one
-next step. Use `UNKNOWN` when a bounded search does not decide the question.
-Record failed and inconclusive attempts so future work does not repeat them.
-
-```sh
-python3 scripts/research.py build
-python3 scripts/research.py check
-python3 scripts/research.py lookup A001  # after creating A001
-python3 scripts/check.py
-```
-
-`scripts/reproduce.py` makes a clean temporary clone of the exact committed
-checkout, reruns the base checks and registered experiments, and writes a
-machine-readable receipt. Add `--formal` to include the pinned Lean audit:
-
-Commit your problem setup and new records before running reproduction.
-
-```sh
-python3 scripts/reproduce.py --output /tmp/research-reproduction
-# With the pinned Lean toolchain installed:
-python3 scripts/reproduce.py --output /tmp/research-reproduction-formal --formal
-```
-
-The default checks skip registered research experiments with `NOT_RUN`. This
-keeps a fresh clone useful before a project has configured its experiment
-environment. See [the experiment protocol](docs/reproduction.md).
-
-Optional formal support lives under `formal/` and is documented in
-`formal/README.md`. If the pinned Lean toolchain is installed, run:
+With Git, Python 3.11+ and [Lean 4.36.0](verification/lean-toolchain) on PATH, run from the repository root.
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-Formal checking is evidence for the checked declarations. It does not replace
-an ordinary mathematical readback of definitions, quantifiers, hypotheses, or
-the route from the input to the conclusion.
+This fetches Peng's pinned Git revision in a fresh temporary directory, builds the proof and checks [exact axiom sets](verification/axioms.json). Lean and Nanoda check the same export. A [clean-clone check](docs/reproduction.md) also runs the repository tests.
 
-## First contribution
+Inputs and contexts may be open. X is arbitrary. The extension permits infinite targets with a published mathematical dependency for strong convergence. The construction need not be computable.
 
-Read `AGENTS.md`, `research/problem.md`, and `STATE.md`. Search the registry and
-existing approach records before opening a new route. Choose one exact question,
-write a short proof outline or falsification plan, and claim only the files you
-will edit. Use a named branch and separate worktree for implementation. Have an
-independent person or checker review important claims before moving them to
-`established` or `refuted`.
-
-The project is progressing when it discharges a named obligation, rules out a
-route, or improves the evidence for a claim. Commit counts, agent agreement,
-and green syntax checks are useful signals but are not scientific results.
-
-## License
-
-The template is intended to be released under the MIT License. The repository's
-`LICENSE` file is the legal source for that grant; add or retain it when you
-publish a derived project.
+AI-assisted verification using the [frontier research template](https://github.com/mhenglein/frontier-research-template). Credit Peng for the solution.

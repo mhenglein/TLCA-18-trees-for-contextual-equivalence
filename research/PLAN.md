@@ -1,30 +1,11 @@
-# Research plan
+# Scope and verification plan
 
-This plan records priorities, not assignments. Current ownership belongs in
-`STATE.md` and `research/registry.json`.
+13 December 2026, Codex, base da98e995e333c68cdf31cbad3da52c23db531ef1.
 
-## Priority order
+- A001. Check for an existing solution before pursuing finite-state folds. Stop if found.
+- A002. Compare Peng Theorem 1.1 with each row of the original. First unpack weak head success using ordinary beta steps. Repeat for top, strong, relative strong and head activity. Check named capture, repeated uses and finite separation. A single hidden closedness or stability assumption would fail the comparison.
+- C001. Import the pinned upstream proof. Check both implications on all finite inputs. Test capture, open terms, nonconstant probes, and a redex-sensitive X. Reject any disagreement, unexpected axiom or failed kernel replay.
+- C002. Inspect the coinductive extension against the cited strong convergence convention. Separate the Lean bridge from the external theorems. Do not infer a theorem about infinite inputs.
+- Compare independent paper reconstruction and source review. Record dissent. Reproduce from clean Git, verify linked sources and remote checks. No new research unless a specific gap survives.
 
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
-
-## Route template
-
-For each route, record:
-
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
-
-## Decision log
-
-| Date | Decision | Evidence | Consequence |
-|---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+This is a proof audit. No search bound or decision procedure applies.

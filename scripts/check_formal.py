@@ -1,133 +1,89 @@
-#!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
-
-This is a proof-tool check, not a scientific completeness check. It fails when
-the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
-"""
-from __future__ import annotations
-
-import argparse
+"""Rebuild Peng at a fixed revision and replay the upstream and scope proofs."""
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parents[1] / "verification"
+URL = "https://github.com/Galuisss/first-visit-trees-lean.git"
+PIN = "8f335ecae545302588613fbad64c0ca75cc20dc6"
+VERSION = "leanprover/lean4:v4.36.0"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
-ROOT = Path(__file__).resolve().parents[1]
-FORMAL = ROOT / "formal"
-TOOLCHAIN = "v4.33.1"
-AUDIT = FORMAL / "audit.json"
+def audit(report, expected):
+    for name, deps in expected.items():
+        prefix = re.escape(repr(name))
+        matches = re.findall("^" + prefix + r" (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])$",
+                             report, re.MULTILINE)
+        if len(matches) != 1 or set(matches[0].split(", ") if matches[0] else []) != set(deps):
+            raise ValueError(f"Missing, duplicate or changed axiom report for {name}")
+        if not set(deps) <= ALLOWED:
+            raise ValueError(f"Unexpected axiom for {name}")
 
 
-def run(command: list[str], *, cwd: Path) -> str:
-    try:
-        completed = subprocess.run(
-            command,
-            cwd=cwd,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            check=False,
-        )
-    except FileNotFoundError as exc:
-        raise SystemExit(f"required command is unavailable: {command[0]}") from exc
-    if completed.returncode:
-        print(completed.stdout, end="")
-        raise SystemExit(f"command failed ({completed.returncode}): {' '.join(command)}")
-    return completed.stdout
+def verify(root):
+    def run(*args, **kw):
+        return subprocess.run(args, cwd=root, check=True, **kw)
 
+    def output(*args):
+        return run(*args, stdout=subprocess.PIPE, text=True).stdout.strip()
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-
-    for command in ("lake", "lean"):
-        if shutil.which(command) is None:
-            raise SystemExit(f"{command} is required; install the pinned Lean toolchain {TOOLCHAIN}")
-
-    declared = (FORMAL / "lean-toolchain").read_text(encoding="utf-8").strip()
-    if declared != TOOLCHAIN:
-        raise SystemExit(f"formal/lean-toolchain must pin {TOOLCHAIN}, found {declared!r}")
-
-    runtime = run(["lake", "env", "lean", "--version"], cwd=FORMAL)
-    match = re.search(r"Lean \(version ([0-9]+\.[0-9]+\.[0-9]+)(?:,|\))", runtime)
-    if not match or match.group(1) != TOOLCHAIN.removeprefix("v"):
-        raise SystemExit(
-            f"runtime Lean version mismatch; expected {TOOLCHAIN.removeprefix('v')}, "
-            f"got {runtime.strip()!r}"
-        )
-
-    run(["lake", "build"], cwd=FORMAL)
-
-    try:
-        inventory = json.loads(AUDIT.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise SystemExit(f"cannot read formal audit inventory {AUDIT}: {exc}") from exc
-    version = inventory.get("version") if isinstance(inventory, dict) else None
-    declarations = inventory.get("declarations") if isinstance(inventory, dict) else None
-    if version != 1 or not isinstance(declarations, list) or not declarations:
-        raise SystemExit("formal/audit.json must contain version 1 and a non-empty declarations list")
-    names: list[str] = []
-    modules: set[str] = set()
-    for entry in declarations:
-        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
-            raise SystemExit("every formal audit declaration needs a name")
-        if not isinstance(entry.get("module"), str) or not isinstance(entry.get("allowed_axioms"), list):
-            raise SystemExit(f"malformed formal audit declaration: {entry!r}")
-        name = entry["name"]
-        module = entry["module"]
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", name):
-            raise SystemExit(f"invalid formal audit declaration name: {name!r}")
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", module):
-            raise SystemExit(f"invalid formal audit module name: {module!r}")
-        if not (name == module or name.startswith(module + ".")):
-            raise SystemExit(f"audit declaration {name!r} is outside module {module!r}")
-        if any(not isinstance(axiom, str) or not re.fullmatch(
-            r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", axiom
-        ) for axiom in entry["allowed_axioms"]):
-            raise SystemExit(f"malformed allowed_axioms for {name!r}")
-        if "sorryAx" in entry["allowed_axioms"]:
-            raise SystemExit(f"sorryAx cannot be allowlisted for {name}")
-        module_path = FORMAL / (module.replace(".", "/") + ".lean")
-        if not module_path.is_file():
-            raise SystemExit(f"formal audit module does not exist: {module}")
-        if name in names:
-            raise SystemExit(f"duplicate formal audit declaration: {name}")
-        names.append(name)
-        modules.add(module)
-
-    for module in sorted(modules):
-        run(["lake", "build", f"+{module}"], cwd=FORMAL)
-
-    audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
-    for entry in declarations:
-        name = entry["name"]
-        allowed = set(entry["allowed_axioms"])
-        no_axioms = f"'{name}' does not depend on any axioms" in audit
-        listed = re.search(rf"'{re.escape(name)}' depends on axioms: \[([^]]*)\]", audit)
-        actual = set() if no_axioms else (
-            {item.strip() for item in listed.group(1).split(",") if item.strip()}
-            if listed else None
-        )
-        if actual is not None and "sorryAx" in actual:
-            print(audit, end="")
-            raise SystemExit(f"axiom audit failed for {name}; sorryAx is never permitted")
-        if actual is None or actual != allowed:
-            print(audit, end="")
-            raise SystemExit(
-                f"axiom audit failed for {name}; expected {sorted(allowed)}, "
-                f"found {sorted(actual) if actual is not None else 'unreported'}"
-            )
-
-    # Recheck each compiled module with Lean's kernel checker. This consumes the
-    # .olean emitted by `lake build`; it does not re-elaborate source files.
-    for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
-    return 0
+    run("git", "init", "-q")
+    run("git", "fetch", "-q", "--depth=1", URL, PIN)
+    run("git", "checkout", "-q", "--detach", "FETCH_HEAD")
+    if output("git", "rev-parse", "HEAD") != PIN:
+        raise ValueError("Wrong upstream revision")
+    for folder in (root, HERE):
+        if (folder / "lean-toolchain").read_text().strip() != VERSION:
+            raise ValueError("Toolchain pin changed")
+    version = output("lake", "env", "lean", "--version")
+    if not version.startswith("Lean (version 4.36.0,"):
+        raise ValueError(version)
+    print(PIN, version, flush=True)
+    run("lake", "build", "--wfail")
+    lean = ("lake", "env", "lean", "-DwarningAsError=true")
+    report = output(*lean, "Audit.lean")
+    roots = output(*lean, "ExportRoots.lean").splitlines()
+    shutil.copyfile(HERE / "TLCA18.lean", root / "TLCA18.lean")
+    run(*lean, "-o", ".lake/build/lib/lean/TLCA18.olean", "TLCA18.lean")
+    expected = json.loads((HERE / "axioms.json").read_text())
+    local = [n for n in expected if n.startswith("TLCA18.")]
+    (root / "Scope.lean").write_text("import TLCA18\n" + "".join(
+        f"#check {n}\n#print axioms {n}\n" for n in local))
+    report += "\n" + output(*lean, "Scope.lean")
+    print(report, flush=True)
+    audit(report, expected)
+    if set(expected) - set(roots + local):
+        raise ValueError("Audited declarations missing from export roots")
+    policy = json.loads((root / "nanoda.json").read_text())
+    if set(policy["permitted_axioms"]) != ALLOWED or policy["unpermitted_axiom_hard_error"] is not True:
+        raise ValueError("Unexpected Nanoda policy")
+    proof = root / "proof.ndjson"
+    with proof.open("wb") as f:
+        run("lake", "env", "leanexport", "TLCA18", "--", *roots, *local, stdout=f)
+    accepted = output("lake", "env", "leanchecker", "--from-export", str(proof))
+    print(accepted, flush=True)
+    with proof.open("rb") as f:
+        nano = run("lake", "env", "nanoda_bin", "nanoda.json", stdin=f,
+                   stdout=subprocess.PIPE, text=True).stdout
+    print(nano, flush=True)
+    count = re.search(r"Checked ([1-9][0-9]*) declarations with no errors", nano)
+    if not count or "Lean default kernel accepts the solution" not in accepted:
+        raise ValueError("Missing kernel acceptance")
+    with proof.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    print(json.dumps(dict(upstream=PIN, lean=version, scope_roots=len(local),
+                          upstream_roots=len(roots), audited=len(expected),
+                          declarations=int(count[1]), export_sha256=digest,
+                          leanchecker="PASS", nanoda="PASS"), sort_keys=True))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    os.environ["LEAN_NUM_THREADS"] = "2"
+    with tempfile.TemporaryDirectory(prefix="TLCA-18-replay-") as folder:
+        verify(Path(folder))

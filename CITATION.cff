@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this template, cite the repository and the exact commit used. Cite original scientific sources separately."
-title: "Frontier research template"
+message: "If you use this verification, cite the repository and the exact commit used. Cite original scientific sources separately."
+title: "TLCA 18 verification of Peng’s first-visit trees"
 type: software
 authors:
   - family-names: Henglein
     given-names: Marcus
-repository-code: "https://github.com/mhenglein/frontier-research-template"
+repository-code: "https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence"
 license: MIT

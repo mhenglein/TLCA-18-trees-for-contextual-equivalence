@@ -33,7 +33,7 @@ def reproduce(root: Path, output: Path, formal: bool = False) -> dict:
                "formal": "NOT_RUN", "gate": "FAIL", "commands": [],
                "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test."}
     try:
-        with tempfile.TemporaryDirectory(prefix="research-reproduction-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="TLCA-18-reproduction-") as temporary:
             clone = Path(temporary) / "checkout"
             subprocess.run(["git", "clone", "--quiet", "--no-local", "--", str(root.resolve()), str(clone)], check=True)
             subprocess.run(["git", "checkout", "--quiet", "--detach", revision], cwd=clone, check=True)
@@ -83,8 +83,7 @@ def reproduce(root: Path, output: Path, formal: bool = False) -> dict:
     receipt["status"] = ("FAIL" if receipt["gate"] == "FAIL" else
                          "INCONCLUSIVE" if research_status == "INCONCLUSIVE" else
                          "INFRASTRUCTURE_ONLY" if research_status == "NOT_RUN" else "PASS")
-    # A formal infrastructure smoke proof is reported separately, never as a
-    # research result. Read the named declaration inventory for its exact scope.
+    # Formal replay has its own verdict, separate from experiments.
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
 
