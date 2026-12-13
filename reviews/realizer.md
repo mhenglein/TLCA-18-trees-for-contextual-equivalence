@@ -28,4 +28,4 @@ The reviewer accepted both the positive reduction to Church zero and the negativ
 
 ## Reproduction
 
-All 491 axiom sets matched, with no addition to the three allowed Lean axioms. The [clean receipt](../results/realizer.json) reports 29 infrastructure tests and 4,882 declarations accepted by both kernels. The linked statements, the four rendered pages and the 39 PDF links were checked. The proof constructs an existential witness. It does not print or time an expanded lambda expression. The ordinary numerical hierarchy and program-index arguments remain separate.
+All 491 axiom sets matched, with no addition to the three allowed Lean axioms. The [clean receipt](../results/realizer.json) reports 29 infrastructure tests and 4,882 declarations accepted by both kernels. The linked statements, the four rendered pages and the 39 PDF links were checked. The proof constructs an existential witness. It does not print or time an expanded lambda expression. The [later review](indices.md) covers the numerical hierarchy and program indices.

@@ -278,6 +278,27 @@
       ]
     },
     {
+      "id": "A006",
+      "title": "Numerical index complexity",
+      "status": "completed",
+      "path": "research/approaches/A006.md",
+      "owner": "Released",
+      "next_step": "Check the numbering laws before transferring the result",
+      "depends_on": [
+        "C011",
+        "C015"
+      ],
+      "evidence": [
+        "research/PLAN.md",
+        "sources/README.md",
+        "results/indices.json",
+        "output/pdf/indices.pdf"
+      ],
+      "reviews": [
+        "reviews/indices.md"
+      ]
+    },
+    {
       "id": "C010",
       "title": "The recognition boundary",
       "status": "established",
@@ -303,7 +324,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "Released",
-      "next_step": "Keep program index interpretation distinct from the verified numerical search",
+      "next_step": "Use C018 and C019 for the numerical index theorems",
       "depends_on": [
         "A005"
       ],
@@ -317,11 +338,14 @@
         "results/boundaries.json",
         "output/pdf/boundaries.pdf",
         "verification/UnboundedSearch.lean",
-        "results/realizer.json"
+        "results/realizer.json",
+        "verification/IndexTheorem.lean",
+        "results/indices.json"
       ],
       "reviews": [
         "reviews/boundaries.md",
-        "reviews/realizer.md"
+        "reviews/realizer.md",
+        "reviews/indices.md"
       ]
     },
     {
@@ -447,6 +471,100 @@
       ],
       "reviews": [
         "reviews/effective.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "One application suffices to test separation under return",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "Released",
+      "next_step": "Keep the tester open and both arguments closed",
+      "depends_on": [
+        "A006",
+        "C007"
+      ],
+      "evidence": [
+        "verification/ApplicationTest.lean",
+        "verification/Classification.lean",
+        "verification/axioms.json",
+        "results/indices.json",
+        "output/pdf/indices.pdf"
+      ],
+      "reviews": [
+        "reviews/indices.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "Π₃-completeness for numerical recovery indices",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "Released",
+      "next_step": "Preserve the concrete program and graph definitions",
+      "depends_on": [
+        "C017",
+        "C011",
+        "C015"
+      ],
+      "evidence": [
+        "verification/Numeric.lean",
+        "verification/Arithmetic.lean",
+        "verification/Course.lean",
+        "verification/ListCodes.lean",
+        "verification/TermCodes.lean",
+        "verification/TreeRec.lean",
+        "verification/BetaCodes.lean",
+        "verification/DiagonalCodes.lean",
+        "verification/FrameCodes.lean",
+        "verification/Waves.lean",
+        "verification/Bounds.lean",
+        "verification/NormalForms.lean",
+        "verification/IndexSets.lean",
+        "verification/Completeness.lean",
+        "verification/Schemes.lean",
+        "verification/Certificates.lean",
+        "verification/SingleSearch.lean",
+        "verification/IndexTheorem.lean",
+        "verification/Kleene.lean",
+        "verification/TLCA18.lean",
+        "verification/axioms.json",
+        "results/indices.json",
+        "output/pdf/indices.pdf"
+      ],
+      "reviews": [
+        "reviews/indices.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Π₂-completeness of return and a reduction from totality",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "Released",
+      "next_step": "Distinguish the totality reduction from the stronger separation bound",
+      "depends_on": [
+        "A006",
+        "C011",
+        "C018"
+      ],
+      "evidence": [
+        "verification/ClockCodes.lean",
+        "verification/Complexity.lean",
+        "verification/Waves.lean",
+        "verification/Bounds.lean",
+        "verification/NormalForms.lean",
+        "verification/IndexSets.lean",
+        "verification/Completeness.lean",
+        "verification/SingleSearch.lean",
+        "verification/IndexTheorem.lean",
+        "verification/Kleene.lean",
+        "verification/axioms.json",
+        "results/indices.json",
+        "output/pdf/indices.pdf"
+      ],
+      "reviews": [
+        "reviews/indices.md"
       ]
     }
   ]

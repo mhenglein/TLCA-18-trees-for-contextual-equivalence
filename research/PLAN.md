@@ -25,3 +25,7 @@ This is a proof audit. No search bound or decision procedure applies.
 The results are [C010](claims/C010.md), [C011](claims/C011.md), [C012](claims/C012.md), [C013](claims/C013.md) and [C014](claims/C014.md). The [replay log](../results/README.md) lists the exact proof boundaries and clean checks. See the individual claims for the program interpretation of the effective results.
 
 Two further Lean checks strengthen this verification. [C015](claims/C015.md) proves that the term used in C011 and C012 exists. [C016](claims/C016.md) supplies closed program witnesses in the two translations of C013.
+
+## Numerical program indices
+
+[A006](approaches/A006.md) closes the gap between the logical reduction and a numerical hierarchy theorem. First reduce separation to [one application](claims/C017.md). Verify PR coding, a finite certificate checker, specialization and single search. Derive [Π₃-completeness](claims/C018.md) and [Π₂-completeness](claims/C019.md) for concrete indices. Prove equivalence to classical partial recursion for both matrices and reductions. Check both outcomes, partiality and capture, then compare independent readings with the [combined proof replay](../results/indices.json).

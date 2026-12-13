@@ -1,6 +1,12 @@
 # Replay evidence
 
-## Closed program criterion and combined proof check
+## Numerical completeness and combined proof check
+
+The [clean replay](indices.json) at [5ce355d](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/5ce355df1fa7d36d8e62038c9a9207e12e1e082a) covers every proof through [C019](../research/claims/C019.md). On 13 December 2026 all 29 repository tests, the formal check and the gate passed on macOS arm64. Lean 4.36.0 and Nanoda both accepted 5,444 declarations. Exact axiom sets matched for 65 upstream and 673 local declarations. [TLCA18.classical_index_complete](../verification/TLCA18.lean#L106) uses only `propext`, `Classical.choice` and `Quot.sound`. The [review](../reviews/indices.md) records what these checks cover.
+
+Run `python3 scripts/reproduce.py --formal --output ../TLCA-18-index-check` in a clean checkout with the toolchain on PATH and a fresh output directory. The compact receipt retains hashes for all 49 proof inputs and runner files, plus the final formal report. No experiments were registered. The template reports that empty experiment scope separately from the passed formal check.
+
+## Closed program criterion
 
 The [clean checkout](effective.json) at [fa6b41b](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fa6b41ba4ad9a6d72ffa47867d64d36eac84fde8) includes every proof through [C016](../research/claims/C016.md). On 13 December 2026 the 29 repository tests, formal check and gate passed on macOS arm64. The exact axiom sets matched for 65 upstream and 445 local declarations. Lean 4.36.0 and Nanoda each accepted the same 4,918 declarations. The receipt gives the commands, source hashes and export digest. No experiments were registered. The [review](../reviews/effective.md) covers both directions of the criterion.
 

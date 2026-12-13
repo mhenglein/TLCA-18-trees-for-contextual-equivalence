@@ -26,6 +26,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Recheck on a source change or a specific objection
 
+- [A006: Numerical index complexity](../research/approaches/A006.md) (completed)
+  - Owner: Released
+  - Next: Check the numbering laws before transferring the result
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)
@@ -70,7 +74,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C011: Computational complexity of recovery](../research/claims/C011.md) (established)
   - Owner: Released
-  - Next: Keep program index interpretation distinct from the verified numerical search
+  - Next: Use C018 and C019 for the numerical index theorems
 
 - [C012: Number of replacement sites](../research/claims/C012.md) (established)
   - Owner: Released
@@ -91,6 +95,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C016: The criterion with closed deciding programs](../research/claims/C016.md) (established)
   - Owner: Released
   - Next: Keep the representation model explicit
+
+- [C017: One application suffices to test separation under return](../research/claims/C017.md) (established)
+  - Owner: Released
+  - Next: Keep the tester open and both arguments closed
+
+- [C018: Π₃-completeness for numerical recovery indices](../research/claims/C018.md) (established)
+  - Owner: Released
+  - Next: Preserve the concrete program and graph definitions
+
+- [C019: Π₂-completeness of return and a reduction from totality](../research/claims/C019.md) (established)
+  - Owner: Released
+  - Next: Distinguish the totality reduction from the stronger separation bound
 
 ## Experiments
 

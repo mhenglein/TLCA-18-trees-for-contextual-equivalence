@@ -2,7 +2,7 @@
 
 **Xuyang Peng gives trees for all five observations on finite pure lambda terms.** This repository checks the scope of [Peng’s paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against [TLCA Problem 18](https://tlca.di.unito.it/opltlca/problem18.pdf).
 
-The follow-up studies how the set X in the fourth observation changes the resulting equality. Start with [two examples](output/pdf/two-tests.pdf) or the [exact characterization of X](output/pdf/classification.pdf). The [combined check](results/effective.json) covers the Lean statements from every section below.
+The follow-up studies how the set X in the fourth observation changes the resulting equality. Start with [two examples](output/pdf/two-tests.pdf) or the [exact characterization of X](output/pdf/classification.pdf). The [combined check](results/indices.json) covers the Lean statements from every section below.
 
 ## Original question and verification
 
@@ -45,11 +45,15 @@ This follow-up uses Peng's framework. See [related work](sources/README.md#class
 
 ## How hard is recovery?
 
-[Four pages and appendix](output/pdf/boundaries.pdf) · [Full proof](research/claims/C011.md) · [Lean reduction](verification/Coding.lean#L102) · [Review](reviews/boundaries.md) · [Replay](results/boundaries.json)
+[Four pages and appendix](output/pdf/indices.pdf) · [End-to-end Lean theorem](verification/TLCA18.lean#L106) · [Proof guide](research/claims/C018.md) · [Review](reviews/indices.md) · [Clean replay](results/indices.json)
 
 The set of all terms (0 A) A, with 0 a free variable, recovers beta conversion. Its test makes [one literal comparison](research/claims/C010.md) of two subtrees. A bottom-up finite state recognizer cannot work.
 
-Given a program deciding membership, deciding whether X recovers beta conversion is **Π₃-complete**, even when return is guaranteed. Return alone is Π₂-complete. Lean verifies the logical upper and lower bounds and now supplies the required term. The interpretation using program indices and the arithmetical hierarchy is mathematical.
+**Recovery is Π₃-complete.** Given a program number, require total bit output and recovery of beta conversion. Lean proves both bounds, including the coding of terms, programs and computable reductions. The [equivalence with partial recursion](verification/Kleene.lean#L234) covers arbitrary partial programs. The [hardness proof](verification/Kleene.lean#L296) always produces total programs with primitive recursive membership and return. It leaves only separation to decide.
+
+The same complexity holds for [computably enumerable parameters](verification/IndexTheorem.lean#L31) and for [primitive recursive syntax](verification/Certificates.lean#L198). [Return alone](research/claims/C019.md) is Π₂-complete. These results classify sets of program numbers. They give no time bound.
+
+Under return, [one application](research/claims/C017.md) suffices to test separation on each closed pair. The tester can be open. See also the [earlier paper](output/pdf/boundaries.pdf) and [diagonal construction](research/claims/C011.md#matching-lower-bound).
 
 ## When is one replacement enough?
 

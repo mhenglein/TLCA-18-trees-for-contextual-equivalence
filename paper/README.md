@@ -31,3 +31,7 @@ Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The 
 ## Closed programs for both directions
 
 [Two-page addendum](../output/pdf/effective.pdf) · [Proof](../research/claims/C016.md). Run `python3 paper/effective.py` with the same fonts. Links point to the criterion and transformations at fa6b41b. Read this after the representation and closed-term papers.
+
+## Which programs recover beta conversion?
+
+[Four pages and appendix](../output/pdf/indices.pdf) · [Application test](../research/claims/C017.md) · [Numerical completeness](../research/claims/C018.md) · [Return](../research/claims/C019.md). Run `python3 paper/indices.py` with the same fonts. Lean links are pinned to 5ce355d. This note uses the earlier classification, diagonal construction and closed representative. It supplies the computability proof omitted from the earlier papers.
