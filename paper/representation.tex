@@ -1,0 +1,223 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{Which lambda theories are representable?}{4}{Relative strong activity}
+
+\begin{document}
+\noteBody{11.4}{16.2}{7.5}
+
+\notePage{Other theories}{Which lambda theories are representable?}
+
+Every parameter accepts \(\Omega\) = (\(\lambda\)x.x x)(\(\lambda\)x.x x) for relative strong
+activity. No parameter accepts its \(\eta\)-expansion \(\lambda\)x.\(\Omega\) x. This single
+distinction already rules out \(\beta\)\(\eta\)-conversion. Another distinction rules out both Böhm
+and Lévy–Longo tree equality. We give an exact criterion for any proposed theory, including when the
+parameter can be decidable.
+
+\heading{The observation}
+
+This follow-up treats only the fourth observation in \source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA 18}. Use finite pure terms, possibly open, up
+to bound renaming. A one-hole context may capture free names. All reductions are finite
+\(\beta\)-reductions in any position. For a set X, relative success means reaching R \(A_{1}\) …
+\(A_{n}\), where each \(A_{i}\) belongs to X and every reduct of R can reach a root redex. We call
+such R root-active. The empty list is allowed. A theory is represented when equality is precisely
+agreement on this success in every context.
+
+\(\Omega\) is itself root-active. An abstraction remains an abstraction under reduction, so cannot
+succeed. Already the empty context distinguishes the terms in the opening example.
+
+\heading{Two terms with the same bottom tree}
+
+Put I = \(\lambda\)x.x, G = \(\lambda\)x.x x I and T = G G. Then T takes one head step to T I. Its
+reducts consist exactly of T followed by finitely many copies of I. Indeed G and I are normal. The
+only contraction adds another I. No such reduct is an abstraction or has a variable head. Neither T
+nor \(\Omega\) has a weak head normal form. Neither has a head normal form either, since that would
+itself be a weak head normal form.
+
+Thus both terms give bottom under each of the \source{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=88}{two ordinary tree definitions}. This uses only their bottom clauses. A head
+normal form here means a variable head with arguments under a finite prefix of lambdas. Head
+activity in TLCA 18 is a different observation.
+
+Yet T fails for every X. Use the finite permanent argument list of \source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Xuyang Peng}. His results cover finite
+open de Bruijn terms. A \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Basic.lean\#L50}{weak head step} contracts the root or steps in the function position, never under a
+binder. Root-active terms have the empty list. If a term takes weak head steps to P Q and P has list
+l, prepend Q to l. Such a list is unique when it exists. A term succeeds precisely when it has a
+list and every entry reaches X. Given a list l for T, use T as P in the rule above. With Q = I and
+the step from T to T I, the rule gives T a second list, one longer. This contradicts uniqueness.
+
+The result excludes any relation identifying all terms without a weak head normal form. It also
+excludes every extension of the three proposed equalities.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L21}{noEta}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L37}{noFloor}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L74}{noWeak}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L95}{noWeakBottom}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Obstructions.lean\#L114}{noHeadBottom}\\
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L159}{Peng, Floor.push}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L212}{uniqueness}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L230}{floor\_iff}\sep
+\source{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=88}{Cerda, Definitions 2.30 and 2.31}\\
+\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{X. Peng, First-Visit Trees for Contextual Equivalence in the Lambda Calculus (2026), §2}\\
+\source{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=88}{R. Cerda, Taylor Approximation and Infinitary Lambda-Calculi (2024), p. 78}}
+
+\notePage{Characterization}{A test on the quotient}
+
+Let E be any congruence containing \(\beta\)-conversion. A congruence is an equivalence preserved by
+application on either side and by abstracting any specified free name. A subset of E-classes can be
+read as a predicate on terms constant on each class.
+
+\heading{Theorem}
+
+E is represented by some decidable X exactly when there is a subset Y of its classes with the
+following properties. Let P(t) mean that the finite permanent argument list of t exists and all its
+entries belong to Y.
+
+1. P is constant on E-classes.
+
+2. No strictly larger congruence preserves P.
+
+3. Y is computably enumerable on terms. A total Boolean program also decides Y(t) given t and any
+finite list containing t and closed under all single \(\beta\)-steps. Its answer on invalid data is
+immaterial.
+
+These are algebraic and program conditions, with no quantification over observing contexts. This is
+an existence criterion. It does not give a decision procedure for arbitrary E.
+
+\heading{Proof of the algebraic part}
+
+For any predicate P, agreement in all contexts is the largest congruence preserving it. This is the
+familiar \source{https://moraschini.github.io/files/2021/poset-all-logics-1.pdf\#page=4}{Leibniz congruence} argument. The empty context gives preservation. Composing contexts gives
+compatibility with both application positions and abstraction. Conversely, induction over a context
+shows any congruence preserving P implies agreement there. Page 4 gives the induction with capture.
+
+Suppose X represents E. Set Y = R(X), the terms reaching X. Relative success on \(\Omega\) t is
+exactly Y(t), by the one-entry list. This context makes Y constant on E-classes. Now P is precisely
+relative success, giving 1 and 2. Condition 3 follows on page 3.
+
+Conversely, page 3 builds a decidable X with R(X) = Y. Here Y is \(\beta\)-invariant since E
+contains \(\beta\). Thus P is relative success. By 1, agreement in all contexts contains E. By 2 it
+equals E.
+
+\heading{Positive example}
+
+Let X consist of \(\lambda\)z.z U U for closed U. A reduct of such a pair can return to X. Its two
+components reduce independently and confluence joins them. Thus R(X) is \(\beta\)-invariant by
+confluence. Peng’s stability criterion then gives contextual agreement on \(\beta\)-convertible
+terms. For open M and N, close both using the same prefix of binders, yielding A and B. Apply
+\(\Omega\) to a pair with fixed first component A and the prefixed hole second. The test succeeds
+for M. Success for N forces A and B to have a common reduct, hence M and N too after removing the
+prefix. See the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Universal.lean\#L182}{full theorem}.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L50}{plug}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L65}{nested}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L93}{criterion}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L116}{extract}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L121}{realize}}
+
+\notePage{Effective bases}{How to build the membership test}
+
+For every \(\beta\)-invariant Y, condition 3 is necessary and sufficient for Y = R(X) with X
+decidable. A finite closed graph means a finite list of terms containing all immediate reducts of
+all its vertices. It may include open terms and cycles. For example, \(\Omega\) alone gives such a
+graph.
+
+\heading{Necessity}
+
+Given a decider for X, enumerate paths to X by finite stages. Within a supplied closed graph all
+possible reducts remain inside it. Search just this graph. This decides Y on the promised inputs.
+Closure is itself testable by listing the finitely many one-step reducts of each vertex.
+
+\heading{Sufficiency}
+
+Rank a de Bruijn variable i by i+1. Give a lambda one plus its body rank and an application one plus
+the maximum child rank. The pool \(U_{n}\) of terms of rank at most n is finite and computable. For
+input t of rank n, accept if either of these finite tests succeeds.
+
+1. A term p in \(U_{n}\) has appeared in Y by stage n and reaches t along a path in \(U_{n}\).
+
+2. A sublist of \(U_{n}\) containing t is a closed graph on which the supplied program accepts t.
+
+Finite reachability can be checked by testing every subset containing the start and closed under the
+permitted edges. If all contain t, the reachable subset does too. The exhaustive version makes no
+claim of efficiency.
+
+Every accepted t belongs to Y by \(\beta\)-invariance or correctness on closed graphs. This gives
+R(X) contained in Y. Now take p enumerated at stage s. If a reduction from p attains rank at least
+s, stop at the first such point t. Its rank bounds the whole prefix and the enumeration time. Test 1
+accepts t, even if the prefix is empty.
+
+Otherwise every reduct has rank below s. Choose a reduct t of maximum rank. All reducts of p form a
+finite closed graph within the pool at that rank. Since t belongs to Y, test 2 accepts. The maximum
+is used only in the proof.
+
+\heading{Why both conditions matter}
+
+For each i put i unused binders over I to form a distinct normal numeral. Mark the \(\beta\)-classes
+of numerals with indices in an enumerable undecidable set. This union is enumerable and
+\(\beta\)-invariant. Each numeral is normal, so any basis must answer its membership directly. That
+would decide the index set. The \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/output/pdf/classification.pdf}{earlier test} on page 2 recovers \(\beta\). Rebuilding X from its two
+programs preserves Y = R(X).
+
+\highlight{\sffamily}{10.4}{14}{muted}{%
+Lean checks the two transformations for Boolean functions. Actual computable inputs give computable
+outputs because each program uses only bounded finite operations and calls to its inputs.}
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L114}{presentOk}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L158}{crossing}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L206}{recoverBasis}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L219}{mustDecide}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L147}{rebuilt}}
+
+\notePage{Proof details}{Capturing contexts and finite tests}
+
+\heading{Insertion and composition}
+
+Contexts are a hole, C A, A C or \(\lambda\)x.C. The side term A is arbitrary. Number free names by
+natural numbers. Bound variables use the distance to their binder, starting at zero. Entering a
+binder named x changes a free-name environment \(\rho\) to e(x,\(\rho\)), sending x to 0 and any
+other i to \(\rho\)(i)+1.
+
+Write C[p,\(\rho\)] for insertion, using \(\rho\) to rename the free indices of p in the hole and of
+each side term, and entering each binder as above. For any function \(\sigma\) from natural numbers
+to natural numbers put \(\tau\)(i) = \(\sigma\)(\(\rho\)(i)). Renaming C[p,\(\rho\)] by \(\sigma\)
+gives C[p,\(\tau\)]. At a hole use composition of term renamings. This law holds on variables by
+definition, on applications child by child and under a lambda because lifting preserves composition.
+In either application case it follows from the induction hypothesis and the same law on the other
+child. At a binder, the lifted \(\sigma\) fixes 0 and maps i+1 to \(\sigma\)(i)+1. Composing this
+lift with e(x,\(\rho\)) gives e(x,\(\tau\)), by separating i = x from the other names.
+
+In particular C[p,id] renamed by \(\sigma\) is C[p,\(\sigma\)]. If p E q, induction gives C[p,id] E
+C[q,id]. At a hole use the premise. Applications use left or right compatibility. Under \(\lambda\)x
+apply compatibility for abstraction at x to the induction hypothesis, then use
+(\(\lambda\)x.C)[p,id] = \(\lambda\).(C[p,id] renamed by e(x,id)), and likewise for q.
+
+Write C[D] for replacing the hole of C by D. Then C[D[p,id],\(\rho\)] = C[D][p,\(\rho\)]. At a hole
+this is the identity just proved. Each application retains its side term. Each binder uses induction
+with the entered environment. So agreement in all contexts persists under every constructor, by
+taking D to be that constructor with a hole.
+
+\heading{What the programs receive}
+
+Use finite constructor codes for terms and ordinary lists of such codes, with the edges given by
+one-step \(\beta\)-reduction. Both tests are total. The first takes (p,i) and returns a bit, with
+Y(p) true exactly if some stage i returns true. Test 1 on page 3 tries all i from 0 to n. The second
+takes (p,L). Its bit must equal Y(p) whenever p is in L and L contains all immediate reducts of each
+member.
+
+To obtain the first program from X at stage i, search within \(U_{i}\) for a path from p to a member
+of X, failing if p is absent. Every finite witness eventually fits. Generate the pool of rank at
+most n+1 from indices through n and all lambdas and binary applications with children in \(U_{n}\),
+starting with the empty pool. Enumerate all sublists by keeping or deleting each entry. These
+operations terminate even when \(\beta\)-reduction itself cycles.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L34}{renameEnv}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L47}{ordinary}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Representation.lean\#L75}{compatible}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L64}{via}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L110}{present}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/dc132e1190ee608ce5e6642739c9b4b0286efa4a/verification/Basis.lean\#L139}{accept}}
+\end{document}

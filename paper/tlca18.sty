@@ -1,0 +1,64 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tlca18}[2026/12/13 Research notes on TLCA 18]
+\RequirePackage[a4paper,top=72bp,bottom=56bp,left=52bp,right=52bp,
+                headheight=22bp,headsep=15bp,footskip=26bp]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+
+% The release uses the original Georgia and Arial fonts. Without them
+% XeLaTeX uses Latin Modern, which can change the line breaks.
+\IfFontExistsTF{Georgia}{\setmainfont{Georgia}}{}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{}
+% Scale the same Computer Modern math faces in headings, text and notes.
+\DeclareFontShape{OML}{cmm}{m}{it}{<-> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-> cmsy10}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-> cmr10}{}
+\definecolor{ink}{HTML}{17283B}
+\definecolor{accent}{HTML}{006861}
+\definecolor{muted}{HTML}{465665}
+\definecolor{rulecolor}{HTML}{ABC9C6}
+\hypersetup{colorlinks=true,urlcolor=accent,pdfauthor={TLCA 18 research notes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\raggedright
+\newcommand{\pageLabel}{}
+\newcommand{\noteName}{Relative strong activity}
+\newcommand{\totalPages}{}
+\newcommand{\note}[3]{%
+  \hypersetup{pdftitle={#1}}%
+  \renewcommand{\totalPages}{#2}%
+  \renewcommand{\noteName}{#3}}
+\newcommand{\noteRule}{{\color{rulecolor}\hrule height .65bp}}
+\newcommand{\ps@tlca}{%
+  \def\@oddhead{\vbox{\hsize=\textwidth
+    \hbox to \textwidth{\sffamily\bfseries\fontsize{10bp}{12bp}\selectfont
+    \color{accent}TLCA 18\quad / \quad\MakeUppercase{\pageLabel}\hfil 13 DECEMBER 2026}%
+    \vskip8bp\noteRule}}%
+  \def\@oddfoot{\vbox{\hsize=\textwidth\noteRule\vskip9bp
+    \hbox to \textwidth{\sffamily\fontsize{9bp}{11bp}\selectfont
+    \color{muted}\noteName\quad / \quad AI-assisted research and Lean verification%
+    \hfil\thepage\enspace / \enspace\totalPages}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\pagestyle{tlca}
+
+% All sizes are PDF points. Each page follows the structure of one argument.
+\newcommand{\noteBody}[3]{%
+  \color{ink}\fontsize{#1bp}{#2bp}\selectfont
+  \setlength{\parskip}{#3bp}}
+\newcommand{\notePage}[2]{%
+  \clearpage\renewcommand{\pageLabel}{#1}%
+  {\sffamily\bfseries\fontsize{22.6bp}{26bp}\selectfont #2\par}%
+  \vspace{3bp}}
+\newcommand{\heading}[1]{%
+  {\sffamily\bfseries\fontsize{13.7bp}{17bp}\selectfont\color{accent}#1\par}%
+  \vspace{-2bp}}
+\newcommand{\highlight}[5]{%
+  {#1\fontsize{#2bp}{#3bp}\selectfont\color{#4}#5\par}}
+\newcommand{\sources}[1]{%
+  {\sffamily\fontsize{9.3bp}{12.5bp}\selectfont\color{muted}#1\par}}
+\newcommand{\source}[2]{\href{#1}{\underline{#2}}}
+\newcommand{\sep}{\enspace/\enspace}
+\newcommand{\stepstar}{\ensuremath{\rightarrow^{*}}}
+\endinput

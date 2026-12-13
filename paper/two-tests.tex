@@ -1,0 +1,229 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{Two fixed tests for relative strong activity}{4}{Relative strong activity}
+
+\begin{document}
+\noteBody{11.25}{15.8}{7.5}
+
+\notePage{Research note}{Two fixed tests for relative strong activity}
+
+Let I = \(\lambda\)x.x. The term I I reduces to I. Can a context tell them apart? The answer depends
+on which arguments we allow a diverging computation to leave behind. Two simple choices recover two
+familiar relations exactly.
+
+\heading{The observation}
+
+Work with finite pure lambda terms up to renaming bound variables. Inputs may be open. A finite
+one-hole context can capture free names. Write \stepstar{} for zero or more beta contractions
+anywhere, using capture-avoiding substitution.
+
+A term R is root-active if every reduct can reach a redex at the root. Relative strong activity with
+parameter X succeeds on P when P \stepstar{} R \(A_{1}\) … \(A_{k}\) for such an R and every
+argument belongs to X. Allow k = 0. Write M \(\leq_{X}\) N if success on M implies success on N in
+every context.
+
+Peng’s first-visit theorem identifies agreement in both directions with literal equality of the
+corresponding trees. We use his trees throughout. Our separate question asks how much one fixed X
+can detect.
+
+\heading{Two criteria}
+
+For closed A and B write pair(A,B) = \(\lambda\)z.z A B. Let D contain every pair(B,B). Let E
+contain every pair(freeze(B),B), where freeze is the normal syntax code on page 2. In both sets B
+ranges over all closed terms.
+
+\highlight{\rmfamily}{13.6}{20}{accent}{%
+(1)   M \(\leq_{D}\) N   iff   M and N reduce to a common term.\\
+(2)   M \(\leq_{E}\) N   iff   N \stepstar{} M.}
+
+Thus D detects exactly beta conversion. E detects mutual reduction when tested in both directions.
+Membership in either set is decidable by inspecting syntax. This gives no decision algorithm for
+reaching the set.
+
+Scott’s pair argument uses equality in a chosen theory to define an observable. Here D checks two
+pieces of syntax for literal equality. Reduction does the work of finding a common term. The context
+may depend on the inputs, while the set stays fixed.
+
+\heading{The cost of a fixed test}
+
+Both sets are infinite. For any fixed finite list of exceptions, even all subsets of the normal
+forms plus those exceptions together miss a beta distinction. The same pair also agrees on the four
+other observations of TLCA 18. Page 3 gives the witnesses. Page 4 spells out binding and stability.
+This bound restricts the allowed sets X, regardless of how trees represent the observations.
+
+\sources{%
+Background · \source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA Problem 18}\sep
+Xuyang Peng, \source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees} (2026), Theorem 1.1 and Corollary 2.3.\\
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L197-L199}{Named-context theorem}    •    \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/tree/main/research/claims}{Proof records and attribution}\\
+Pair argument · Scott (1984), reported by \source{https://doi.org/10.1016/0022-0000\%2892\%2990040-P}{Honsell and Ronchi Della Rocca (1992), Theorem 8}.}
+
+\notePage{Research note}{A context that compares two terms}
+
+Put \(\Omega\) = (\(\lambda\)x.x x)(\(\lambda\)x.x x). Its only contraction returns \(\Omega\). In
+\(\Omega\) A the outer application cannot contract and is never root-active. By Peng’s channel
+lemma, \(\Omega\) A succeeds precisely when A reduces to a member of X.
+
+Close both inputs using the same prefix of binders over all their free names. Write M\textdegree{}
+and N\textdegree{} for them. This preserves and reflects reduction and having a common reduct. Each
+reduction stays inside the prefix. In each test below the prefix closes the hole, and the left
+component is fixed.
+
+\heading{Equal copies detect conversion}
+
+\highlight{\rmfamily}{13.6}{20}{accent}{%
+C[ ] = \(\Omega\) pair(M\textdegree{}, [ ]\textdegree{})}
+
+C[M] succeeds for D. If C[N] succeeds, only the components of the pair can have changed, since its
+body has a variable head. Thus M\textdegree{} and N\textdegree{} have a common reduct. Remove their
+equal prefixes.
+
+Conversely, suppose P reaches a twin pair(B,B) and P \stepstar{} Q. By confluence, Q and that pair
+reach a common term pair(U,V). Both components are reducts of B. By confluence again they reach some
+W. Hence Q reaches pair(W,W), with W still closed.
+
+So the ability to reach D persists through reduction. Peng’s saturation criterion makes relative
+success itself invariant for D (page 4). A common reduct of M and N remains common after plugging.
+This proves (1), and shows that D-tree equality gives agreement for every beta-invariant relative
+test. The converse takes D itself.
+
+\heading{A frozen copy detects a specific reduct}
+
+On de Bruijn syntax write f for freeze. Set f(i) = i, f(\(\lambda\).b) = \(\lambda\).f(b), and f(U
+V) = \(\lambda\).0 f(U) f(V). Index 0 names the nearest binder. No indices shift. This encodes
+syntax, so the new binders need not preserve the original variable references. A closed input stays
+closed. Every code is normal. A lambda with an application body uniquely signals the application
+case, since no code starts with application. This proves injectivity by recursion.
+
+\highlight{\rmfamily}{13.6}{20}{accent}{%
+C[ ] = \(\Omega\) pair(freeze(M\textdegree{}), [ ]\textdegree{})}
+
+For E the left code cannot reduce. Success on N therefore requires N\textdegree{} \stepstar{}
+M\textdegree{}. If N reduces to M, first reduce inside the context and then follow any success on M.
+This proves (2). Apply this last implication twice. Mutual reduction gives agreement for each X, and
+agreement for all X includes E. In particular D equates I I with I, while E separates them.
+
+\sources{%
+Lean · \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean\#L136}{exactOrder}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean\#L158}{allTrees}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean\#L165}{twinStable}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean\#L182}{twinOrder}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean\#L196}{stableTrees}\\
+Peng · \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Probes.lean}{channel and saturation}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean}{named\_order}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Stack.lean}{wrap\_eq}}
+
+\notePage{Research note}{Why finitely many exceptions fail}
+
+Fix a bound n. Allow every parameter X whose nonnormal members have at most n syntax nodes, counting
+each variable, lambda and application once. There is no size bound on normal members. For i \(\geq\)
+n put
+
+\highlight{\rmfamily}{13.6}{20}{accent}{%
+\(P_{i}\) = I under i vacuous lambdas,      \(A_{i}\) = \(\Omega\) \(P_{i}\),      \(T_{i}\) =
+\(\Omega\) \(A_{i}\).}
+
+Both \(A_{i}\) and \(T_{i}\) are too large and contain redexes. Every contraction returns the same
+term. Different indices give different sizes, so distinct terms in this family have no common
+reduct. Peng’s Example 4.4 gives their agreement for weak head, top, strong and head activity, since
+their outer arguments are closed.
+
+\heading{How to follow a copy through a context}
+
+Use four rules. Match equal variables, corresponding applications, corresponding abstractions, or
+\(T_{i}\) with \(T_{j}\) for i,j \(\geq\) n (a mark). For an application only the application rule
+or a mark can apply. Symmetry and reflexivity follow by induction. Induct on a context from its hole
+outwards. Each binder uses the abstraction rule. Either application uses the application rule with
+the untouched term related to itself. This also covers open terms.
+
+First, any common renaming preserves the relation by induction, lifting it under binders. Now
+substitute related terms for corresponding variables. Variables use this hypothesis. Applications
+use both children. Under a binder fix the new variable and shift both substitutions using renaming.
+Marks are closed, so renaming and substitution leave them alone. A contraction at a mark or inside
+it changes nothing. At any other redex both sides have the same application and lambda constructors,
+since a mark is neither a lambda nor a root redex. Substitute related arguments in related bodies.
+This accounts for both duplication and erasure.
+
+Thus either side can match any finite reduction of the other. Root activity transfers too. Match an
+arbitrary reduct back to the root-active side, continue to a root redex, then match that reduction
+forward. A root redex still matches a root redex.
+
+\heading{How to follow a successful observation}
+
+A term in X cannot contain a mark. It is either normal or too small. Hence it matches only itself.
+Take a successful form R \(A_{1}\) … \(A_{k}\). Induct on k. At k = 0 use root activity as above.
+For k positive a mark at the whole application would put a payload \(\Omega\) \(P_{i}\) in X, which
+is impossible. Thus both sides match componentwise. Use induction on the shorter spine and reattach
+the identical last argument.
+
+Match the reduction to this active form and use symmetry. For a finite exception list choose n
+bounding all its sizes. All \(T_{i}\) with i \(\geq\) n agree for every allowed X. So one class of
+indistinguishable terms contains infinitely many beta conversion classes. The order matters. After
+choosing \(T_{n}\) and \(T_{n+1}\), the singleton \{\(A_{n}\)\} separates them immediately.
+
+\sources{%
+Lean · \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Finite.lean}{Mark.step, Mark.root and Mark.active}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Finite.lean\#L183}{tailEq}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Finite.lean\#L190}{distinct}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Finite.lean\#L196}{obstruction}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Finite.lean\#L205}{exceptions}\\
+Related control · \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean\#L239}{normal targets alone}\sep
+Peng · \source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Examples.lean}{same\_four}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/tree/main/results}{Verification receipts}}
+
+\notePage{Research note}{Binding and stability in detail}
+
+\heading{Why closing the hole reflects reduction}
+
+List the union of the free names of M and N once, in the same order for both. For any filling U let
+U\textdegree{} put that list of lambdas around U. Use the empty prefix if the union is empty. The
+binder of pair is fresh. For example, for M = x and N = y use \(\lambda\)x.\(\lambda\)y.x and
+\(\lambda\)x.\(\lambda\)y.y. Closing each separately would erase their difference.
+
+Choose representatives with inner binders fresh for the list. Each body contraction lifts under the
+prefix. Conversely, no step can remove a leading lambda. Open the prefix at its original distinct
+names after each step, first renaming inner binders away from those names. The same redex and
+substitution remain in the body because those names stay free relative to that redex. Thus a
+reduction projects to a reduction on open terms. Opening a common reduct the same way gives a common
+reduct of the bodies.
+
+\heading{Why the channel reads a single argument}
+
+Every reduct of \(\Omega\) U is \(\Omega\) V for U \stepstar{} V. It cannot expose a root redex. In
+a successful form the last argument V must therefore be in X. Conversely, if U reaches such a V then
+\(\Omega\) V works with the root-active base \(\Omega\) and one argument. This proves the channel
+lemma used on page 2.
+
+\heading{Why the two joins suffice for any number of arguments}
+
+Suppose P succeeds for D via R \(A_{1}\) … \(A_{k}\) and P \stepstar{} Q. Join the two reductions by
+Church–Rosser. No reduct of root-active R is a lambda, since a lambda can never reach a root redex.
+Induct on the steps from the successful form. At each stage no prefix of its spine is a lambda. The
+head cannot become one and every longer prefix is an application. Thus each step lies inside the
+head or one argument. The joint reduct is S \(B_{1}\) … \(B_{k}\) with R \stepstar{} S and \(A_{i}\)
+\stepstar{} \(B_{i}\). S remains root-active by definition.
+
+Each \(A_{i}\) starts in D. By the two joins on page 2, each \(B_{i}\) can reach a member of D.
+Perform these reductions in the corresponding argument positions. Q now succeeds. For k = 0 the
+joint reduct S already suffices. The reverse implication prefixes the reduction from P to Q. This
+proves the needed instance of Peng’s saturation criterion.
+
+\heading{What changes for the frozen test}
+
+Take M = I I and N = I. In the E context on page 2, M succeeds immediately. N is already normal. It
+cannot become I I to match the frozen code. So even one beta step can lose a success for E. The D
+context instead lets the two copies meet at I.
+
+In general, whenever N \stepstar{} M, each C[N] reduces to C[M] before any test is made. Thus
+success transfers from M to N for arbitrary X. Equality of the E trees forces both reductions by
+(2), so both transfers hold for every X. The sets stay fixed throughout each comparison.
+
+\sources{%
+Proof details · \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean}{test, unpadJoin and backwards}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Probes.lean\#L107}{Peng’s saturation theorem}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L179}{named\_order}\\
+Structure · \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Universal.lean\#L84}{freeze}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Finite.lean\#L56}{Mark}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/bc932f48d7693d0c7b7b0671b979db3d8ff79df7/verification/Finite.lean\#L160}{Mark.active}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L132}{Active.preserve}}
+\end{document}

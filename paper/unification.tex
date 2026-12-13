@@ -1,0 +1,121 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{One simulation for two guarded proofs}{2}{Relative strong activity}
+
+\begin{document}
+\noteBody{11.4}{16.2}{7.5}
+
+\notePage{A consequence of persistence}{A lower bound for every reduct}
+
+Take \(\Omega\) = (\(\lambda\)x.x x)(\(\lambda\)x.x x) and I = \(\lambda\)x.x. The term \(\Omega\)
+(\(\Omega\) (\(\lambda\)y.I)) has 23 syntax nodes, counting variables, applications and lambdas once
+each. Its only two redexes are the copies of \(\Omega\). Contract either and the entire term is
+unchanged.
+
+\heading{Theorem}
+
+If X recovers \(\beta\)-conversion, then for every n some x in X has this property. Every reduct of
+x has more than n nodes and still contains a redex. The witness x is fixed before choosing the
+reduction, which may have length zero.
+
+We use finite pure terms including open ones. In the fourth observation of \source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA 18}, a term succeeds if
+it \(\beta\)-reduces to a root-active term applied to a finite list of members of X. The list can be
+empty. Root activity means every reduct can reach a root redex. Recovery means that agreement on
+success in every one-hole context, allowing capture, coincides with \(\beta\)-conversion.
+
+\heading{Short proof}
+
+By the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/research/claims/C008.md}{persistence theorem}, each closed A has a witness x in X such that every reduct of x contains a reduct of A
+as literal syntax. Put n unused binders over I to form \(N_{n}\). Take A = \(\Omega\) (\(\Omega\)
+\(N_{n}\)). Exactly as in the example, A reduces only to itself. It has n+22 nodes. A subterm cannot
+exceed the size of the enclosing term. Every reduct of x therefore has the required size and
+contains \(\Omega\).
+
+Taking n = 0 gives a member with no normal form. Taking x itself as reduct rules out any bound on
+the sizes of nonnormal members.
+
+\heading{Where persistence comes from}
+
+Here is the argument from the \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/research/claims/C007.md}{classification}. Form P = \(\lambda\)z.z A I and Q = \(\lambda\)z.z A K, with K
+= \(\lambda\)a.\(\lambda\)b.a. The terms \(\Omega\) P and \(\Omega\) Q have no common reduct because
+their outer syntax persists and I and K are distinct normal forms. Recovery gives an edit of some x
+in X replacing disjoint reducts of one term by the other, in some direction, with a result y unable
+to reach X.
+
+Page 2 matches each reduct p of x with a reduct q of y. If p = q, return from p lets y reach X,
+contradicting escape. Thus some mark remains, with a reduct of A in its first pair component, in
+either direction.
+
+\heading{Why the earlier proof still matters}
+
+A separate uniform statement fixes n first. The pair \(\Omega\) (\(\Omega\) \(N_{n}\)) and
+\(\Omega\) (\(\Omega\) \(N_{n+1}\)) defeats every X whose nonnormal members have at most n nodes,
+simultaneously. The two terms are closed and have no common reduct. They also agree on all four
+other observations by \source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Xuyang Peng’s first-visit tree results}. Page 2 unifies both proofs.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/ConsequencesX.lean\#L104}{Recovers.persistent}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/ConsequencesX.lean\#L117}{Inside.size}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/ConsequencesX.lean\#L121}{Recovers.large}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/ConsequencesX.lean\#L131}{boundedFailure}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/ConsequencesX.lean\#L136}{nonnormalizing}\\
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Finite.lean\#L142}{obstruction}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/output/pdf/classification.pdf}{Classification and persistence}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/output/pdf/two-tests.pdf}{Uniform pair}}
+
+\notePage{Shared argument}{One simulation for two proofs}
+
+Link identical variables. Link corresponding abstractions and applications of linked children. One
+additional rule, called a mark, links \(\Omega\) u with \(\Omega\) v for u in P and v in Q. Each
+allowed set consists of closed terms and is stable under one parallel \(\beta\)-step (Par). Either
+side may also impose a fixed condition before allowing marks. Exchanging the two sets and their
+conditions reverses every link.
+
+\heading{Reduction and binding}
+
+A mark is closed, so renaming leaves it unchanged. All other cases follow by structural induction.
+Two substitutions with pointwise linked values preserve links. The mark stays fixed, variables use
+the premise and applications use induction twice. Under a binder, lift both substitutions. Keep
+index zero fixed and raise the other values by one, using renaming. Filling any context preserves
+links since its hole applies a common renaming and the binder case uses the entered environment.
+
+Match a parallel \(\beta\)-step on the left. At a mark the head \(\Omega\) remains \(\Omega\). The
+reduct of u remains in P, so leave the right term unchanged. A variable, lambda or application with
+steps only in its children uses the corresponding constructors. At a root contraction the two
+functions must both be lambdas, since a mark cannot be a lambda. Match the reductions of the bodies
+and arguments and use the substitution result to contract on both sides. Iterate for finite
+reductions.
+
+For root activity take any right reduct, match backwards to a left reduct, reach a root redex there,
+then match forwards. The last link preserves a root redex since no mark is a lambda or a root redex.
+This proves transfer in both directions.
+
+\heading{Two uses}
+
+For the uniform pair, put P = Q = \{\(\Omega\) \(N_{i}\) | i at least n\}. A mark is \(\Omega\)
+(\(\Omega\) \(N_{i}\)). Each occurrence may use different indices. Both its payload \(\Omega\)
+\(N_{i}\) and any term containing the mark have more than n nodes and contain a redex. Neither can
+belong to X. When matching a successful form, transfer the root-active base and keep each argument
+identical. A mark on the entire application would require \(\Omega\) \(N_{i}\) in X, also
+impossible. This proves the simultaneous statement.
+
+For persistence take P and Q to be the independent reducts of two fixed closed terms, including zero
+steps. Both sets are closed under Par by concatenation. A mark now links possibly different reducts
+behind \(\Omega\). The \source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/cd4c5465158c932a8edd44c50577d4c4e47e7077/research/claims/C008.md}{earlier proof} uses this case to keep a surviving occurrence through every reduction
+of one witness. Both instances now share the same induction, including the substitution and
+root-redex cases.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Simulation.lean\#L34}{Link}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Simulation.lean\#L64}{Link.sub}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Simulation.lean\#L80}{Link.fill}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Simulation.lean\#L88}{Link.step}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Simulation.lean\#L121}{Link.red}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Simulation.lean\#L130}{Link.root}\\
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Finite.lean\#L62}{Mark}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Finite.lean\#L112}{Mark.active}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Classification.lean\#L127}{Trace}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/Classification.lean\#L163}{Trace.edit}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b4b089da0b9cafaf4c3ced50224fda428f28d083/verification/ConsequencesX.lean\#L92}{persistentOfEscape}}
+\end{document}

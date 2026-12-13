@@ -1,0 +1,475 @@
+% Compile with Tectonic or XeLaTeX. See paper/README.md.
+\documentclass{article}
+\usepackage{tlca18}
+\note{The complexity of comparing lambda trees}{8}{Tree comparison}
+
+\begin{document}
+\noteBody{11.2}{15.4}{6.8}
+
+\notePage{Results}{The complexity of comparing lambda trees}
+
+\highlight{\rmfamily}{12.6}{17.6}{ink}{%
+One closed term U suffices for all our main lower bounds. It repeats the same pair forever. A
+program can encode a hard question by changing how often it consumes a pending argument, or how many
+arguments remain pending.}
+
+\heading{Theorem 1\sep Comparing two inputs or comparing with U}
+
+Equality of Berarducci trees is \(\Pi_{3}\)-complete. Agreement in all top contexts is also
+\(\Pi_{3}\)-complete, as is relative strong agreement for X empty. Strong and head agreement are
+\(\Pi_{4}\)-complete. So is relative strong agreement for every computably enumerable X of
+\(\beta\)-normal forms containing the identity I, including X = \{I\}. Every enumerable X has the
+\(\Pi_{4}\) upper bound.
+
+The hardness maps produce closed terms and are primitive recursive. Within each level one map works
+for all the stated hard cases at once. By Xuyang Peng’s first-visit theorem, each contextual result
+also holds for equality of his corresponding response trees. His Theorem 1.1 answers TLCA 18 (page 7). These are
+further questions about its cost.
+
+\heading{Scope and conventions}
+
+Terms are finite, pure and possibly open. Contexts have one hole and can bind free names in it.
+Success means reaching the indicated form by finitely many full \(\beta\) steps, possibly none.
+Agreement means equal success for every such context. A top form is a variable, an abstraction or an
+application whose operator cannot reduce to an abstraction. This last condition is order zero. A
+root-active term has no top form reachable. Page 3 defines the activity tests.
+
+We use natural codes and computable many-one reductions. \(\Pi_{k}\) starts with a universal number
+quantifier and has k alternating blocks over a computable test. \(\Sigma_{k}\) starts existentially.
+The last block can absorb a computation certificate, for acceptance if existential and against
+rejection if universal. This gives a primitive recursive matrix. Pairing, finite syntax, bounded
+reduction and plugging are primitive recursive. The earlier numerical development proves the
+equivalence with partial recursive programs.
+
+\heading{Two different questions}
+
+A literal tree exposes subterms that a pure context may never reach. For example, \(\Omega\) I and
+\(\Omega\) (\(\lambda\)x y. x) have different right subtrees yet agree in every top context. Page 4
+proves this with the same simulation used for our lower bounds. Equality of the two complexity
+levels alone would tell us nothing about this distinction.
+
+\heading{What was known}
+
+Endrullis, Hendriks and Bakhshi give \(\Pi_{2}\) completeness for weak-head agreement and for
+literal Böhm and Lévy–Longo tree equality. After Theorem 15 they give \(\Pi_{2}\) hardness and a
+\(\Pi_{3}\) upper bound for Berarducci equality. We meet that upper bound below. No priority claim
+is intended. There are no infinite input terms or additional context operators here.
+
+\sources{%
+\source{https://tlca.di.unito.it/opltlca/problem18.pdf}{TLCA 18}\sep
+\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Peng, Theorem 1.1}\sep
+\source{https://arxiv.org/pdf/1207.0158\#page=34}{Endrullis et al., Thms. 14–15}\sep
+\source{https://rcerda.pages.math.cnrs.fr/fichiers/papiers/these.pdf\#page=89}{Cerda, Def. 2.32}\\
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerSound.lean\#L135}{Berarducci}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerHard.lean\#L38}{Top}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/EnumerableActivity.lean\#L151}{Activity}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/Comparison.lean\#L12}{Responses}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/Kleene.lean\#L241}{Numerical convention}}
+
+\notePage{Proof of Theorem 1}{One argument records the last event}
+
+\heading{Reading a literal tree}
+
+Expose a top form. Mark a variable by its de Bruijn index, a lambda by \(\lambda\) and an
+application by its binary constructor. Recurse down child 0 for a body or operator and child 1 for
+an argument. If exposure fails, put \(\bot\). Confluence makes labels unique and invariant under
+reduction. Indeed a guarded application can only reduce componentwise and its guard persists.
+Joining exposures thus preserves the outer constructor, then induction on path length handles the
+children.
+
+All positive labels determine the tree. The ancestors distinguish a missing path from a valid
+\(\bot\). A positive query guesses one reduct showing the entire path. Lift each child reduction
+through its ancestors to see why one suffices. At every application, including an endpoint, check
+universally that no finite reduction exposes a lambda in the operator. Thus each query is
+\(\Sigma_{2}\), as is top success. A disagreement for some path or context combines a \(\Sigma_{2}\)
+test and the negation of another under an existential quantifier. This gives \(\Pi_{3}\) for
+agreement. With X empty the activity test is exactly the complement of top success.
+
+\heading{A row i of a predicate  \(\forall i\,\exists j\,\forall k\,F(e,i,j,k)\)}
+
+Start with candidate j = 0. At stage s emit an event and increment j if any k \(\leq\) s refutes it.
+That is, the event bit is \(\exists k\leq s.\,\neg F(e,i,j,k)\). Otherwise keep j. Eventual silence is equivalent to a correct candidate. Such a candidate bounds all
+guesses, and a stable guess passes every test. For example, if 0 first fails at k = 2 and 1 is
+correct, the only event occurs at stage 2.
+
+Let f compute this event bit for fixed e. Use Church numbers, successor S and true choosing the
+first branch. Put T = r r i (S n) as a textual abbreviation inside W = \(\lambda\)r i n. f i n
+(\(\lambda\)z. T I) T. Let \(B_{s}\) = W W i (S iterated s times on zero). Start the row at
+\(B_{0}\) I. All numerical programs used here have closed realizers by induction on primitive
+recursion, using Church iteration on a pair of counter and value. Their numeral specification works
+at any iteration type.
+
+The bare \(B_s\) takes its three arguments, then selects \(\lambda z.\,B_{s+1}\,I\) on true
+and \(B_{s+1}\) on false. In either case the deterministic weak-head run takes \(B_s\,I\)
+to \(B_{s+1}\,I\). An event consumes I at the
+root and replaces it. Infinitely many events imply root activity. Indeed any full reduction to top
+factors through a weak-head prefix already at top, which excludes a later root redex. After silence,
+each bare \(B_{s}\) still passes a whole redex when W takes n. The bare tail is therefore root
+active. The row then has tree \(\bot\) applied to I, just like \(\Omega\) I, where \(\Omega\) =
+(\(\lambda\)x. x x)(\(\lambda\)x. x x).
+
+\heading{One stream for every row}
+
+Let G generate the row from i. Set E = \(\lambda\)r i c. c (G i) (r r (S i)), D = \(\lambda\)r c. c
+(\(\Omega\) I) (r r) and U = D D. Compare E E zero with U. Each unfolds to \(\lambda\)c. c row tail,
+with closed fields. Paths 001 and 01 pick the row and tail. A failed row gives a finite difference.
+Conversely, agreement of all rows gives tree equality by induction on address length, since
+following the tail shortens the path.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerLaws.lean\#L154}{Streams}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerSound.lean\#L105}{Finite paths}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerLaws.lean\#L46}{Invariance}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerEvents.lean\#L27}{Silence}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/RealPR.lean\#L109}{Realization}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerRun.lean\#L18}{Recurrence}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/BerRun.lean\#L145}{Two cases}}
+
+\notePage{Proof of Theorem 1}{How many arguments survive?}
+
+\heading{Activity and its upper bound}
+
+Strong activity relative to X means reaching R \(A_{1}\) … \(A_{m}\) with R root active and each A
+in X, allowing m = 0. Unrestricted strong activity allows all arguments. Head activity also permits
+any finite initial string of lambdas, with the body strongly active. For an enumerable X, guess the
+full reduct, its decomposition and positive enumeration stages for the arguments. Root activity is
+\(\Pi_{2}\) by page 2. Hence each success condition is \(\Sigma_{3}\). As before, some context
+witnessing disagreement gives \(\Sigma_{4}\). This proves all the \(\Pi_{4}\) upper bounds without
+requiring X to be closed under reduction.
+
+\heading{A row i of a predicate  \(\forall i\,\exists j\,\forall k\,\exists l\,F(e,i,j,k,l)\)}
+
+For candidate j, run page 2’s event test on the matrix \(\neg\)F with k as guess and l as challenge.
+By the silence lemma, finitely many pulses mean exactly \(\exists k\,\forall l\,\neg F(e,i,j,k,l)\).
+Negating both sides gives infinitely many pulses exactly when \(\forall k\,\exists l\,F(e,i,j,k,l)\). At time n coding the pair
+(j,s), put \(d_{n}\) = j+1 if this test pulses at its stage s, and \(d_{n}\) = n+1 otherwise. Use a
+primitive recursive bijection with 0 coding (0,0). Thus \(d_{0}\) = 1. Some value recurs infinitely
+often exactly when the row is true. A fixed value can come from the default at most once.
+
+Write [B,a] for B applied to a copies of I. Put \(a_{n}\) = max(\(d_{n}\) \(-\) \(d_{n+1}\),0) and
+\(b_{n}\) = max(\(d_{n+1}\) \(-\) \(d_{n}\),0). Let f, g realize a, b for fixed e. With K =
+\(\lambda\)x y. x and J = \(\lambda\)x. x I, use the driver W = \(\lambda\)r i n. f i n K (g i n J
+(r r i (S n))). Take \(B_{n}\) = W W i (S iterated n times on zero), and start at [\(B_{0}\),1].
+
+For any h \(\leq\) min(\(d_{n}\),\(d_{n+1}\)), a nonempty weak-head run sends [\(B_{n}\),\(d_{n}\)
+\(-\) h] to [\(B_{n+1}\),\(d_{n+1}\) \(-\) h]. The bare \(B_{n}\) passes a root redex. After this redex the body is
+\(f\,i\,n\,K\,(g\,i\,n\,J\,B_{n+1})\). Each K consumes a pending I by \(K\,t\,I\) reducing to t,
+and each J adds one. The arithmetic is \(d_n-h=a_n+c,\ d_{n+1}-h=b_n+c\) with
+\(c=\min(d_n,d_{n+1})-h\). Formally interpret a Church
+numeral by the predicate that, on every surplus stack of size j, it gives the continuation j more
+arguments than its base count. For popping, require a+j inputs to leave j before pushing. Induction
+on iteration gives both laws without reducing under a lambda.
+
+\heading{Recurrence gives exactly a finite permanent stack}
+
+If eventually \(d_{n}\) \(\geq\) h, deleting the outer h arguments leaves an infinite run. That
+residual can never expose a lambda, by head factorization. For h = 1 from the start this proves top
+success and excludes lambda exposure for the whole row. If h is the least recurring value,
+eventually every depth is at least h. The residual then crosses root redexes at each return to h. It
+is root active by page 2. Restoring h copies of I proves success whenever I belongs to X.
+
+Otherwise the depths tend to infinity. A successful row would have a finite permanent argument list
+by Peng’s floor theorem (page 8). It survives each weak-head step. Eventually we can delete more arguments
+than its length. Since the residual cannot expose a lambda, each restored argument must occur in the
+list, a contradiction. Head success agrees with unrestricted strong success here since no lambda is
+reachable.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/EnumerableActivity.lean\#L121}{Upper}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveDepth.lean\#L110}{Depth}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveMachine.lean\#L97}{Driver}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveStack.lean\#L32}{Floor length}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveStack.lean\#L97}{Recurrence}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveHard.lean\#L48}{Shared reduction}}
+
+\notePage{Proof of Theorem 1}{Why every pure context agrees}
+
+Use the stream on page 2, taking G to generate the appropriate rows on page 2 or 3. Either
+construction compares to the very same U. To see a failed row i, apply the stream i times to the
+second projection and once to the first. This reaches the chosen row by weak-head steps. On U it
+reaches \(\Omega\) I, successful for all required positive tests. For X empty use the top result and
+complementation. This proves separation.
+
+\heading{A simulation that allows copying}
+
+Fix O as top or relative strong activity for the chosen X, including all terms for strong and head.
+Both observations are invariant under weak-head steps, by Peng. Call two closed terms a cell pair if
+neither can expose a lambda and they agree on top and O. When every row succeeds, corresponding rows
+form cell pairs.
+
+Generate a symmetric relation by matching identical variables, lambdas with related bodies,
+applications with related parts and cell pairs. Add a base rule for every matching index of two
+streams whose rows are all cell pairs. It has no recursive premise about suffixes. Allow independent
+finite weak-head prefixes before any match. Renaming and related simultaneous substitutions preserve
+this relation by induction. Cells and streams are closed, and weak-head contractions commute with
+substitution. This proves closure under filling any capturing context.
+
+If a lambda is related to t, then t weak-head reduces to a lambda with related body. Inspect the
+rules, stripping delays. A cell cannot expose a lambda and each stream starts as an application. A
+left weak-head step preserves the relation to the unchanged right side. In the root case expose the
+right lambda and substitute related arguments. Steps in an operator use induction, cell steps
+preserve its tests, and a delay consumes its first step by determinism. Unfold a stream once to a
+pair of a cell and another related suffix.
+
+Consequently lambda exposure transfers in both directions. Use the top prefix lemma on page 2 and
+inspect its final match. A matching application has the same operator guard, a cell agrees by
+definition and a stream can expose a lambda. Delays preserve the observation. Thus top transfers,
+proving also the \(\Omega\) I and \(\Omega\) K example.
+
+\heading{The extra obligation for activity}
+
+Peng’s floor is obtained by following weak-head steps to a permanent application, recording its
+argument and repeating on the operator until root activity. Strong success relative to X means that
+such a finite list exists and every argument reduces into X. Transfer it by induction. A root
+transfers by failure of top. At a permanent application, strip delays. They reduce only its
+operator. A stream would expose a lambda, impossible for a permanent application. Either a cell settles O directly, or the other side exposes
+an application with related parts. Recurse on the operator.
+
+For unrestricted X the argument test is automatic. For normal targets, reaching any given normal
+form transfers by induction on that form. Factor the reduction. Match the same variable, expose a
+lambda and recurse, or split a neutral application and recurse on both parts. A closed cell cannot
+reach a neutral term, which has a free head variable. This also works for open targets. Finally
+strip the initial lambdas of a head witness by repeated exposure and apply strong transfer to the
+body. Symmetry finishes the proof.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/TopSync.lean\#L105}{One step}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/TopSync.lean\#L150}{Top}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/TopSync.lean\#L219}{Distinct trees}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveSync.lean\#L43}{Normal targets}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveSync.lean\#L84}{Activity}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveHard.lean\#L18}{Agreement}}
+
+\notePage{Appendix A}{A decidable X at the second level}
+
+Theorem 2. For any \(\Pi_{2}\) predicate S(e) there is a primitive recursive X whose contextual
+agreement is in \(\Pi_{2}\) on all input pairs and represents S on a fixed sequence of closed pairs. Choosing a
+\(\Pi_{2}\)-complete S gives a single X with \(\Pi_{2}\)-complete agreement, even with one side
+fixed. Together with the empty set and \{I\}, this realizes three distinct complete levels by
+decidable parameters.
+
+\heading{Finite tests for a decreasing sequence of relations}
+
+Write S(e) as \(\forall\)j \(\exists\)k F(e,j,k) with F primitive recursive. Let \(N_{i}\) be I
+under i extra vacuous lambdas, and let token \(T_{i}\) be \(\Omega\) \(N_{i}\). At level n allow
+\(T_{0}\), and allow \(T_{e+1}\) when the first n rows of e have witnesses. Link terms structurally
+by identical variables, matching abstractions and applications, and by a special rule linking any
+two allowed tokens. Write \(R_{n}\)(p,q) if p and q have linked reducts.
+
+Linking is an equivalence. For transitivity, a structural match to a token fixes it since \(\Omega\)
+and the normal payload contain no replaceable token. Thus any special match in a composite is
+between allowed tokens. Linked terms simulate \(\beta\) in either direction. The special pair is
+closed and each reduct of a token is itself. For a root contraction outside a token, matched
+substitutions preserve linking by induction. The same inspection preserves immediate root redexes
+and hence root activity in both directions.
+
+Confluence joins the two reducts of a middle term. Simulate both paths on the outer terms and
+compose the links. Thus \(R_{n}\) is transitive. It contains \(\beta\)-conversion, respects
+capturing contexts and decreases with n. It is uniformly enumerable. At stage s retain earlier
+links, add a variable, form lambdas and applications from earlier pairs and insert allowed token
+pairs with indices and witnesses bounded by s. Every finite derivation appears by induction. Also
+enumerate both reductions. On arbitrary p and q the intersection thus has the form
+\(\forall n\,\exists s\,D(n,p,q,s)\), where s codes both finite reduction bounds and the
+listing stage. D is primitive recursive. Each level can use different reducts.
+
+\heading{Realizing the intersection by one observation}
+
+Use the open frame \(v_{i}\) \(v_{j}\) \(C_{k}\) p q with variables v and clock \(C_{k}\), k vacuous
+lambdas over B = (\(\lambda\)x y. x x)(\(\lambda\)x y. x x). Its clock can advance any number of
+ticks and only does that. Accept a frame in X when the literal pair (p,q) occurs in the level i list
+by stage k. This is primitive recursive. Since a variable head is inert, the frame reaches X exactly
+when \(R_{i}\)(p,q). The context \(\Omega\) (\(v_{i}\) \(v_{0}\) \(C_{0}\) p [ ]) therefore forces
+\(R_{i}\)(p,q) from agreement, by reflexivity on p.
+
+Conversely fix a context and an active witness on one side. Replace literal membership of its
+finitely many arguments by the frame condition \(R_{i}\), bounding all i by their maximum n or 0.
+This persists under reduction. Join the witness with the reduct supplied by \(R_{n}\) in this
+context and simulate across its link. Linking preserves the root-active head and the frames. A token
+payload cannot be a frame. Tags and clocks stay fixed, and linked payloads are \(R_{i}\)-related by
+decrease, so transitivity preserves each test. Reduce the frames independently into X. Symmetry proves that contextual agreement equals this intersection on all terms.
+Only the lower bound below needs the chosen token sequence. Finally \(R_{n}\)(\(T_{0}\),\(T_{e+1}\)) holds exactly for allowed tokens, by
+rigidity. Take S to be the complete return predicate from the earlier index proof.
+For arbitrary S we make no claim of equal degrees on these two domains.
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/Spectrum.lean\#L105}{Tokens}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/SpectrumCodes.lean\#L114}{Enumeration}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/SpectrumParameter.lean\#L58}{Frames}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/SpectrumParameter.lean\#L149}{Characterization}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/SpectrumResult.lean\#L25}{Restriction}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/SpectrumResult.lean\#L43}{Complete}}
+
+\notePage{Appendix B}{What does it cost to read one label?}
+
+Theorem 3. Suppose a uniform reader takes a term and an address, always terminates with an
+effectively comparable label and includes a missing-address value. The least oracle degree for
+literal Berarducci labels or Peng’s top labels is the second Turing jump. For his strong, head or
+relative labels with enumerable normal X containing I it is the third. For weak head it is the
+first. We use finite addresses with an effective enumeration. These bounds concern uniform access to
+arbitrary addresses.
+
+\heading{A lower bound for any exact representation}
+
+For \(\Pi_{k+1}\)-complete comparison, take any \(\Pi_{k}\) set A. Both A and its complement are
+\(\Pi_{k+1}\). Reduce each to agreement, then search the two comparisons for a differing label,
+interleaving their addresses. Exactly one search succeeds, deciding A. By Post’s theorem the reader
+computes the kth jump. For k = 2,3 we have primitive recursive input maps and need correctness only
+against U on closed terms. For k = 1 use the earlier weak-head theorem on pairs, with no such
+restriction. Partial readers and undecidable label equality fall outside the argument.
+
+\heading{Algorithms attaining the bounds}
+
+For a literal tree the second jump decides whether any positive label exists at the requested
+address, since its index joins the existential block. If so, search for it using the same oracle.
+Otherwise check strict prefixes to distinguish \(\bot\) from a missing child.
+
+Peng’s reader starts with one slot. Each answer refines its expression and adds two slots. At a node
+with n slots only the first n slots of the board matter. Each ranges over all finite program codes.
+For each slot compare the blank board with the one flagged slot. The screen is weak success
+(\(\Sigma_{1}\)), except for head mode, which uses head activity (\(\Sigma_{3}\)). Decide each screen bit separately, then compare them. A first jump suffices for both weak bits.
+A difference gives the unique question. Otherwise weak, top, strong and head return the bit at
+blank, using respectively jumps 1, 2, 3 and 3. Any further address below a leaf is missing.
+
+For relative mode with an enumerable X, absence of a difference means silence. Test unrestricted
+strong activity at blank by the third jump. If false there is no floor anywhere, by Peng’s
+synchronized floor theorem (page 8). Otherwise find a finite floor trace there by enumeration with a
+second-jump check of root activity. Replay its finite head steps and operator projections on each
+assignment. Silence ensures that the same steps exist, so this gives all permanent arguments
+effectively. Uniqueness gives the same list at each board as any classical choice. With that trace fixed, P is enumerable on finite tuples of codes, testing each argument for reachability of X.
+
+A slot drives P if one code forces success on all completions and another forces failure. These
+tests are \(\Sigma_{3}\) and \(\Sigma_{2}\) respectively. A slot matters if two assignments
+differing only there disagree, a \(\Sigma_{2}\) test. Ask the driving slot if present, else the
+least slot that matters, else return the constant bit. This implements Peng’s tail label with the
+third jump and finishes the finite path recursion.
+
+\highlight{\sffamily}{10.5}{14}{muted}{%
+Lean proves the two mismatch reductions for levels 2 and 3. The oracle algorithms, Post’s theorem
+and the weak-head comparison here are ordinary mathematical arguments or cited results.}
+
+\sources{%
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/OracleLabels.lean\#L99}{Second jump}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/OracleLabels.lean\#L108}{Third jump}\sep
+\source{https://math.berkeley.edu/~marks/notes/computability\_notes\_v1.pdf\#page=68}{Marks, Thm. 16.7}\\
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L157}{Peng, scan}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Residual.lean\#L7}{Synchronized floors}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Dialogue.lean\#L77}{Tail selection}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L197}{Full abstraction}}
+
+\notePage{Appendix C \sep prior result}{Which trees and which contexts?}
+
+\heading{Peng’s theorem used here}
+
+Xuyang Peng, \emph{First-Visit Trees for Contextual Equivalence in the Lambda Calculus},
+Theorem 1.1 and §§2–4 (12 December 2026), proves the following equivalence. For each of
+the five observations O of TLCA 18 and all finite pure terms M,N, equality of their response
+trees holds exactly when \(O(C[M])\) and \(O(C[N])\) agree for every finite one-hole
+capturing context C. The relative case permits any set X of finite terms. Our extra
+assumptions on X enter the complexity results. Reduction includes steps under binders and
+in either child. There is no \(\eta\) rule and no infinite reduction in the results here.
+
+Weak success means reaching a lambda or a variable with any finite sequence of arguments.
+Top success is on page 1 and the remaining three tests are on page 3. We use Peng’s
+theorem as a cited result. Here is how his two implications apply.
+
+\heading{Codes, binding and the operational reader}
+
+A code uses the input, gives a literal index, introduces a binder naming x, or applies one
+code to another. Under a binder, x maps to 0 and every other free name maps to its previous
+index plus one. Bound indices within the inserted term are protected. Ordinary named
+contexts use this environment for siblings too. Translating siblings to indices gives a code.
+Conversely, Peng’s realization lemma reserves names above both input widths for the ambient
+indices of siblings. It restores the free names by abstracting and supplying variables. Its
+administrative steps are weak-head steps, preserving even relative success for arbitrary X.
+Thus a literal sibling does not grant a new observation.
+
+Start with the code in slot zero. Each question asks for the outer constructor at one slot.
+Answers give use, an index, a binder with its name, or application. Supply the children from
+fresh slots n and \(n+1\) as needed, then increase n by two. The blank code quotes
+\(\Omega\). A flag replaces that code at one slot by the endlessly abstracting B on page 5.
+Page 6 gives the screening and residual rules. A leaf is a bit. Below a leaf addresses
+are missing. This defines the response by its labels at finite answer sequences.
+
+\heading{Why agreement is equivalent to tree equality}
+
+Replace uses one at a time. Agreement on one-hole contexts then implies agreement on every
+completed code. Peng’s scan theorem identifies each operational question with the unique
+driving slot of this Boolean function, else its least essential slot, else a constant leaf.
+The same answer precomposes both functions with the same update. Induction on the
+address gives equal labels.
+
+Conversely, answer the two equal trees from any fixed completed code. Each question
+concerns an essential slot. Removing its constructor and keeping its children strictly
+decreases the total outstanding code size. Hence a common leaf is reached with the correct
+bit on both sides. Context codes suffice. A difference therefore forces a pure distinguishing
+context. Our reductions on page 4 give explicit selectors for their own failed rows.
+
+\sources{%
+\source{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{Peng, pp. 1–10}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L139}{Realization}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Programs.lean\#L79}{Many uses}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L163}{Scan}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Recovery.lean\#L67}{Recovery}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L197}{Named theorem}}
+
+\notePage{Appendix D \sep proof details}{From one run to all reductions}
+
+\heading{Factorization and permanent arguments}
+
+Write \(p\longrightarrow_{w} q\) for zero or more deterministic weak-head steps, contracting a root
+redex or stepping in the operator, without entering a lambda. Peng’s factorization writes
+any finite full reduction as such a prefix followed by a reduction internal to the resulting
+outer constructor. Thus if the target is a lambda, the prefix already exposes one. If the
+target is a guarded application, its prefix operator cannot reach a lambda either. Otherwise
+confluence would make the final operator reach one. Hence a run passing whole-term redexes
+arbitrarily late excludes top success by every reduction strategy.
+
+For any finite t, write \(F(t,L)\) for Peng’s inductive floor. A root-active t has the empty
+list. If \(t\longrightarrow_{w} p\,q\) and \(F(p,L)\), take \(F(t,q::L)\). By induction a term with a
+floor cannot expose a lambda. Once the indicated application is reached, head steps can
+therefore only change its operator. Determinism compares any two prefixes. Induction down
+the operator gives uniqueness and preservation of the list along all weak-head steps.
+
+For every X, a full relative success witness factors to this list with every element reaching
+X. Indeed in the empty case root activity is invariant. For a final application, factor its
+reduction, recurse on the operator and retain the argument reduction. Conversely reduce
+each listed argument to its witness independently, rebuilding the spine. This proves the
+floor criterion used on pages 3–4. It avoids assuming stability of X under reduction.
+
+At every answer prefix the family f is a symbolic Form with Bound n, by Peng’s Panel.answer and
+read\_correct, for any input, including open terms and capturing binders. For relative mode
+scout\_weak identifies each differing slot with a visit. No slot beyond the bound can differ.
+So if all screens agree, f is silent. By Peng’s synchronization
+lemma, each weak-head step at blank follows the same contraction position at every board.
+Application decomposition and the remaining
+operator inherit silence. At the end, root activity transfers by invariance of top success
+across the silent family. This is Form.floor. For a silent Form,
+a floor on any board yields argument functions giving floors on every board, independently of X. Given the trace, evaluation on a tuple of n codes is
+ordinary finite computation. No oracle is needed inside the enumeration of P on page 6.
+
+\heading{The finite simulation on page 4}
+
+A suffix rule takes evidence for all row pairs independently of the relation. After one
+unfolding the next suffix is available by that same rule at index \(i+1\). No infinite
+derivation is used. Under substitution, a binder takes index zero to itself and each successor
+to a shifted related image. Induct first on renaming, then on substitution. In the delay case
+a performed contraction is still a contraction after substitution. Related fillings now follow
+by induction on the context using identical siblings. For a permanent application \(p\,q\),
+stripping a delay leaves \(p'\,q\) with \(p\longrightarrow_{w} p'\). The relation either uses a cell
+or matches the two children, since a suffix unfolds to a lambda. This argument requires
+closure under head steps only. Full witnesses enter through factorization and the floor lemma.
+
+\sources{%
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L91}{Factorization}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L159}{Floor}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L230}{Equivalence}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Visit.lean\#L67}{Steps}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Residual.lean\#L7}{Global list}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/TopSync.lean\#L60}{Substitution}\sep
+\source{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b61454872278c143de3e789a777009b7272dd994/verification/ActiveSync.lean\#L21}{Application split}\\
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Recovery.lean\#L128}{Panel.answer}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L203}{read\_correct}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L88}{scout\_weak}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Scout.lean\#L131}{tail\_correct}\sep
+\source{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L212}{Floor.unique}}
+\end{document}

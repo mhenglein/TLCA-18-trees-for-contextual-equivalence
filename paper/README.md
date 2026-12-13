@@ -1,37 +1,34 @@
-# Two fixed tests for relative strong activity
+# Editable papers
 
-[Read the four-page note](../output/pdf/two-tests.pdf). Proof links point to the checked source revision. [Source notes](../sources/README.md#fixed-observations) explain the earlier use of pairs.
+Each document is a complete LaTeX source with inline references and links to the exact proofs used. The [shared style](tlca18.sty) preserves the page layout. These papers use no external figures or bibliography files. Xuyang Peng proved the [original five equivalences](../research/claims/C001.md). The papers here cover subsequent questions.
 
-Run `python3 paper/build.py` from the repository root with ReportLab 4.4.9. The script reads Georgia.ttf, Arial.ttf, Arial Bold.ttf and Times New Roman.ttf from /System/Library/Fonts/Supplemental. On other systems pass a folder containing the same fonts as the first argument. The [proof check](../README.md#check-the-result) needs no PDF tools or fonts.
+| Paper | Source | Read | Length | Proof pin |
+| --- | --- | --- | --- | --- |
+| The complexity of comparing lambda trees | [LaTeX](trees.tex) | [PDF](../output/pdf/trees.pdf) | 4 pages and 4 appendices | `b614548` |
+| Two fixed tests for relative strong activity | [LaTeX](two-tests.tex) | [PDF](../output/pdf/two-tests.pdf) | 4 pages | `bc932f4` |
+| Which sets recover β-conversion? | [LaTeX](classification.tex) | [PDF](../output/pdf/classification.pdf) | 4 pages | `a49d229` |
+| The complexity of recovering β-conversion | [LaTeX](boundaries.tex) | [PDF](../output/pdf/boundaries.pdf) | 4 pages and appendix | `fdf6a58` |
+| When is one replacement enough? | [LaTeX](sites.tex) | [PDF](../output/pdf/sites.pdf) | 3 pages | `12a82d5` |
+| Which lambda theories are representable? | [LaTeX](representation.tex) | [PDF](../output/pdf/representation.pdf) | 4 pages | `dc132e1` |
+| A lower bound for every reduct | [LaTeX](unification.tex) | [PDF](../output/pdf/unification.pdf) | 2 pages | `b4b089d` |
+| A closed term for the diagonal search | [LaTeX](realizer.tex) | [PDF](../output/pdf/realizer.pdf) | 4 pages | `ccc3fa4` |
+| Closed programs for both directions | [LaTeX](effective.tex) | [PDF](../output/pdf/effective.pdf) | 2 pages | `fa6b41b` |
+| Which programs recover β-conversion? | [LaTeX](indices.tex) | [PDF](../output/pdf/indices.pdf) | 4 pages and appendix | `5ce355d` |
 
-## Which sets recover beta conversion?
+## Build
 
-[Classification paper](../output/pdf/classification.pdf) · [Proof and scope](../research/claims/C007.md). Build with `python3 paper/classification.py` using the fonts above. It is independent of the earlier paper build.
+From the repository root with Python 3.11+, Tectonic 0.17.0, Georgia and Arial available, run
 
-## The complexity of recovering beta conversion
+```sh
+python3 paper/build_tex.py
+```
 
-[Four pages and appendix](../output/pdf/boundaries.pdf) · [Finite recognition](../research/claims/C010.md) · [Full proof and formal scope](../research/claims/C011.md). Run `python3 paper/boundaries.py` with the same fonts. The proof links are pinned to fdf6a58.
+The [builder](build_tex.py) processes one file at a time. It checks page counts, overfull boxes, missing characters and unresolved references before replacing a PDF. It uses a fixed build date and a two-minute timeout per paper. To build only the comparison paper use `python3 paper/build_tex.py trees`. With the Tectonic packages already cached, add `--cached` to avoid network access. Alternatively, run `tectonic --outdir ../output/pdf trees.tex` from this folder.
 
-## When is one replacement enough?
+The checked build uses the standard macOS fonts. Other systems can use the same fonts if installed. Latin Modern is the fallback. Line breaks and file hashes may vary with the fonts and engine. The [Lean check](../README.md#check-the-result) is independent of the PDF tools.
 
-[Three-page note](../output/pdf/sites.pdf) · [Proof](../research/claims/C012.md). Use `python3 paper/sites.py` with the same fonts. The links to its Lean statements are pinned at 12a82d5.
+## Reading the claims
 
-## Which lambda theories are representable?
+The earlier papers preserve their original proof boundaries. C015 supplies the closed numerical search used by C011 and C012. C016 supplies the closed programs for C013. C018–C019 verify numerical completeness in Lean for indices of parameters. C020–C024 concern comparisons of terms with fixed observations. In the last paper Lean proves the two finite-mismatch reductions on page 6. The oracle algorithms and the application of Post’s theorem are mathematical arguments.
 
-[Four-page note](../output/pdf/representation.pdf) · [Proof](../research/claims/C013.md). Run `python3 paper/representation.py` with the same fonts. The links to the local Lean statements are pinned at dc132e1. The last page gives the capture argument and specifies the two programs.
-
-## A lower bound for every reduct
-
-[Two-page note](../output/pdf/unification.pdf) · [Proof](../research/claims/C014.md). Run `python3 paper/unification.py` with the same fonts. Links to the local Lean statements are pinned at b4b089d.
-
-## A closed term for the diagonal search
-
-[Four-page note](../output/pdf/realizer.pdf) · [Proof](../research/claims/C015.md). Run `python3 paper/realizer.py` with the same fonts. The pinned proofs at ccc3fa4 discharge the representation premise in the earlier complexity and replacement papers. Those earlier PDFs describe the proof boundary at their own revisions.
-
-## Closed programs for both directions
-
-[Two-page addendum](../output/pdf/effective.pdf) · [Proof](../research/claims/C016.md). Run `python3 paper/effective.py` with the same fonts. Links point to the criterion and transformations at fa6b41b. Read this after the representation and closed-term papers.
-
-## Which programs recover beta conversion?
-
-[Four pages and appendix](../output/pdf/indices.pdf) · [Application test](../research/claims/C017.md) · [Numerical completeness](../research/claims/C018.md) · [Return](../research/claims/C019.md). Run `python3 paper/indices.py` with the same fonts. Lean links are pinned to 5ce355d. This note uses the earlier classification, diagonal construction and closed representative. It supplies the computability proof omitted from the earlier papers.
+Update the LaTeX and its matching PDF together. Keep source and PDF links in the [main README](../README.md) and verify them on the public default branch before closing a publication task. The original ReportLab scripts remain for historical comparison. Their outputs predate these LaTeX editions.
