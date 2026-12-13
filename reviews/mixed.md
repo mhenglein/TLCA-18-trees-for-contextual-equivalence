@@ -30,3 +30,5 @@ The final edits are the integrator's responses. The reader did not sign off the 
 ## Verification
 
 The [clean replay](../results/mixed.json) checked 1,816 exact axiom lists. Lean and Nanoda checked the same 7,581 declarations. I inspected all ten rendered pages, 55 internal links and 30 external annotations. All 22 distinct addresses resolved, and 21 line references in 13 pinned files were checked. Tectonic reported no missing references, glyphs or box warnings.
+
+A clean clone of [fb8227c](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/fb8227c66d1e24a0913b5298ffb083be91f4f2e2) reproduced the standalone source archive. Using the same Tectonic 0.17.0 and cached resources, the unpacked sources reproduced all 18 PDFs (129 pages) byte for byte. The [manifest](../results/papers.json) includes the exact hashes.
