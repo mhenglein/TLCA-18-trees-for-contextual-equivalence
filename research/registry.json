@@ -1691,6 +1691,24 @@
       "reviews": [
         "reviews/hits.md"
       ]
+    },
+    {
+      "id": "A024",
+      "title": "Must an attainable degree admit finite witness sets?",
+      "status": "active",
+      "path": "research/approaches/A024.md",
+      "owner": "Codex TLCA-18-witnesses",
+      "next_step": "Check the construction in Lean and compare its hypotheses with the ordinary proof",
+      "depends_on": [
+        "C033",
+        "C037"
+      ],
+      "evidence": [
+        "notes/2026-12-14-witnesses.md"
+      ],
+      "reviews": [
+        "reviews/witnesses.md"
+      ]
     }
   ]
 }

@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use C037 for any degree, including those incomparable with 0″
 
+- [A024: Must an attainable degree admit finite witness sets?](../research/approaches/A024.md) (active)
+  - Owner: Codex TLCA-18-witnesses
+  - Next: Check the construction in Lean and compare its hypotheses with the ordinary proof
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)
