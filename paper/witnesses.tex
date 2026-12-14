@@ -1,0 +1,615 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca18}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\leT}{\leq_{\mathrm T}}
+\newcommand{\eqT}{\equiv_{\mathrm T}}
+\newcommand{\ltT}{<_{\mathrm T}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence}
+\newcommand{\old}[2]{\href{\repo/blob/e9faef1a8ef2cf42140e92d07c1deede8b4e1219/#1}{#2}}
+\newcommand{\guide}[2]{\hyperlink{proof-#1}{#2}}
+\newcommand{\where}[2]{\hypertarget{proof-#1}{\texttt{#2}}}
+
+\title{A degree of contextual equality\\that requires infinite witness sets}
+\author{}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For decidable sets of allowed arguments, each degree of contextual
+equality under relative strong activity contains a set \(G\) that
+is the projection of a \(G\)-computable difference of two sets
+enumerable in the second jump. We construct an attainable
+degree for which every such presentation has infinitely many infinite
+rows, even after a change of representative. The degree is incomparable
+with the second jump and has a three-change representative relative to
+it. The proof varies one row of a table. If three settings would force
+a bit of the proposed graph to leave and return, we can defeat that
+graph directly. Otherwise disjoint blocks in the row force distinct
+bits to survive in a fixed finite set of output rows.
+\end{abstract}
+
+\section{Which witnesses can be kept?}\label{sec:question}
+
+Write \(H=0'\) for the halting problem and \(B=H'=0''\).
+Use primitive recursive pairing and projections on natural numbers.
+Regard a set of pairs \(V\) as a table with rows \(V_i=\{j:(i,j)\in V\}\).
+Write \(\dom V=\{i:V_i\ne\varnothing\}\).
+A \emph{difference over \(B\)} is a set \(A\setminus D\) with both
+\(A\) and \(D\) computably enumerable in \(B\).
+
+\begin{definition}\label{def:presentation}
+A \emph{presentation} of a Turing degree consists of a set \(G\) of
+that degree and a difference \(V\) over \(B\) such that
+\begin{equation}\label{eq:conditions}
+ H\leT G,\qquad V\leT G,\qquad G=\dom V.
+\end{equation}
+A witness for \(i\) is any member of \(V_i\).
+\end{definition}
+
+The spectrum theorem \cite{hits} says that the degrees with a
+presentation are exactly those attained by the fourth contextual
+equivalence of TLCA problem~18 with a decidable parameter.
+Given \(G\), one can decide if a row has a witness and, if so,
+search for the least one. The difficulty is to keep the graph of
+the chosen witnesses a difference over \(B\). Could some other
+presentation always do this?
+
+\begin{theorem}\label{thm:main}
+There is an attainable degree with a representative \(F\) satisfying
+\[
+ H\ltT F\ltT B',\qquad F\nleq_{\mathrm T} B,\qquad B\nleq_{\mathrm T} F .
+\]
+It has a \(B\)-computable approximation starting at zero with at most
+three changes per input. In every presentation \((G,V)\) of this
+degree,
+\begin{equation}\label{eq:inf}
+ \forall n\ \exists i\ge n\ \forall k\ \exists j\ge k\quad j\in V_i.
+\end{equation}
+A primitive recursive parameter realizes the degree on all finite
+pairs. There is a primitive recursive map from \(F\) to disagreement
+on closed pairs for that same parameter.
+\end{theorem}
+
+Thus even finiteness without a bound fails. In particular there is
+no fixed bound on the number of witnesses, no \(G\)-computable
+bound on all their positions and no unique-witness presentation.
+Nor does the degree contain a difference over \(B\), since one could
+then put the only witness at position zero.
+The freedom to change \(G\) is essential to the question.
+
+\subsection{The application to lambda terms}
+
+Xuyang Peng proved the five tree characterizations for the finite
+terms of the problem \cite{sheet,peng}. We consider a subsequent
+degree question. A term is root-active if each of its reducts can
+reach a redex at the root. For a set \(X\) of allowed arguments the
+test on \(M\) asks whether
+\[
+ M\to_\beta^* R\,U_1\cdots U_m
+ \quad\text{for some root-active \(R\) and \(U_1,\ldots,U_m\in X\)}.
+\]
+Allow \(m=0\), zero steps and contraction anywhere. We compare finite
+pure untyped lambda terms, including open terms, up to renaming of
+bound variables. Contraction avoids capture. A context is a single
+hole closed under abstraction and application to a fixed term on
+either side. Plugging may capture names. Agreement means that the
+two tests agree after plugging into every context.
+
+We use two earlier results. First, \cite{hits} proves necessity of
+\eqref{eq:conditions} even for computably enumerable \(X\). Conversely
+each presentation gives a primitive recursive \(X\) for which \(G\)
+decides agreement on all finite pairs and membership in \(G\) reduces
+by a primitive recursive map to disagreement on closed pairs.
+Complementation preserves Turing degree. This also proves sufficiency
+with \emph{any} further condition on \(V\), whether or not \(G\)
+computes \(B\). It imposes no further condition on \(X\).
+
+Second, for \(B\leT G\) one can replace \(V\) by a difference with
+at most one witness per row, still decidable by \(G\) and with the
+same domain \cite{unique}. This uses the relative two-step enumeration
+condition. In the terminology of \cite{rea}, a set that is 2-REA
+in \(B\) already computes \(B\). For \(G\leT B\) the set \(G\)
+itself is a difference over \(B\), so position zero works.
+Consequently on both comparable cones attainability is equivalent
+to admitting a unique-witness presentation. The
+\guide{cones}{comparison with these cones} will locate our example.
+
+\begin{example}\label{ex:two}
+Let \(G\) consist of all even numbers and \(2n+1\) for \(n\in H\).
+Use position zero for every positive input. Add \(t+1\) to row \(2n\)
+if the \(n\)th oracle machine with oracle \(H\) halts on \(n\) after
+exactly \(t\) steps. This is an \(H\)-decidable graph with at most
+two witnesses per row. A \(G\)-computable bound on all its positions
+would decide \(H'\) by finite search, since \(G\eqT H\). Yet deleting
+all extra points gives a unique-witness presentation of the same set.
+\end{example}
+
+\section{The numerical problem}\label{sec:reduce}
+
+We will build a difference \(T\) over \(B\). For any table \(S\) put
+\[
+ \Phi(S)=H\oplus(\dom S\oplus S),\qquad P=\dom T,\qquad F=\Phi(T).
+\]
+Use disjoint primitive recursive tags for the joins. On the \(H\) and \(T\)
+parts of \(F\) give each positive input the sole witness zero.
+On the \(P\) part use the corresponding row of \(T\).
+This \guide{tag}{tagged graph} has domain exactly \(F\) and is
+decided by \(F\). It is a difference over \(B\), by tagging the
+enumerations for \(T\) and using \(H\leT B\). In particular the
+construction uses no second-jump summand.
+
+\begin{lemma}\label{lem:goal}
+There is such a \(T\) with the following property. For every
+difference \(V\) over \(B\), put \(G=\dom V\). If
+\begin{equation}\label{eq:weak}
+ V\leT F,\qquad \overline G\text{ is c.e. in } F,\qquad
+ \overline P\text{ is c.e. in }G,
+\end{equation}
+then \(V\) has an infinite row. Moreover \(P\) has a \(B\)-computable
+approximation starting at zero with at most three changes per input.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{thm:main} from \cref{lem:goal}]
+The tagged graph and \cite{hits} give both reductions with the stated
+parameter. If \((G,V)\) is any presentation at the degree of \(F\),
+then \(V\leT G\leT F\) and \(P\leT F\leT G\), so \eqref{eq:weak}
+holds. If all rows from \(n\) onwards were finite, replace the first
+\(n\) rows by the position-zero graph of \(G\) on that prefix.
+The finitely many answers can be fixed in a program. The change
+preserves the domain, reducibility and difference property, contradicting
+the lemma. This proves \eqref{eq:inf} without computing the exceptional
+indices.
+
+The two comparable cases of \cref{sec:question} are therefore
+impossible. As \(H\leT F\), this gives \(H\ltT F\).
+The \(H\) and \(T\) summands require at most one and two changes
+respectively. For \(T\), wait for entry in the first enumeration
+without prior cancellation and remove the point on cancellation.
+Together with the lemma this gives three changes for \(F\).
+Each of the three change events is c.e.\ in \(B\), so \(F\leT B'\).
+Equality of degrees would give \(B\leT F\). This proves strictness.
+\end{proof}
+
+\section{What a finite computation can force}\label{sec:force}
+
+We prove \cref{lem:goal} by a priority construction. A requirement
+is indexed by six programs. The first two enumerate \(A,D\)
+relative to \(B\), defining \(V=A\setminus D\) and \(G=\dom V\).
+The other four are proposed semidecisions
+\[
+ \begin{array}{ccl}
+ \text{oracle} & \text{input} & \text{assertion on acceptance}\\
+ \hline
+ F & z=(i,j) & z\in V\\
+ F & z=(i,j) & z\notin V\\
+ F & i       & i\notin G\\
+ G & r       & r\notin P .
+ \end{array}
+\]
+Each must accept exactly the inputs satisfying its assertion.
+These \guide{ticket}{six indices} suffice for \eqref{eq:weak}.
+Our requirement is met if any semidecision fails or \(V\) has an
+infinite row. We never ask whether an index is correct.
+
+A \emph{positive report} for \(z\) is an acceptance by the first
+semidecision. A \emph{negative report} is an acceptance by the
+second on \(z\) or by the third on \(i\). For a hypothetical table
+\(S\), the oracle in all these reports is \(\Phi(S)\).
+Only finite accepting computations count. The programs may give
+inconsistent reports or no report at hypothetical oracles.
+
+\subsection{Restraint and finite searches}
+
+We keep a finite table and an increasing cutoff \(m\) above all row
+and column numbers used in it, including abandoned points. Increase
+the cutoff to cover also all cell and row queries in computations
+to be preserved. An \emph{ordinary extension} retains every point.
+It can add points freely on rows numbered at least \(m\).
+Below \(m\) it can add points only to nonempty rows and only in
+columns at least \(m\). This preserves the square below \(m\) and
+the nonemptiness of every row below \(m\). An attempt reserves
+a fresh row \(r\) and moves the cutoff past it immediately.
+Only specified steps of that attempt can replace the contents
+of \(r\). Its \emph{background} consists of the other rows.
+
+\begin{lemma}\label{lem:finite}
+The existence of a finite ordinary extension of the background
+supporting finitely many specified reports, with finitely many
+finite settings of \(r\), can be tested using \(B\).
+The searches below can also quantify existentially over words,
+settings, bits and computations. Failure excludes the corresponding
+reports on infinite continuations respecting the same restraints.
+\end{lemma}
+
+\begin{proof}
+On finite data \(\Phi\) can be answered using only \(H\).
+Dovetail the finite choices and simulations, with the indicated
+decidable constraints. This is a search enumerable in \(H\),
+so \(B\) decides its success. On success use \(B\) to take the
+least valid code, since validity at each code is itself enumerable
+in \(H\). Testing the last program on a finite word only uses that word.
+
+For failure, suppose transcripts exist on an infinite continuation.
+Keep the old points, every queried positive cell and one point in
+each queried nonempty row. Discarding other points preserves negative
+answers. For several settings take a common finite background by
+retaining the union of the required points off \(r\). On \(r\)
+retain the required points of each setting separately, including a
+point if nonemptiness is required. In the triple search below also
+put all points common to the retained endpoints into the middle.
+They were already there before thinning. Inclusion, disjointness
+and fresh-column constraints used below can thus be preserved.
+Increasing the cutoff to cover these finite data gives the missing
+certificate.
+\end{proof}
+
+\subsection{A computation on an empty row}
+
+Consider one attempt at row \(r\), initially empty. We describe the
+outcome assuming that the attempt survives higher priorities.
+Search for a background extension and a binary word \(w\) on
+which the last program accepts \(r\) without querying outside
+\(w\). For each \(i<|w|\) require, still with \(r\) empty,
+\begin{align*}
+ w(i)=1&\implies\text{a positive report for some \((i,j)\)},\\
+ w(i)=0&\implies\text{an acceptance by the third program on \(i\)}.
+\end{align*}
+If this fails, keep \(r\) empty permanently. Correctness would
+give an acceptance on the final \(G\), a finite prefix containing
+all its queries, and these reports for that prefix.
+\Cref{lem:finite} gives a contradiction.
+
+On success install the background and raise the cutoff past all
+uses. Whenever we simulate the empty setting of \(r\) on a
+continuing background, these reports persist. Fix \(n=|w|\).
+If we can make \(r\) nonempty while \(G\) still agrees with \(w\),
+the last program will be wrong. We need to understand how \(G\)
+could change.
+
+\subsection{Three settings of the same row}\label{sec:three}
+
+Search for a further common background extension, a bit \(z\)
+and finite settings \(S_0,S_1,S_2\) of row \(r\) with
+\begin{equation}\label{eq:triple}
+ S_0\cap S_2\subseteq S_1,\qquad
+ z\text{ reported respectively positive, negative, positive}.
+\end{equation}
+The inclusion says precisely that no column disappears and then
+returns in these three settings. The settings may be empty or equal.
+
+On success install the background and \(S_0\), reserving all three
+settings and uses below the new cutoff. Wait for \(z\) to enter
+\(A\), then replace the row by \(S_1\). Wait for entry in \(D\),
+then replace the row by \(S_2\) and stop. Count entries made
+before either wait, including cancellation before entry in \(A\).
+A permanent first wait leaves a positive report outside \(A\).
+A permanent second wait leaves a negative report in \(A\setminus D\).
+Finishing leaves a positive report in \(D\). Each contradicts
+correctness. Extra tail points on a nonempty waiting row can be
+discarded at replacement. They affect no protected query and occur
+in no reserved setting.
+
+If the search fails, we obtain two \guide{persist}{constraints on
+reports}. They hold on every common continuing background, by
+\cref{lem:finite}.
+\begin{enumerate}
+\item A positive report at \(S\) rules out a negative report at
+any \(S'\supseteq S\). Otherwise take \(S,S',S\).
+\item If \(w(i)=0\), the same bit \((i,j)\) cannot have positive
+reports on disjoint settings \(S,S'\). Otherwise take
+\(S,\varnothing,S'\), using the preserved third-program acceptance.
+\end{enumerate}
+For example, a bit reported positive on both \(\{5\}\) and
+\(\{9\}\) in such a row would allow us to cancel that bit by
+passing through the empty setting without ever reusing a column.
+These implications concern reports only. At the actual final oracle
+correctness will convert the absence of a negative report into
+membership.
+
+\section{Forcing infinitely many bits}\label{sec:growth}
+
+After failure of the triple search put column zero in the fresh
+row \(r\), already below the cutoff. This keeps it nonempty as it grows.
+A sequence of subordinate procedures, called children, now makes
+the following test. At the current cutoff \(m\), search for an
+ordinary background extension and a finite nonempty
+\(J\subseteq [m,\infty)\) such that
+\begin{equation}\label{eq:gain}
+ \text{with row \(r\) set to \(J\) alone, some \((i,j)\) with
+ \(i<n\) and \(w(i)=0\) is reported positive.}
+\end{equation}
+The search deliberately hides all the points already in \(r\).
+
+\paragraph{Failure.}
+Replace the entire row by \(\{m\}\) and stop its growth.
+Protect the background through the current cutoff and move the
+cutoff past \(m\). The final row is nonempty and has only columns
+at least \(m\), even if later ordinary extensions add points.
+If the programs are correct, no zero of \(w\) can be a one of
+\(G\). A positive report there would give a finite block as in
+\eqref{eq:gain} by \cref{lem:finite}. This is why the search
+includes whole blocks. Each index with \(w(i)=1\) has a preserved positive
+report on the empty setting. Constraint~1 rules out a negative
+report at the final setting, so that bit belongs to \(V\).
+Thus \(G\) agrees with \(w\), yet \(r\in P\), contradicting the
+last program. This includes \(n=0\) and words without zeros.
+
+\paragraph{Success.}
+Install the background extension, \emph{add} \(J\) to \(r\) and
+raise the cutoff past the new points and uses. The report is
+protected for the hypothetical setting \(J\) alone. No monotonicity
+of a machine is assumed.
+
+\begin{lemma}\label{lem:growth}
+If the four programs are correct and infinitely many children
+have permanent successes on this attempt, \(V\) has an infinite row.
+\end{lemma}
+\begin{proof}
+The permanent blocks are pairwise disjoint. Their reports hold
+on the same final background, each with its own block in isolation.
+By constraint~2 their bits are distinct. The final row contains
+each block. By constraint~1 and correctness each reported bit
+therefore belongs to \(V\). Infinitely many distinct bits lie
+in the first \(n\) rows, so one of these rows is infinite.
+\end{proof}
+
+\section{Scheduling and changes}\label{sec:schedule}
+
+Rank the pairs \((e,k)\) by a computable bijection with the natural
+numbers increasing in \(k\) for fixed \(e\). Smaller ranks have higher
+priority. Index \(e\) codes the six programs. Rank \((e,0)\) is the
+base for \(e\), and \((e,k)\) for \(k>0\) are its children.
+Visit every rank infinitely often by a computable schedule, for
+example by visiting the first coordinate of the decoded stage.
+
+On a visit the base starts an attempt if needed or advances a wait
+if the relevant entry has been seen by the current stage. A child
+acts only while the base is growing and the child has no recorded
+success. An action clears the records of all lower priorities.
+Keep the resulting table and the global cutoff. A row whose owner
+was reset can henceforth receive only ordinary additions.
+An idle visit resets nothing. A change of waiting phase or an
+initialization acts at the base. For the test \eqref{eq:gain}
+the priority depends on its outcome.
+\begin{itemize}
+\item A success acts at the child's own rank. Otherwise infinite
+growth at a high base could reset another base infinitely often.
+\item A failure acts at the base rank and ends this attempt's
+growth. The replacement may destroy protected computations of
+intermediate ranks, so these must all be reset.
+\end{itemize}
+
+\begin{lemma}\label{lem:priority}
+Each rank acts finitely often. On the final attempt of a base
+that grows forever, each child eventually has a permanent success.
+\end{lemma}
+\begin{proof}
+Induct on rank. After the last higher action a base can start
+once, advance through at most two waiting phases and be stopped
+by a child at most once. A child can record only one success
+before a higher action. A failure is charged to a strictly higher
+rank, its base. This proves the \guide{injury}{finite-injury claim}.
+Now every base eventually has a final attempt, since it is visited
+infinitely often. During permanent growth each child has a visit
+after the last higher action and must then succeed if it has no
+success on record.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:goal}]
+All stages are computable in \(B\) by \cref{lem:finite}. A visit
+checks only a finite part of a \(B\)-enumeration, even if the wait
+lasts forever. We first verify that these stages define the
+asserted limiting oracle.
+
+Every cell has at most one interval of presence. Ordinary additions
+are outside the old square, which covers all earlier points.
+Exceptional replacements occur only on the owner's fresh test row.
+In \eqref{eq:triple} the intersection condition prevents a return.
+Tail additions there are outside every reserved setting.
+During growth points accumulate until at most one replacement by
+a fresh singleton. Abandoning a row never reopens its old square.
+Hence the set of cells ever present minus the set later lost is
+the limit table \(T\), a difference over \(B\).
+
+Row nonemptiness stabilizes to the actual domain of \(T\).
+Indeed, after the last replacement on a row, any point then or
+subsequently present stays. A second interval of nonemptiness
+can occur only in a triple with pattern nonempty, empty, nonempty.
+Such a second interval lasts forever. Writing \(A_1,D_1,A_2\) for
+the rows that rise, then fall, then rise again, respectively, gives
+\[
+ A_2\subseteq D_1\subseteq A_1,\qquad
+ P=(A_1\setminus D_1)\cup A_2.
+\]
+All three sets are c.e.\ in \(B\). This proves the change bound.
+
+Finally, a protected square and its row answers persist at surviving
+actions. A higher priority changing an older row would have reset
+the action. Any lower priority still able to make exceptional
+replacements after a reset must first start on a row beyond the
+protected cutoff. Ordinary extensions preserve all uses. For the
+base's own row the simulations use the specified setting, while
+the background stays protected. A surviving child retains its
+whole block since replacement would reset it. Thus even on the
+limit background the failed searches and preserved reports used
+in \cref{sec:force,sec:growth} apply.
+
+Take indices witnessing \eqref{eq:weak}. On the final attempt
+the initial search cannot fail and the triple search cannot
+succeed. A failed child would also contradict correctness.
+By \cref{lem:priority,lem:growth} the resulting infinite growth
+forces an infinite row of \(V\).
+\end{proof}
+
+\section{Bounds, extra disjuncts and a remaining question}\label{sec:bounds}
+
+\begin{proposition}\label{prop:bound}
+For a degree with a presentation, the following are equivalent.
+A bound is a total function of the row, defined even on empty rows.
+\begin{enumerate}
+\item The degree contains a difference over \(B\).
+\item Some presentation \((G,V)\) has a bound computable in
+\(H\oplus V\) on all witness positions.
+\item Some presentation \((G,V)\) has a bound computable in
+\(H\oplus V\) on at least one witness in each nonempty row.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Position zero proves the first implication and the second is
+immediate. For the last, finite search up to the bound gives
+\(G\leT H\oplus V\). The reverse follows from \eqref{eq:conditions}.
+The join is a difference over \(B\).
+\end{proof}
+
+Changing the oracle in the third condition to \(G\) makes that
+condition automatic. Test the row with \(G\), return zero if it
+is empty and search \(V_i\) otherwise. Even without the row test,
+checking whether a proposed \(j\) is the least hit uses just
+finitely many queries to \(V\). For the degree of \cref{thm:main}
+this least-hit graph can never be a difference over \(B\).
+
+\subsection{An additional enumerable alternative}
+
+An earlier necessary condition \cite{projection} allows
+\(G=K\cup\dom V\) with \(K\) c.e.\ in \(B\). Taking \(K\) empty
+on input already refutes a universal conversion to unique witnesses.
+We record a variation for an extra disjunct on \emph{output} too.
+
+\begin{proposition}\label{prop:extra}
+There is an attainable degree such that if \(G\) has that degree,
+\(G=K\cup\dom V\), \(K\) is c.e.\ in \(B\), and \(V\leT G\) is
+a difference over \(B\), then infinitely many rows of \(V\) are
+infinite. No reduction of \(K\) to \(G\) is required.
+\end{proposition}
+
+\begin{proof}
+Modify the construction, including an index for \(K\) and an
+\(F\)-semidecision for positive membership in \(G\) in each
+requirement. These exist for each proposed presentation at
+the degree of the resulting \(F\). Obtain the initial word
+using both signs of \(G\) on the empty setting of \(r\).
+For each \(i\) with \(w(i)=1\), proceed if \(i\)
+has already entered \(K\). Otherwise search for a positive report
+in the corresponding row of \(V\) on a further background with
+\(r\) empty. Install and protect a successful extension.
+On failure keep \(r\) empty and wait for entry in \(K\).
+A permanent wait contradicts the initial positive \(G\) report
+by \cref{lem:finite}. These finitely many steps act at the base.
+
+A negative report for \(G\) still implies absence from \(V\)
+on the entire row. Use the triple search unchanged. After it
+fails, check at every base visit whether any zero of \(w\)
+has entered \(K\) by that stage, including all past entries.
+Continue checking even after a child stops growth. On detection
+permanently empty \(r\) at base priority for this attempt.
+The preserved negative \(G\) report on the empty setting is then
+false. Otherwise no zero is gained through \(K\), and each one
+is permanent through \(K\) or protected as before. This gives
+the same contradiction on a failed child and the same infinite
+row on continued growth.
+
+There is at most one extra clearing action per attempt, and no
+cell ever returns. Finite injury and the tagged realization are
+unchanged. If there were only finitely many infinite rows,
+replace those rows by singletons at zero, preserving their
+nonemptiness and leaving \(K\) unchanged. This gives the
+contradiction with finite rows.
+\end{proof}
+
+The variation may give a different degree. It leaves open the
+sufficiency of the earlier condition with arbitrary \(K\).
+For the exact spectrum \eqref{eq:conditions} a more focused
+question remains. Among attainable degrees incomparable with
+\(B\), does the existence of a presentation with all rows finite
+imply the existence of a unique-witness presentation?
+\Cref{ex:two} illustrates why inspecting just one graph cannot
+settle this.
+
+\appendix
+\section{Verification}\label{sec:check}
+
+The local proof revision is
+\texttt{53ce0304eeac4284642afe94cfee25f4f76b209a}.
+The paths below are relative to \texttt{verification/} there.
+Each module name has prefix \texttt{Witness} and suffix
+\texttt{.lean}. The declaration references point within this
+article to this local source index. The earlier
+\old{verification/TLCA18.lean\#L446}{realization theorem}
+and \old{verification/HitResult.lean\#L23}{closed-pair specification}
+are unchanged. Reductions are by
+\old{verification/OracleMachine.lean\#L127}{adaptive oracle machines},
+equivalently semidecisions for each sign. Finite histories certify
+the stage computations. The formal three-change condition writes
+\(F=(A\setminus D)\cup R\) with \(R\subseteq D\subseteq A\)
+all c.e.\ in \(B\). Recording the three events in order gives
+the approximation, even for simultaneous entries.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Argument & Module and line & Declaration\\
+\midrule
+\Cref{eq:weak} & Reports 125 & \where{ticket}{ticket}\\
+\Cref{lem:finite} & Patterns 65, Compute 55 & \texttt{reflectOff}, \texttt{pickCost}\\
+\Cref{sec:three} & Patterns 89, 109 & \where{persist}{persist}, \texttt{separate}\\
+Two waits & Attempts 174 & \texttt{cycle\_fails}\\
+\Cref{lem:growth} & Growth 121 & \texttt{growth\_infinite}\\
+\Cref{lem:priority} & Limit 86 & \where{injury}{finite\_injury}\\
+Stage complexity & Run 121 & \texttt{runCostGraph}\\
+\Cref{lem:goal} & Growth 190 & \texttt{noFinite}\\
+Cell and row changes & State 181, Changes 129 & \texttt{lasting}, \texttt{three}\\
+Tagged presentation & Degree 98 & \where{tag}{tableProjection}\\
+Three changes & Levels 70 & \texttt{exampleThree}\\
+\Cref{eq:inf} & Infinite 47 & \texttt{infinite}\\
+Comparable cases & Spectrum 34 & \where{cones}{comparableUnique}\\
+\Cref{thm:main} & Spectrum 58 & \texttt{infiniteWitnesses}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A fresh checkout with Python 3.11 or later, Git and Lean 4.36.0
+can replay the proof with an unused output directory.
+\begin{verbatim}
+python3 scripts/reproduce.py --formal --output ../TLCA-18-check
+\end{verbatim}
+The checker fetches \href{https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6}{Peng's pinned development}.
+The clean run audited the axiom lists of 2,310 declarations,
+including 357 additions. Only propositional extensionality,
+classical choice and quotient soundness are permitted. Lean and
+Nanoda accepted the export of 8,309 declarations. The source
+hashes and replay record are in \texttt{results/witnesses.json}
+in the accompanying repository handoff for
+\href{\repo/issues/82}{issue~82} and
+\href{\repo/issues/79}{issue~79}.
+\Cref{ex:two,prop:bound,prop:extra} are ordinary arguments.
+The formal separation needs none of them.
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematics, formalization, writing
+and internal review. There has been no external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{sheet}
+M.~Dezani-Ciancaglini, P.~Severi and F.-J.~de Vries.
+\href{https://tlca.di.unito.it/opltlca/problem18.pdf}{Trees for contextual equivalences}.
+TLCA problem~18, item~4, 2014 edition.
+\bibitem{peng}
+X.~Peng.
+\href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{First-Visit Trees for Contextual Equivalence in the Lambda Calculus}.
+Manuscript, 12 December 2026.
+\bibitem{rea}
+T.~A.~Slaman and R.~A.~Shore.
+\href{https://richardashore.github.io/papers/pdf/dsplit5.pdf}{A Discrete Splitting Theorem for the 2-REA Degrees}.
+Section~1, pp.~1--2.
+\bibitem{projection}
+\old{output/pdf/projection.pdf}{An excluded Turing degree for contextual equality under relative strong activity}.
+Companion manuscript, 13 December 2026.
+\bibitem{unique}
+\old{output/pdf/enumerations.pdf}{Two relative enumerations for contextual disagreement}.
+Companion manuscript, 13 December 2026.
+\bibitem{hits}
+\old{output/pdf/hits.pdf}{The Turing degrees of contextual equality for relative strong activity}.
+Companion manuscript, 13 December 2026.
+\end{thebibliography}
+\end{document}
