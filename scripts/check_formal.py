@@ -86,14 +86,19 @@ def verify(root):
                "HitData", "RibbonData", "HitSupply", "HitFrame", "HitTwin",
                "HitExposure", "HitStable", "HitShows", "HitTrack", "HitVisible",
                "HitCompare", "HitExamples", "HitColor", "HitSplit", "HitResult",
-               "TLCA18")
+               "TLCA18",
+               "WitnessTable", "WitnessReports", "WitnessPatterns", "WitnessEngine",
+               "WitnessAction", "WitnessState", "WitnessLimit", "WitnessAttempts",
+               "WitnessGrowth", "WitnessTests", "WitnessCost", "WitnessCompute",
+               "WitnessRun", "WitnessDegree", "WitnessInfinite", "WitnessChanges",
+               "WitnessLevels", "WitnessSpectrum")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)
         run(*lean, "-o", f".lake/build/lib/lean/{module}.olean", source)
     expected = json.loads((HERE / "axioms.json").read_text())
     local = [n for n in expected if n.startswith("TLCA18.")]
-    (root / "Scope.lean").write_text("import TLCA18\n" + "".join(
+    (root / "Scope.lean").write_text(f"import {modules[-1]}\n" + "".join(
         f"#check {n}\n#print axioms {n}\n" for n in local))
     report += "\n" + output(*lean, "Scope.lean")
     print(report, flush=True)
@@ -105,7 +110,7 @@ def verify(root):
         raise ValueError("Unexpected Nanoda policy")
     proof = root / "proof.ndjson"
     with proof.open("wb") as f:
-        run("lake", "env", "leanexport", "TLCA18", "--", *roots, *local, stdout=f)
+        run("lake", "env", "leanexport", modules[-1], "--", *roots, *local, stdout=f)
     accepted = output("lake", "env", "leanchecker", "--from-export", str(proof))
     print(accepted, flush=True)
     with proof.open("rb") as f:
@@ -124,6 +129,6 @@ def verify(root):
 
 
 if __name__ == "__main__":
-    os.environ["LEAN_NUM_THREADS"] = "2"
+    os.environ.setdefault("LEAN_NUM_THREADS", "2")
     with tempfile.TemporaryDirectory(prefix="TLCA-18-replay-") as folder:
         verify(Path(folder))
