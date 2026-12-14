@@ -17,7 +17,7 @@
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/b93c1be31bacfb1431916c5c6ef7b7f5688da816/verification/#1.lean\#L#2}{\texttt{#3}}}
 \title{Sharp bounds and first-jump degrees for\\relative strong activity}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 \begin{document}
 \maketitle
 
@@ -32,8 +32,7 @@ closed programs that disagree on divergence for every choice of
 allowed arguments. For realization we encode one unreduced target
 in a context. Its size bounds all the oracle queries about groups
 of interchangeable terms, even when intermediate reducts are
-arbitrarily large. The results are formalized in Lean. The full
-degree spectrum remains open.
+arbitrarily large. The results are formalized in Lean. A \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/hits.pdf}{later article} classifies the full spectrum.
 \end{abstract}
 
 \section{The question and the results}
@@ -434,7 +433,7 @@ for this endpoint. For the other endpoint take \(0'\), c.e.\ in
 itself, in \cref{thm:real}.
 \end{proof}
 
-\subsection{Related work and remaining questions}
+\subsection{Related work and the full spectrum}
 
 The comparison with a fixed partner has an antecedent in Scott's
 construction reported by Honsell and Ronchi Della Rocca
@@ -448,10 +447,12 @@ It need not respect beta conversion.
 
 A separate construction \cite{turing} realizes every degree
 enumerable in and computing \(0''\). Neither theorem describes
-all degrees in the corresponding interval. For a full classification
-one must decide which degrees computing \(0'\) with a representative
-c.e.\ in \(0'''\) occur. This includes the issue of degrees
-incomparable with intermediate jumps. Our finite bound uses the
+all degrees in the corresponding interval. The \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/hits.pdf}{full classification}
+requires a representative \(F\) computing \(0'\) and a difference
+\(U\) of two sets c.e.\ in \(0''\) with \(U\leq_T F\) and
+\(F(i)\iff\exists j\ U(i,j)\). Even changing \(F\) within its degree
+can leave \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/witnesses.pdf}{infinitely many rows with
+infinitely many witnesses}. Our finite bound uses the
 fixed target. It does not establish compactness for relations that
 allow both endpoints to reduce before comparison.
 
