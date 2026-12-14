@@ -4,7 +4,7 @@
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/6f5080795babc2ada959cc9b2db27581b159072f/verification/#1.lean\#L#2}{\texttt{#3}}}
 \title{Two relative enumerations for contextual disagreement}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -18,7 +18,7 @@ condition is exactly the previously established projection restriction
 on this cone. A second equivalent form gives at most one witness per
 input, with both its graph and all tail queries decidable from
 disagreement. The numerical equivalences and their application are
-formalized in Lean. Realizability of every such degree remains open.
+formalized in Lean. A \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/cone.pdf}{later paper} realizes every such degree.
 \end{abstract}
 
 \section{The restriction and its meaning}
@@ -212,16 +212,17 @@ Project over all list codes and take \(K=\varnothing\).
 This proves the last implication of \cref{thm:forms}.
 \end{proof}
 
-\subsection{What remains to be shown}
+\subsection{From the restriction to realization}
 
 A single witness gives a potential way to encode disagreement by
 a sequence of pairs of programs. The oracle can tell when no
 further pair should disagree. This numerical fact gives no decision
 procedure for arbitrary contexts with duplication and binding.
-To prove sufficiency one must construct a computable \(X\) and
-reduce the comparison of \emph{all} term pairs back to the proposed
-degree. The use of \(B\leq_T F\) in \cref{lem:dead} also leaves
-degrees below or incomparable with \(B\) outside the equivalence.
+The \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/cone.pdf}{realization proof} constructs
+a computable \(X\) and reduces comparison of \emph{all} term pairs
+to the proposed degree. The assumption \(B\leq_T F\) in
+\cref{lem:dead} limits this equivalence to the upper cone. See
+the \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/hits.pdf}{full spectrum} for other degrees.
 
 \section{Formal verification and reproducibility}
 

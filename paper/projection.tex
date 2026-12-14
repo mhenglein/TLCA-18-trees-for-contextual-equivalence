@@ -16,7 +16,7 @@
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/fde7f862928ac19a1add2e0fae9e87e35dbf7f94/verification/#1.lean\#L#2}{\texttt{#3}}}
 \title{An excluded Turing degree for contextual equality under relative strong activity}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 \begin{document}
 \maketitle
 
@@ -31,7 +31,7 @@ two sets enumerable in \(0''\). The full problem computes this
 restriction and recovers its own positive instances of disagreement
 by existential projection together with one enumeration in \(0''\).
 A relative genericity argument then excludes a degree. We give
-Lean proofs of both steps. The full degree spectrum remains open.
+Lean proofs of both steps. A \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/hits.pdf}{later article} gives the exact spectrum.
 \end{abstract}
 
 \section{The question and the obstruction}
@@ -769,10 +769,10 @@ for any c.e.\ \(X\), then \(F_X\equiv_T S\) and \(F_X\not\leq_T B\).
 The difference given by \cref{cor:below} contradicts the lemma.
 \end{proof}
 
-The obstruction is stronger than the two endpoint bounds. It leaves
-open whether every degree with a representative satisfying
-\cref{thm:proj} can occur for a decidable \(X\). The proof does not give a difference representation for the full
-problem.
+The obstruction is stronger than the two endpoint bounds. The \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/hits.pdf}{exact classification}
+uses a stronger projection condition, without the separate c.e.\ set.
+Whether \cref{thm:proj} alone suffices with an arbitrary extra
+set is \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/witnesses.pdf}{still open}.
 
 \section{Formal verification and reproducibility}
 

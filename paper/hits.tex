@@ -10,7 +10,7 @@
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/7cf14b06d327c78af4ca11337ed4e9e2a32b1f64/verification/#1.lean\#L#2}{\texttt{#3}}}
 \title{The Turing degrees of contextual equality\\for relative strong activity}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -114,6 +114,17 @@ enumerations above \(B\) \cite{cone}. They leave a gap for degrees
 incomparable with \(B\). The necessity proof in \cite{mixed}
 works without a comparison with \(B\). We recall that proof in
 \cref{sec:necessary} and prove its converse here.
+
+A \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/witnesses.pdf}{companion paper} shows why
+we allow many witnesses. Every attainable degree comparable with
+\(B\) has a presentation with at most one witness per row. But
+one attainable degree strictly between \(H\) and \(B'\), incomparable
+with \(B\), requires infinitely many infinite rows in every
+presentation satisfying \cref{eq:class}, even if we change the
+representative \(F\). It is
+\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/research/questions/Q004.md}{open} whether having a
+presentation with finite rows always permits one with at most one
+witness per row in the same degree.
 
 \paragraph{Why a projection can be difficult to realize.}
 Suppose two programs offer one comparison for each position in
@@ -1085,7 +1096,7 @@ For the finite facts in \cref{lem:stack,lem:capture} see
 Peng's \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Core.lean\#L91}{\texttt{Red.factor}},
 \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Observation.lean\#L256}{\texttt{sa\_head}} and
 \href{https://github.com/Galuisss/first-visit-trees-lean/blob/8f335ecae545302588613fbad64c0ca75cc20dc6/Interaction/Capture.lean\#L189}{\texttt{named\_equiv}}.
-The links below point to the local proof revision. The code reuses
+The links below point to the proof revision. The code reuses
 the paired reduction of \cite{cone} with an auxiliary test
 which rejects positive numerals and therefore both kinds of
 cell. The actual test in \cref{lem:frame} admits all numerals.

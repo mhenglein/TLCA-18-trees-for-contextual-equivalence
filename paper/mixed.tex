@@ -11,7 +11,7 @@
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/d901910cecaedd874d20a1c0b979037137c89149/verification/#1.lean\#L#2}{\texttt{#3}}}
 \title{Projecting contextual disagreement\\from pairs with a divergent term}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -680,14 +680,16 @@ head tests. This proves the other reduction in
 cancellation tests is needed.
 \end{proof}
 
-\paragraph{What remains.}
+\paragraph{The converse.}
 On degrees computing \(B\) the spectrum has a characterization
 by two successive relative enumerations \cite{cone}. On degrees
 below or equal to \(B\), the exact condition is computing \(H\)
 \cite{lower}. The latter construction also realizes every degree
 computing \(H\) and containing a difference over \(B\).
-For degrees incomparable with \(B\) the gap is therefore between
-a difference and a projection as in \cref{eq:projection}.
+The \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/hits.pdf}{converse to this paper} shows
+that \cref{eq:projection} suffices even for degrees incomparable
+with \(B\). For one such degree, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/output/pdf/witnesses.pdf}{every
+presentation} has infinitely many infinite rows.
 
 If \(F(i)\) holds, \(F\) can find the least witness by searching
 with its own decision procedure for \(U\). That observation alone

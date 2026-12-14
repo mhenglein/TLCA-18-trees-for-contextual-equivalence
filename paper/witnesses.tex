@@ -529,12 +529,12 @@ settle this.
 \appendix
 \section{Verification}\label{sec:check}
 
-The local proof revision is
+The proof revision is
 \texttt{53ce0304eeac4284642afe94cfee25f4f76b209a}.
 The paths below are relative to \texttt{verification/} there.
 Each module name has prefix \texttt{Witness} and suffix
 \texttt{.lean}. The declaration references point within this
-article to this local source index. The earlier
+article to the linked source index. The earlier
 \old{verification/TLCA18.lean\#L446}{realization theorem}
 and \old{verification/HitResult.lean\#L23}{closed-pair specification}
 are unchanged. Reductions are by
@@ -550,20 +550,20 @@ the approximation, even for simultaneous entries.
 \toprule
 Argument & Module and line & Declaration\\
 \midrule
-\Cref{eq:weak} & Reports 125 & \where{ticket}{ticket}\\
-\Cref{lem:finite} & Patterns 65, Compute 55 & \texttt{reflectOff}, \texttt{pickCost}\\
-\Cref{sec:three} & Patterns 89, 109 & \where{persist}{persist}, \texttt{separate}\\
-Two waits & Attempts 174 & \texttt{cycle\_fails}\\
-\Cref{lem:growth} & Growth 121 & \texttt{growth\_infinite}\\
-\Cref{lem:priority} & Limit 86 & \where{injury}{finite\_injury}\\
-Stage complexity & Run 121 & \texttt{runCostGraph}\\
-\Cref{lem:goal} & Growth 190 & \texttt{noFinite}\\
-Cell and row changes & State 181, Changes 129 & \texttt{lasting}, \texttt{three}\\
-Tagged presentation & Degree 98 & \where{tag}{tableProjection}\\
-Three changes & Levels 70 & \texttt{exampleThree}\\
-\Cref{eq:inf} & Infinite 47 & \texttt{infinite}\\
-Comparable cases & Spectrum 34 & \where{cones}{comparableUnique}\\
-\Cref{thm:main} & Spectrum 58 & \texttt{infiniteWitnesses}\\
+\Cref{eq:weak} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessReports.lean\#L125}{Reports 125} & \where{ticket}{ticket}\\
+\Cref{lem:finite} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessPatterns.lean\#L65}{Patterns 65}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessCompute.lean\#L55}{Compute 55} & \texttt{reflectOff}, \texttt{pickCost}\\
+\Cref{sec:three} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessPatterns.lean\#L89}{Patterns 89}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessPatterns.lean\#L109}{109} & \where{persist}{persist}, \texttt{separate}\\
+Two waits & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessAttempts.lean\#L174}{Attempts 174} & \texttt{cycle\_fails}\\
+\Cref{lem:growth} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessGrowth.lean\#L121}{Growth 121} & \texttt{growth\_infinite}\\
+\Cref{lem:priority} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessLimit.lean\#L86}{Limit 86} & \where{injury}{finite\_injury}\\
+Stage complexity & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessRun.lean\#L121}{Run 121} & \texttt{runCostGraph}\\
+\Cref{lem:goal} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessGrowth.lean\#L190}{Growth 190} & \texttt{noFinite}\\
+Cell and row changes & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessState.lean\#L181}{State 181}, \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessChanges.lean\#L129}{Changes 129} & \texttt{lasting}, \texttt{three}\\
+Tagged presentation & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessDegree.lean\#L98}{Degree 98} & \where{tag}{tableProjection}\\
+Three changes & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessLevels.lean\#L70}{Levels 70} & \texttt{exampleThree}\\
+\Cref{eq:inf} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessInfinite.lean\#L47}{Infinite 47} & \texttt{infinite}\\
+Comparable cases & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessSpectrum.lean\#L34}{Spectrum 34} & \where{cones}{comparableUnique}\\
+\Cref{thm:main} & \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/53ce0304eeac4284642afe94cfee25f4f76b209a/verification/WitnessSpectrum.lean\#L58}{Spectrum 58} & \texttt{infiniteWitnesses}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -578,8 +578,8 @@ The clean run audited the axiom lists of 2,310 declarations,
 including 357 additions. Only propositional extensionality,
 classical choice and quotient soundness are permitted. Lean and
 Nanoda accepted the export of 8,309 declarations. The source
-hashes and replay record are in \texttt{results/witnesses.json}
-in the accompanying repository handoff for
+hashes and the \href{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/blob/a4ce5f84933a22b8e4a4678e832a9f21458bdc2a/results/witnesses.json}{replay record}
+accompany the proofs for
 \href{\repo/issues/82}{issue~82} and
 \href{\repo/issues/79}{issue~79}.
 \Cref{ex:two,prop:bound,prop:extra} are ordinary arguments.
