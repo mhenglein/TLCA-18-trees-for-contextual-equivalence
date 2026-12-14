@@ -98,9 +98,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use C037 for any degree, including those incomparable with 0″
 
-- [A024: Must an attainable degree admit finite witness sets?](../research/approaches/A024.md) (active)
-  - Owner: Codex TLCA-18-witnesses
-  - Next: Check the construction in Lean and compare its hypotheses with the ordinary proof
+- [A024: Must an attainable degree admit finite witness sets?](../research/approaches/A024.md) (completed)
+  - Owner: Released
+  - Next: Use C038 for the separation and Q004 for finite versus unique witnesses
 
 ## Claims
 
@@ -250,7 +250,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C037: The complete Turing degree spectrum](../research/claims/C037.md) (established)
   - Owner: Released
-  - Next: Keep bounded or unique witnesses as separate questions
+  - Next: For the separate restriction on witness sets see C038 and Q004
+
+- [C038: An attainable degree requiring infinitely many infinite witness sets](../research/claims/C038.md) (established)
+  - Owner: Released
+  - Next: Test the implication from finite rows to unique witnesses in Q004
 
 ## Experiments
 
@@ -269,3 +273,7 @@ No records yet.
 - [Q003: Which Turing degrees can decidable X realize?](../research/questions/Q003.md) (resolved)
   - Owner: Released
   - Next: Use C037 for any degree, including those incomparable with 0″
+
+- [Q004: Do finite witness sets suffice for unique witnesses at the same degree?](../research/questions/Q004.md) (open)
+  - Owner: Unassigned
+  - Next: Test two witnesses per row first, allowing a change of representative

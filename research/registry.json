@@ -1657,7 +1657,7 @@
       "status": "established",
       "path": "research/claims/C037.md",
       "owner": "Released",
-      "next_step": "Keep bounded or unique witnesses as separate questions",
+      "next_step": "For the separate restriction on witness sets see C038 and Q004",
       "depends_on": [
         "A023",
         "C026",
@@ -1695,20 +1695,79 @@
     {
       "id": "A024",
       "title": "Must an attainable degree admit finite witness sets?",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A024.md",
-      "owner": "Codex TLCA-18-witnesses",
-      "next_step": "Check the construction in Lean and compare its hypotheses with the ordinary proof",
+      "owner": "Released",
+      "next_step": "Use C038 for the separation and Q004 for finite versus unique witnesses",
       "depends_on": [
         "C033",
         "C037"
       ],
       "evidence": [
-        "notes/2026-12-14-witnesses.md"
+        "notes/2026-12-14-witnesses.md",
+        "verification/WitnessSpectrum.lean",
+        "results/witnesses.json"
       ],
       "reviews": [
         "reviews/witnesses.md"
       ]
+    },
+    {
+      "id": "C038",
+      "title": "An attainable degree requiring infinitely many infinite witness sets",
+      "status": "established",
+      "path": "research/claims/C038.md",
+      "owner": "Released",
+      "next_step": "Test the implication from finite rows to unique witnesses in Q004",
+      "depends_on": [
+        "A024",
+        "C033",
+        "C037"
+      ],
+      "evidence": [
+        "notes/2026-12-14-witnesses.md",
+        "verification/WitnessTable.lean",
+        "verification/WitnessReports.lean",
+        "verification/WitnessPatterns.lean",
+        "verification/WitnessEngine.lean",
+        "verification/WitnessAction.lean",
+        "verification/WitnessState.lean",
+        "verification/WitnessLimit.lean",
+        "verification/WitnessAttempts.lean",
+        "verification/WitnessGrowth.lean",
+        "verification/WitnessTests.lean",
+        "verification/WitnessCost.lean",
+        "verification/WitnessCompute.lean",
+        "verification/WitnessRun.lean",
+        "verification/WitnessDegree.lean",
+        "verification/WitnessInfinite.lean",
+        "verification/WitnessChanges.lean",
+        "verification/WitnessLevels.lean",
+        "verification/WitnessSpectrum.lean",
+        "results/witnesses.json",
+        "paper/witnesses.tex",
+        "output/pdf/witnesses.pdf",
+        "results/papers.json"
+      ],
+      "reviews": [
+        "reviews/witnesses.md"
+      ]
+    },
+    {
+      "id": "Q004",
+      "title": "Do finite witness sets suffice for unique witnesses at the same degree?",
+      "status": "open",
+      "path": "research/questions/Q004.md",
+      "owner": "Unassigned",
+      "next_step": "Test two witnesses per row first, allowing a change of representative",
+      "depends_on": [
+        "C038"
+      ],
+      "evidence": [
+        "verification/WitnessSpectrum.lean",
+        "notes/2026-12-14-witnesses.md"
+      ],
+      "reviews": []
     }
   ]
 }

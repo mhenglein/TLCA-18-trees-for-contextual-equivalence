@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "engine": "Tectonic 0.17.0",
   "fonts": [
     "Latin Modern"
   ],
-  "python": "3.12.5",
+  "python": "3.12.4",
   "command": "python3.12 paper/build_tex.py --cached",
   "scope": "Journal edition. Historical clean_builds use the fonts and TeX resources of the listed revisions. Byte identity is tested with the same engine and TeX resources.",
   "clean_builds": [
@@ -141,13 +141,25 @@
       "internal_links": 581,
       "external_annotations": 702,
       "byte_comparison": "PASS"
+    },
+    {
+      "commit": "f2ebf71a0a76d30021d0051d8469f6903241a39c",
+      "papers": "all twenty articles",
+      "source": "output/TLCA-18-sources.zip",
+      "archive_sha256": "ad0eba2c7ea53a3e675e0367f4174bb4e5d50b3e0a9571b4adfed5e44f336b49",
+      "pages": 153,
+      "internal_links": 632,
+      "external_annotations": 714,
+      "byte_comparison": "PASS",
+      "cached_build": "PASS",
+      "local_only": true
     }
   ],
   "shared": {
     "paper/tlca18.sty": "533ac4adfc7de750b470be0e767679c6b0cff8817b55dae20946cce27127bc87",
     "paper/build_tex.py": "9693db2d2eddb82f69273fe33a96edc0a8dfd517e3ef903a0265aad063278ce9",
     "paper/package.py": "b2048bc589bfb06eaa73395c199797b98f53ca7f97fd5605f3f107483d656cdc",
-    "output/TLCA-18-sources.zip": "a3307f975aeaefa7be19daf3c44b016fe8f4e63e1b81af62ff6f965029f56bdf"
+    "output/TLCA-18-sources.zip": "ad0eba2c7ea53a3e675e0367f4174bb4e5d50b3e0a9571b4adfed5e44f336b49"
   },
   "papers": {
     "boundaries": {
@@ -319,6 +331,15 @@
       "sha256": {
         "paper/unification.tex": "1444c8ad7a4ebafeababbd6b304133dbb2cd837b5cb0b1e1a778fd3eff2f2910",
         "output/pdf/unification.pdf": "ce4170eff16403cae10532520e48a3eda8982d6832f4cc9eb3e8a27883cc7818"
+      }
+    },
+    "witnesses": {
+      "pages": 9,
+      "links": 12,
+      "distinct_urls": 12,
+      "sha256": {
+        "paper/witnesses.tex": "7c4605a42629026c9aa4c6124284f4d93fe7303ff15bfc9c17ad2dc187be5b9f",
+        "output/pdf/witnesses.pdf": "55af2df3bc3dcc3de051b7aa3e0a4426ca3953ec28d3b3f2aaf651f9829f7fd1"
       }
     }
   }

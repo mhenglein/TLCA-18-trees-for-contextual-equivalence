@@ -1,5 +1,15 @@
 # TLCA 18 verification
 
+## Numerical witnesses on 14 December 2026
+
+**Solved locally.** [C038](research/claims/C038.md) answers [#82](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/82) and [#79](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/79) negatively. One attainable degree incomparable with 0″, strictly between 0′ and 0‴, requires infinitely many infinite rows in every [C037](research/claims/C037.md) presentation at that degree. No difference over 0″ has that degree. The same primitive recursive X gives both adaptive reductions, with a primitive recursive map to disagreement on closed pairs. Every attainable degree comparable with 0″ admits unique witnesses.
+
+[Paper](output/pdf/witnesses.pdf) · [LaTeX](paper/witnesses.tex) · [Lean theorem](verification/WitnessSpectrum.lean#L58) · [Ordinary proof](notes/2026-12-14-witnesses.md) · [Review](reviews/witnesses.md) · [Replay](results/witnesses.json)
+
+Proof revision `53ce0304eeac4284642afe94cfee25f4f76b209a` passed all 2,310 exact axiom checks and both kernel replays of 8,309 declarations. The [standalone archive](output/TLCA-18-sources.zip) at `f2ebf71a0a76d30021d0051d8469f6903241a39c` reproduced all 20 PDFs. The separate modification allowing an arbitrary extra enumerable disjunct on output has an ordinary proof only. Public integration has not been performed. Codex TLCA-18-witnesses releases [A024](research/approaches/A024.md) and the associated files at handoff on `codex/tlca-18-20261214`, based on `e9faef1a8ef2cf42140e92d07c1deede8b4e1219`.
+
+**Open.** [Q004](research/questions/Q004.md) asks whether a degree admitting some presentation with finite rows admits unique witnesses. A first case allows at most two witnesses. [Q002](research/questions/Q002.md) concerns the earlier token construction.
+
 ## Full spectrum on 13 December 2026
 
 [Q003](research/questions/Q003.md) is resolved. [C037](research/claims/C037.md) proves the numerical characterization on all finite pairs, including open terms and capturing contexts. A degree occurs exactly when it contains a set F computing 0′ which is the projection of an F-computable difference of two sets enumerable in 0″. This includes degrees incomparable with 0″. The same spectrum occurs for primitive recursive, decidable and c.e. choices of X.
@@ -8,7 +18,7 @@
 
 The [proof revision](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/7cf14b06d327c78af4ca11337ed4e9e2a32b1f64) passed 1,953 exact axiom checks. Lean and Nanoda checked 7,768 declarations. Codex TLCA-18-hits releases [A014](research/approaches/A014.md), [A023](research/approaches/A023.md) and the combined publication on integration. The program and coloring workers released their paths. The unfinished filter draft is preserved in the colors worktree. The checked replacement is [HitSplit](verification/HitSplit.lean). Xuyang Peng gets credit for the five original finite tree theorems.
 
-**Open follow-ups.** The [unique witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/79) and [bounded witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/82) are independent refinements. [Q002](research/questions/Q002.md) concerns a different token construction. No proof or publication depends on these questions.
+**Follow-ups open at that date.** The [unique witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/79) and [bounded witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/82) are independent refinements. [Q002](research/questions/Q002.md) concerns a different token construction. No proof or publication depends on these questions.
 
 ## Previous integrations
 

@@ -2,7 +2,7 @@
 
 **Can a tree capture each of the five ways to compare pure lambda terms in every context?** Yes. Xuyang Peng proved the five finite cases of [TLCA 18](https://tlca.di.unito.it/opltlca/problem18.pdf). We checked his [paper](https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf) and [Lean proof](https://github.com/Galuisss/first-visit-trees-lean/tree/8f335ecae545302588613fbad64c0ca75cc20dc6) against the original open terms and capturing contexts.
 
-[Read the comparison paper](output/pdf/trees.pdf) · [LaTeX](paper/trees.tex) · [Lean](verification/Comparison.lean) · [Original scope and limits](research/claims/C001.md) · [Download all LaTeX sources](https://raw.githubusercontent.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/main/output/TLCA-18-sources.zip) · [Build the papers](paper/README.md#build)
+[Read the comparison paper](output/pdf/trees.pdf) · [LaTeX](paper/trees.tex) · [Lean](verification/Comparison.lean) · [Original scope and limits](research/claims/C001.md) · [Download all LaTeX sources](output/TLCA-18-sources.zip) · [Build the papers](paper/README.md#build)
 
 ## Which Turing degrees can decidable X realize?
 
@@ -18,12 +18,20 @@ A degree occurs exactly when it contains a set F with these three properties.
 
 This includes degrees incomparable with 0″. We can choose X primitive recursive. Allowing any computably enumerable X gives the same spectrum. The proof repeats witnesses so that every infinite enumerable test of positions sees every witness. This avoids having to decide whether a test is finite.
 
+### Can every attainable degree use one witness per positive input?
+
+**No.** For one attainable degree, every presentation above has infinitely many inputs i with infinitely many witnesses j. This remains true if we replace F by any set of the same degree. The degree is incomparable with 0″ and lies strictly between 0′ and 0‴. It occurs for a primitive recursive X. The restriction concerns the numbers j in the presentation.
+
+F can always find **one** witness on a positive input. Keeping only that witness can destroy the difference condition in step 2. For degrees comparable with 0″, every attainable degree does admit unique witnesses. It remains [open](research/questions/Q004.md) whether having some presentation with finite witness sets suffices for uniqueness.
+
+[Read the proof](output/pdf/witnesses.pdf) · [LaTeX](paper/witnesses.tex) · [Lean theorem](verification/WitnessSpectrum.lean#L58) · [Proof guide](research/claims/C038.md) · [Review](reviews/witnesses.md) · [Replay](results/witnesses.json)
+
 ### Consequences and earlier results
 
 - At or below 0″, exactly the degrees from 0′ to 0″ occur. Above 0″, exactly the [relative 2-REA degrees](research/claims/C034.md) occur. The maximum is the fourth jump.
 - Strictly between 0″ and 0‴ there are [two incomparable examples](output/pdf/turing.pdf) and [a degree that cannot occur](output/pdf/projection.pdf).
 - With [many-one reductions](output/pdf/degrees.pdf), one fixed primitive recursive X puts equality strictly between Π₂-complete and Π₃-complete problems on all finite pairs. This example has Turing degree 0″. See the [review package](docs/academic-review.md).
-- Older articles describe the remaining questions at their dates. [C036](research/claims/C036.md) proves necessity and [C037](research/claims/C037.md) proves sufficiency. The separate [finite witness question](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/82) stays open.
+- Older articles describe the remaining questions at their dates. [C036](research/claims/C036.md) proves necessity and [C037](research/claims/C037.md) proves sufficiency.
 
 ## Check the result
 
@@ -39,6 +47,7 @@ This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom set
 
 | Read the PDF | Edit | Claims | Evidence |
 | --- | --- | --- | --- |
+| [A degree of contextual equality that requires infinite witness sets](output/pdf/witnesses.pdf) | [LaTeX](paper/witnesses.tex) | [C038](research/claims/C038.md) | [Lean](verification/WitnessSpectrum.lean#L58) · [Review](reviews/witnesses.md) · [Replay](results/witnesses.json) |
 | [The Turing degrees of contextual equality for relative strong activity](output/pdf/hits.pdf) | [LaTeX](paper/hits.tex) | [C037](research/claims/C037.md) | [Lean](verification/TLCA18.lean#L461) · [Review](reviews/hits.md) · [Replay](results/hits.json) |
 | [Projecting contextual disagreement from pairs with a divergent term](output/pdf/mixed.pdf) | [LaTeX](paper/mixed.tex) | [C036](research/claims/C036.md) | [Lean](verification/TLCA18.lean#L425) · [Review](reviews/mixed.md) · [Replay](results/mixed.json) |
 | [The degrees of relative strong activity below the second jump](output/pdf/tags.pdf) | [LaTeX](paper/tags.tex) | [C035](research/claims/C035.md) | [Lean](verification/TLCA18.lean#L356) · [Review](reviews/tags.md) · [Replay](results/tags.json) |

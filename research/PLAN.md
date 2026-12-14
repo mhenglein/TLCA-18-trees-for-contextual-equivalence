@@ -93,3 +93,7 @@ For [Q003](questions/Q003.md), first test [issue 85](https://github.com/mhenglei
 ## Complete classification
 
 [C037](claims/C037.md) completes [A023](approaches/A023.md) and [A014](approaches/A014.md). The full numerical condition is necessary and sufficient. The [two adaptive reductions](../verification/TLCA18.lean#L446) use the same primitive recursive parameter. [Q003](questions/Q003.md) is answered. Keep the possible strengthening to bounded or unique witnesses separate. It is unnecessary for this proof. Maintain editable LaTeX, matching archived sources and PDFs with every paper update under the [publication standard](../AGENTS.md#publication-standard-for-every-manuscript-and-revision).
+
+## Numerical witnesses on 14 December 2026
+
+[A024](approaches/A024.md) and [C038](claims/C038.md) show that requiring even finite rows would omit an attainable degree incomparable with 0″. The unrestricted classification stands. [Q004](questions/Q004.md) asks whether the existence of a finite-row presentation implies the existence of a unique-witness presentation at exactly the same degree. First test two witnesses per row, allowing new representatives.
