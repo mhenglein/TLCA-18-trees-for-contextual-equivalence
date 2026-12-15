@@ -2,11 +2,11 @@
 
 ## Two witnesses on 15 December 2026
 
-**Resolved on the proof branch.** [C039](research/claims/C039.md) answers [#92](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/92) and [Q004](research/questions/Q004.md) negatively. One attainable degree incomparable with 0″ admits a numerical presentation with at most two hits per row. No change of representative and graph gives at most one. A primitive recursive X realizes it on all finite pairs.
+**Resolved.** [C039](research/claims/C039.md) answers [#92](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/92) and [Q004](research/questions/Q004.md) negatively. One attainable degree incomparable with 0″ admits a numerical presentation with at most two hits per row. No change of representative and graph gives at most one. A primitive recursive X realizes it on all finite pairs.
 
 [Argument](notes/2026-12-15-two-witnesses.md) · [Lean](verification/TwoSpectrum.lean#L111) · [Internal review](reviews/two-witnesses.md) · [Evidence](results/two-witnesses.json) · [Hosted replay](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/actions/runs/49440236977)
 
-Proof revision `d59dc8dc4399b9ada5b8d3da7e9a5ac2fdf68c83` passed 2,452 exact axiom audits and both kernel replays of 8,625 declarations. Codex TLCA-18-two-1215 releases [A025](research/approaches/A025.md) and its scoped paths at handoff on `codex/tlca-18-two-1215`. Main integration is pending.
+Proof revision `d59dc8dc4399b9ada5b8d3da7e9a5ac2fdf68c83` passed 2,452 exact axiom audits and both kernel replays of 8,625 declarations. Codex TLCA-18-two-1215 releases [A025](research/approaches/A025.md) and its scoped paths at handoff on `codex/tlca-18-two-1215`. The integrated proof sources match the [hosted replay](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/actions/runs/49440236977).
 
 ## Numerical witnesses on 14 December 2026
 
