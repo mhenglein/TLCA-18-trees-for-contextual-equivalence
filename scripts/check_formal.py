@@ -91,7 +91,9 @@ def verify(root):
                "WitnessAction", "WitnessState", "WitnessLimit", "WitnessAttempts",
                "WitnessGrowth", "WitnessTests", "WitnessCost", "WitnessCompute",
                "WitnessRun", "WitnessDegree", "WitnessInfinite", "WitnessChanges",
-               "WitnessLevels", "WitnessSpectrum")
+               "WitnessLevels", "WitnessSpectrum",
+               "TwoBoxes", "TwoReports", "TwoChoice", "TwoTests", "TwoCost",
+               "TwoState", "TwoLimit", "TwoAttempts", "TwoRun", "TwoSpectrum")
     for module in modules:
         source = module + ".lean"
         shutil.copyfile(HERE / source, root / source)
