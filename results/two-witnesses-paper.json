@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "article": "paper/two-witnesses.tex",
+  "claim": "C039",
+  "build": {
+    "command": "python3.12 paper/build_tex.py --cached",
+    "engine": "Tectonic 0.17.0",
+    "python": "3.12.5",
+    "source_date_epoch": "1797120000",
+    "result": "PASS",
+    "pages": 5,
+    "pdf_title": "Two witnesses do not always reduce to one at the same degree"
+  },
+  "source_sha256": {
+    "paper/two-witnesses.tex": "8e6eac1e552171b19e19e72192bf5b5f8336334154a8073abe256ef5cb81b57f",
+    "paper/build_tex.py": "9693db2d2eddb82f69273fe33a96edc0a8dfd517e3ef903a0265aad063278ce9",
+    "paper/package.py": "b2048bc589bfb06eaa73395c199797b98f53ca7f97fd5605f3f107483d656cdc"
+  },
+  "artifact_sha256": {
+    "output/pdf/two-witnesses.pdf": "3a9e9b41f3d77e57bf4c7538f53501e32abdfb09fc3f8b72cc838aa22d80db4f",
+    "output/TLCA-18-sources.zip": "62abdb67e460fda5c30bc5dc24df1e41b1b8d09e43d4adf61c0c5cfad2bcc499"
+  },
+  "package": {
+    "command": "python3.12 paper/package.py",
+    "result": "PASS",
+    "entries": 24,
+    "contains": [
+      "paper/two-witnesses.tex",
+      "paper/build_tex.py",
+      "paper/tlca18.sty"
+    ],
+    "byte_identical_pdf_rebuilds": 21
+  },
+  "regression": {
+    "older_articles_checked": 20,
+    "older_page_counts_unchanged": true,
+    "older_visible_text_unchanged": true,
+    "older_pdf_titles_set": true,
+    "result": "PASS",
+    "older_pages_pixel_identical": true,
+    "formal_sources_match_recorded_hashes": true,
+    "repository_reference_targets_checked": 577
+  },
+  "visual_check": {
+    "renderer": "PyMuPDF",
+    "article_pages_rendered": 5,
+    "result": "PASS",
+    "notes": "Rendered pages inspected for clipping, overlap, broken tables and unreadable glyphs."
+  },
+  "formal_evidence": "results/two-witnesses.json",
+  "status": "PASS",
+  "source_revision": "83ebaa59ee389888f6fc6f6b8e7b69f40d72aa8c",
+  "proof_revision": "d59dc8dc4399b9ada5b8d3da7e9a5ac2fdf68c83",
+  "internal_review": {
+    "scope": "Paper-first reading, then comparison with the Lean declarations and recorded C039 replay. No external peer review.",
+    "changes": [
+      "Corrected the attribution of C037 and cited the original tree characterizations.",
+      "Named the exact Lean declarations lasting and finite_injury.",
+      "Explained how equivalent representatives preserve the witness bound."
+    ]
+  }
+}

@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca18}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\leT}{\leq_{\mathrm T}}
+\newcommand{\eqT}{\equiv_{\mathrm T}}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence}
+\newcommand{\lean}[3]{\href{\repo/blob/83ebaa59ee389888f6fc6f6b8e7b69f40d72aa8c/verification/#1.lean\#L#2}{#3}}
+\newcommand{\oldpaper}[2]{\href{\repo/blob/83ebaa59ee389888f6fc6f6b8e7b69f40d72aa8c/paper/#1.tex}{#2}}
+\newcommand{\Two}{\operatorname{Two}}
+\newcommand{\Unique}{\operatorname{Unique}}
+\newcommand{\cenum}{\mathrm{c.e.}}
+
+\title{Two witnesses do not always reduce to one at the same degree}
+\hypersetup{pdftitle={Two witnesses do not always reduce to one at the same degree}}
+\author{}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the fourth contextual-equivalence observation of TLCA problem~18,
+the attainable Turing degrees are characterized by projections of
+differences of two sets enumerable in the second jump.  We ask whether
+an attainable degree with finite rows always has an equivalent
+presentation with one witness per positive input.  The answer is no.
+There is a degree incomparable with \(0''\) that has a presentation with
+at most two witnesses in every row, while no presentation of any
+representative of that degree has at most one witness per row.  The
+construction is a finite-injury table argument: three short settings of
+one reserved row prevent reports from disappearing, returning, or
+coinciding.  The proof is formalized in Lean, and its kernel replay is
+independent of this exposition.  This result is distinct from C038,
+which exhibited a degree for which every presentation has infinitely
+many infinite rows.
+\end{abstract}
+
+\section{Question and theorem}
+\label{sec:question}
+
+Write \(H=0'\) for the halting problem and \(B=H'=0''\).  A table is a
+set of pairs of natural numbers.  Its \(i\)-th row is
+
+\[
+ T_i=\{j:(i,j)\in T\},
+ \qquad \dom T=\{i:T_i\ne\varnothing\}.
+\]
+
+A set is a \emph{difference over \(B\)} when it has the form
+\(A\setminus D\), with both \(A\) and \(D\) computably enumerable in
+\(B\).  For a difference \(V\), put
+
+\[
+ \Two(V)\quad\Longleftrightarrow\quad
+ \forall i\;|V_i|\le 2,
+ \qquad
+ \Unique(V)\quad\Longleftrightarrow\quad
+ \forall i\;|V_i|\le 1.
+\]
+
+We use the spectrum theorem for problem~18~\cite{hits}.  Let \(S\) be a set.
+A pair \(G,V\) presents the degree of \(S\) if \(V\) is a difference
+over \(B\) and
+
+\[
+ G\eqT S,\qquad H\leT G,\qquad V\leT G,
+ \qquad G=\dom V.
+ \tag{1}\label{eq:presentation}
+\]
+
+Each member of \(V_i\) is a witness for \(i\).
+In Lean, \lean{WitnessSpectrum}{11}{\texttt{RestrictedProjection}}
+also specifies the allowed row sizes.
+
+\begin{theorem}[Two witnesses are sometimes necessary]
+\label{thm:main}
+There is a set \(F\) incomparable with \(B\) for which, taking \(S=F\),
+
+\begin{enumerate}
+\item there are \(G,V\) satisfying \eqref{eq:presentation} and
+      \(\Two(V)\); and
+\item there are no \(G,V\) satisfying \eqref{eq:presentation} and
+      \(\Unique(V)\), even after replacing \(F\) by any equivalent
+      representative.
+\end{enumerate}
+\end{theorem}
+
+Thus finite rows do not collapse to unique witnesses.  The theorem is
+an existence result, not a classification of presentations with three
+or more witnesses.  The construction also gives a primitive-recursive
+parameter whose contextual-equivalence degree is the degree of \(F\),
+by the spectrum theorem for problem~18.
+
+\subsection{Relation with C038}
+\label{sec:c038}
+
+C038, in the companion article
+\oldpaper{witnesses}{\emph{A degree of contextual equality that requires
+infinite witness sets}}~\cite{witnesses}, proved that one attainable degree has no
+presentation in which all sufficiently late rows are finite.  In
+particular, that example cannot answer the finite-row question above.
+The present construction changes the target: it builds a different
+degree with a width-two presentation and proves that width one is
+impossible.  It does not claim that two witnesses suffice for every
+attainable degree, nor that the C038 degree has a width-two
+presentation.
+
+\section{The degree supplied by a table}
+\label{sec:degree}
+
+We construct a table \(T\) with at most two points in every final row.
+Let \(P=\dom T\), and define the tagged join
+
+\[
+ F=H\oplus(P\oplus T).
+ \tag{2}\label{eq:F}
+\]
+
+The tags are fixed computable tags, so the three summands can be
+recovered uniformly from \(F\).  Put a single witness \(0\) on every
+positive input in the \(H\)-summand and use the corresponding row of
+\(T\) on the \(P\)-summand.  The resulting graph is a difference over
+\(B\): the two enumerations for \(T\) give the entry and deletion sets,
+and \(H\leT B\) supplies the harmless \(H\)-summand.  Its domain is
+exactly \(F\), and it is decided by \(F\).  Hence this graph already
+gives the positive, width-two half of the theorem.
+
+The hard part is to make the same \(T\) defeat every proposed
+unique-witness presentation of every equivalent representative.  The
+construction treats such a presentation as an opponent.  The
+opponent supplies two \(B\)-enumerations \(A,D\) and the difference
+
+\[
+ V=A\setminus D,
+ \qquad G=\dom V.
+ \tag{3}\label{eq:opponent}
+\]
+
+It also supplies four proposed semidecisions:
+
+\begin{center}
+\begin{tabular}{lll}
+oracle & input & accepted assertion\\ \hline
+ \(F\) & \(z=(i,j)\) & \(z\in V\)\\
+ \(F\) & \(z=(i,j)\) & \(z\notin V\)\\
+ \(F\) & \(i\) & \(i\notin G\)\\
+ \(G\) & \(r\) & \(r\notin P\).
+\end{tabular}
+\end{center}
+
+Every genuine presentation supplies correct programs of these four
+types.  Conversely, the construction only needs finite accepting
+transcripts; it never tries to decide whether an opponent's programs
+are total or correct.  The first program gives a \emph{positive
+report}; the second or third gives a \emph{negative report}.
+
+\section{Finite reflection}
+\label{sec:reflection}
+
+At any stage the construction has a finite table and a cutoff \(m\)
+above all row and column numbers used so far.  An ordinary extension
+keeps every row below \(m\) exactly as it is and adds finitely many
+points above the cutoff.  A fresh reserved row \(r\ge m\) is initially
+empty.  During one attempt, only that row may be switched between the
+explicit settings described below.  Every queried row, including an
+empty one, is frozen before the attempt continues.
+
+The following observation is the reason finite searches suffice.
+
+\begin{lemma}[Finite reflection]
+\label{lem:reflection}
+Fix a cutoff and finitely many finite accepting transcripts, each using
+one of finitely many settings of the reserved row \(r\).  If the
+transcripts occur on a width-two infinite background respecting the
+cutoff, then they occur on one finite ordinary extension of that
+background, with the same setting of \(r\) for each transcript.
+\end{lemma}
+
+\begin{proof}
+Keep every old point and every point in a queried positive cell.  For
+each queried nonempty row keep its complete finite row, and omit every
+other row not named by a transcript.  A full retained row preserves
+both its positive cell answers and its nonemptiness answer.  The
+reserved row is supplied separately in each of the finitely many
+settings.  Thus all finite computations have exactly the same inputs.
+Increasing the cutoff past the retained rows, points, and uses gives
+the required ordinary extension.
+\end{proof}
+
+All finite searches in the construction are enumerable in \(H\),
+because a finite table answers its \(P\)- and cell-queries, and a
+bounded oracle computation is decidable relative to \(H\).  The oracle
+\(B=H'\) decides whether a search succeeds and selects the least
+successful code.  Therefore a failed search is not merely a failure
+of the current approximation: by the lemma it excludes the same
+finite reports on every allowed infinite continuation.
+
+\section{The three-setting test}
+\label{sec:test}
+
+An attempt reserves a row \(r\).  Its first search asks for a binary
+word \(w\) accepted by the fourth program when \(r\) is empty.  A one
+in position \(i\) is accompanied by a positive report for a cell in
+row \(i\); a zero is accompanied by a report that row \(i\) is empty.
+If this search fails, \(r\) stays empty.  At the limit the accepted
+word would be a finite prefix of \(G\), and the corresponding reports
+would contradict the failed search by finite reflection.
+
+If it succeeds, the attempt searches for a single output cell \(z\)
+whose reports are positive, negative, and positive at three successive
+settings of \(r\).  It considers the following lines:
+
+\begin{center}
+\begin{tabular}{llll}
+purpose & first & middle & last\\ \hline
+protect an old one & \(\varnothing\) & \(\{a\}\) & \(\varnothing\)\\
+distinguish witnesses & \(\{a\}\) & \(\varnothing\) & \(\{b\}\)\\
+preserve a hit in a pair & \(\{a\}\) & \(\{a,b\}\) & \(\{a\}\).
+\end{tabular}
+\end{center}
+
+Here \(a\ne b\).  In every line, a point common to the first and last
+settings is also in the middle setting.  No individual input cell can
+therefore leave and return across the three visits.  If the search
+succeeds, the construction installs the background and waits for the
+three required enumeration events.  A wait that never finishes leaves
+a false report at the limit; if it finishes, the final positive report
+leaves a cell permanently in the deletion set.  Each outcome violates
+correctness.  This is the same finite-injury mechanism as the
+formal no-return theorem \lean{TwoState}{136}{\texttt{lasting}}.
+
+Suppose instead that every three-setting search fails.  Finite
+reflection then gives three useful exclusion rules on every final
+background:
+
+\begin{enumerate}
+\item an empty-setting positive cannot coexist with a negative report
+      on a singleton setting;
+\item in a row that was zero in \(w\), the same cell cannot have
+      positives on two distinct singleton settings;
+\item a singleton positive excludes a negative on any pair containing
+      that singleton.
+\end{enumerate}
+
+These are exclusions of reports, not claims that one particular
+positive computation remains available after the setting changes.
+That distinction is important in the final pigeonhole argument.
+
+\section{Forcing two surviving witnesses}
+\label{sec:two}
+
+Let \(q\) be the number of zeros in \(w\).  For each
+\(a=0,\ldots,q\), search over the current background for a positive
+report on a cell \(z_a=(i_a,k_a)\) in a zero row of \(w\), with the
+reserved row set to the singleton \(\{a\}\).  Each search begins after
+the previous successful search has frozen all of its uses.  Thus the
+searches never need to combine incompatible background certificates.
+
+If one search fails, install just its singleton and finish the
+attempt.  The empty-row reports make every one in \(w\) genuinely
+positive, while the first exclusion rule prevents the false singleton
+from receiving a negative report.  A new one in a zero row would have
+provided a positive report and, by reflection, would have made the
+failed search succeed.  Hence \(w\) is a true finite prefix of \(G\),
+but the fourth program accepts its row while that row is now nonempty,
+a contradiction.
+
+Otherwise there are \(q+1\) successful singleton searches.  Two of
+their row indices agree, say \(i_a=i_b\), since the reports came from
+the \(q\) zero rows.  Install exactly \(\{a,b\}\) on the reserved row.
+The second exclusion rule forces \(k_a\ne k_b\).  The third exclusion
+rule prevents either cell from receiving a negative report on the
+final pair.  Correctness therefore puts both cells in \(V_{i_a}\),
+contradicting unique witnesses.  This proves that every surviving
+attempt defeats a purported unique presentation.
+
+For example, if \(w=101\), there is one zero row.  Successful tests
+for \(\{0\}\) and \(\{1\}\) must find two different columns in that
+row.  The empty/singleton line rules out equal columns, and the
+singleton/pair line keeps both cells positive on the final pair.
+
+\section{Priority schedule and the limit}
+\label{sec:schedule}
+
+Index an opponent by a computable six-tuple of programs and assign it
+a priority.  At round \(s\), visit all priorities through \(s\), from
+high to low.  A new higher-priority action resets every lower attempt,
+but never removes its table entries or lowers its cutoff.  A fresh
+attempt always uses a fresh reserved row.  The finite searches,
+including the word search and at most two waits, give each priority
+only finitely many actions after the higher priorities have settled.
+Induction on the priority therefore gives a final outcome for every
+opponent.
+
+Ordinary rows are filled once.  A reserved row remains empty, receives
+a singleton or pair, or follows one of the three finite setting lines.
+It therefore stabilizes with at most two points.  Each cell has at
+most one interval of presence.  Enumerate all entries and all
+deletions separately relative to \(B\); their difference is the final
+table \(T\).  The construction is \(B\)-effective, but it does not
+decide nonentry at the limit.  The two enumerations are exactly what
+is needed for a difference over \(B\).
+
+The standard finite-injury bookkeeping is formalized in
+\lean{TwoLimit}{87}{\texttt{finite\_injury}}, and the construction's
+two-enumeration cost is \lean{TwoRun}{107}{\texttt{tableCost}}.  The
+formal development records the same point in a slightly more
+modular way: the selector searches for a successful report together
+with its stage, and the priority visit is driven by a strictly
+increasing register phase.
+
+\section{Returning to contextual equivalence}
+\label{sec:application}
+
+The spectrum theorem for problem~18 says that a presentation of the
+form \eqref{eq:presentation} yields a primitive-recursive set of
+allowed arguments whose contextual-equivalence degree is the degree
+of \(G\).  It applies to finite pure terms, including open terms and
+capturing contexts.  The map from \(F\) to disagreement on closed
+pairs is primitive recursive, so the numerical theorem above gives
+an attainable TLCA~18 degree.
+
+The formal construction proves the following refinements needed in
+that application.  The loop system allows all three-setting triples
+whose endpoints intersect in the middle setting, so it contains the
+three rows displayed in Section~\ref{sec:test}; it does not assume
+that the union of the settings has size two.  The final row bound is
+proved separately at the limit.  The finite-choice lemma uses a word
+of length \(n\) and \(n+1\) candidate zero positions, so the bound is
+exactly the pigeonhole argument above rather than an informal
+minimization of an eventual output.
+
+If \(S\eqT F\), a presentation of \(S\) with domain \(G\) gives one
+of \(F\) by composing the two reductions in each direction.  This
+changes neither \(G\) nor \(V\), so uniqueness would persist.
+The four programs of such a presentation would be one of the opponents
+in the priority schedule.  The surviving attempt would contradict
+either program correctness or uniqueness.  Hence no equivalent representative
+admits \(\Unique(V)\).  If \(F\) were comparable with \(B\), the
+comparable-cone theorem would supply a unique presentation, so \(F\)
+is incomparable with \(B\).
+
+\begin{remark}[What the theorem does not say]
+The result separates widths one and two for one attainable degree.  It
+does not classify the minimum width of every attainable degree, prove
+that width two is universally sufficient, or alter the C038 theorem.
+The \href{https://github.com/Galuisss/papers/blob/cc18822984a92e9164c1be892ca2448a6a492eda/first-visit-trees-for-contextual-equivalence-in-the-lambda-calculus.pdf}{five tree characterizations} for the original
+\href{https://tlca.di.unito.it/opltlca/problem18.pdf}{finite-term question}
+are due to Xuyang Peng.
+\end{remark}
+
+\section{Formal verification and reproducibility}
+\label{sec:formal}
+
+Lean checks \lean{TwoSpectrum}{111}{\texttt{TLCA18.Two.twoNotOne}}~\cite{formal}
+with just the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The \href{\repo/blob/83ebaa59ee389888f6fc6f6b8e7b69f40d72aa8c/results/two-witnesses.json}{recorded check}
+at revision \texttt{d59dc8dc} audited 2,452 declarations and checked
+8,625 in total.  Both Lean 4.36.0 and Nanoda passed.  To replay, run
+\begin{verbatim}
+LEAN_NUM_THREADS=1 python3 scripts/check_formal.py
+\end{verbatim}
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematics, formalization, writing
+and internal review. There has been no external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{hits}
+\emph{The Turing degrees of contextual equality for relative strong
+activity}, C037, TLCA~18 research repository, 2026.
+\newblock \href{\repo/blob/83ebaa59ee389888f6fc6f6b8e7b69f40d72aa8c/output/pdf/hits.pdf}{PDF}.
+
+\bibitem{witnesses}
+\emph{A degree of contextual equality that requires infinite witness
+sets}, C038, TLCA~18 research repository, 2026.
+\newblock \href{\repo/blob/83ebaa59ee389888f6fc6f6b8e7b69f40d72aa8c/output/pdf/witnesses.pdf}{PDF}.
+
+\bibitem{formal}
+TLCA~18 research repository,
+\emph{TwoSpectrum.lean}, revision \texttt{83ebaa59}, 2026.
+\newblock \href{\repo/blob/83ebaa59ee389888f6fc6f6b8e7b69f40d72aa8c/verification/TwoSpectrum.lean}{Lean source}.
+\end{thebibliography}
+
+\end{document}

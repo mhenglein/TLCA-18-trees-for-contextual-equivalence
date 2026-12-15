@@ -30,7 +30,7 @@ F can always find **one** witness on a positive input. Keeping only that witness
 
 **Yes.** A [different degree](research/claims/C039.md) incomparable with 0″ has a presentation with at most two witnesses per input. No presentation of any representative of that degree has at most one witness per input. This settles [the finite-to-unique question](research/questions/Q004.md). The distinction between larger finite bounds remains open.
 
-[Written proof](notes/2026-12-15-two-witnesses.md) · [Lean theorem](verification/TwoSpectrum.lean#L111) · [Review](reviews/two-witnesses.md) · [Replay](results/two-witnesses.json)
+[Read the proof](output/pdf/two-witnesses.pdf) · [LaTeX](paper/two-witnesses.tex) · [Lean theorem](verification/TwoSpectrum.lean#L111) · [Claim](research/claims/C039.md) · [Review](reviews/two-witnesses.md) · [Replay](results/two-witnesses.json)
 
 ### Consequences and earlier results
 
@@ -53,6 +53,7 @@ This fetches Peng’s pinned sources, builds the proofs, checks [exact axiom set
 
 | Read the PDF | Edit | Claims | Evidence |
 | --- | --- | --- | --- |
+| [Two witnesses do not always reduce to one at the same degree](output/pdf/two-witnesses.pdf) | [LaTeX](paper/two-witnesses.tex) | [C039](research/claims/C039.md) | [Lean](verification/TwoSpectrum.lean#L111) · [Review](reviews/two-witnesses.md) · [Replay](results/two-witnesses.json) · [PDF receipt](results/two-witnesses-paper.json) |
 | [A degree of contextual equality that requires infinite witness sets](output/pdf/witnesses.pdf) | [LaTeX](paper/witnesses.tex) | [C038](research/claims/C038.md) | [Lean](verification/WitnessSpectrum.lean#L58) · [Review](reviews/witnesses.md) · [Replay](results/witnesses.json) |
 | [The Turing degrees of contextual equality for relative strong activity](output/pdf/hits.pdf) | [LaTeX](paper/hits.tex) | [C037](research/claims/C037.md) | [Lean](verification/TLCA18.lean#L461) · [Review](reviews/hits.md) · [Replay](results/hits.json) |
 | [Projecting contextual disagreement from pairs with a divergent term](output/pdf/mixed.pdf) | [LaTeX](paper/mixed.tex) | [C036](research/claims/C036.md) | [Lean](verification/TLCA18.lean#L425) · [Review](reviews/mixed.md) · [Replay](results/mixed.json) |
