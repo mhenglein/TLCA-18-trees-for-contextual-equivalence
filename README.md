@@ -22,9 +22,15 @@ This includes degrees incomparable with 0″. We can choose X primitive recursiv
 
 **No.** For one attainable degree, every presentation above has infinitely many inputs i with infinitely many witnesses j. This remains true if we replace F by any set of the same degree. The degree is incomparable with 0″ and lies strictly between 0′ and 0‴. It occurs for a primitive recursive X. The restriction concerns the numbers j in the presentation.
 
-F can always find **one** witness on a positive input. Keeping only that witness can destroy the difference condition in step 2. For degrees comparable with 0″, every attainable degree does admit unique witnesses. It remains [open](research/questions/Q004.md) whether having some presentation with finite witness sets suffices for uniqueness.
+F can always find **one** witness on a positive input. Keeping only that witness can destroy the difference condition in step 2. For degrees comparable with 0″, every attainable degree does admit unique witnesses.
 
 [Read the proof](output/pdf/witnesses.pdf) · [LaTeX](paper/witnesses.tex) · [Lean theorem](verification/WitnessSpectrum.lean#L58) · [Proof guide](research/claims/C038.md) · [Review](reviews/witnesses.md) · [Replay](results/witnesses.json)
+
+### Do two witnesses per input suffice to separate the cases?
+
+**Yes.** A [different degree](research/claims/C039.md) incomparable with 0″ has a presentation with at most two witnesses per input. No presentation of any representative of that degree has at most one witness per input. This settles [the finite-to-unique question](research/questions/Q004.md). The distinction between larger finite bounds remains open.
+
+[Written proof](notes/2026-12-15-two-witnesses.md) · [Lean theorem](verification/TwoSpectrum.lean#L111) · [Review](reviews/two-witnesses.md) · [Replay](results/two-witnesses.json)
 
 ### Consequences and earlier results
 
