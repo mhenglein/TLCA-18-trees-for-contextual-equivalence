@@ -2,7 +2,7 @@
 
 15 December 2026 · [A025](../research/approaches/A025.md) · [Issue 92](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/92) · [Q004](../research/questions/Q004.md)
 
-**Proposed ordinary proof.** This is a paper argument pending independent review. The Lean links identify existing definitions and results at [the base revision](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/tree/c8b37be39c344cef39d13240d79514ee873c4c70). They do not verify the new construction.
+[Lean theorem](../verification/TwoSpectrum.lean#L111) · [Proof revision](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/commit/d59dc8dc4399b9ada5b8d3da7e9a5ac2fdf68c83) · [Internal review](../reviews/two-witnesses.md) · [Verification evidence](../results/two-witnesses.json)
 
 ## Claim
 
@@ -58,9 +58,15 @@ An attempt reserves r = m and raises the cutoff past r. No background includes r
 
 On finite C,S this needs only H. A search asks for some finite ordinary extension of the current background and finitely many accepting transcripts with stated, decidable constraints. All settings in one search use the **same** extension. The fourth program, when used, gets a guessed finite binary prefix, with acceptance witnessed using just that prefix. This matches [finite-prefix acceptance](../verification/OracleBase.lean#L13). The search is c.e. in H, uniformly in the finite data already chosen. B decides if it succeeds. On success run the search with H to obtain a certificate. Use a fixed effective order of enumeration throughout. No search asks for eventual membership in A or D.
 
-On installing a certificate, protect every queried row other than r by raising the cutoff. For a prefix computation count every bit of the input prefix as queried. Thus even a negative answer about an empty row remains true under ordinary extensions. The protection of answers about r is conditional on using the same setting again. We will justify below why other exceptional edits cannot spoil a surviving attempt.
+More explicitly, enumerate codes of finite row lists, the chosen settings and any proposed word, cells, computation lengths and prefix lengths. Check the finite row constraints by list comparison. For each prefix position of a simulated join, decode its tag. For an H query use H. For a domain query search the finite list for that row. For a cell query test list membership. On r use the supplied setting for both kinds of table query. Run the indicated bounded computations, giving program 4 just the proposed binary word. These tests are decidable relative to H. This gives one existential H-test for the rejection word, one for a return pattern and one for each requested singleton. The choice of the next search can depend on the previous B-answer. It introduces no quantification over B-computations inside an H-test.
 
-**Finite reflection.** If an infinite background of width at most two agrees on the frozen rows and supplies a finite list of transcripts, keep those frozen rows and copy in full every other row used by any transcript. Omit everything else. This finite table still has width at most two, gives the same cell and nonemptiness answers, and works for all the specified settings of r. Hence a failed search excludes these reports also on every such infinite background. This is an existence argument. The construction never has to compute the limit.
+On installing a certificate, protect every queried row other than r by raising the cutoff. For a prefix computation count every bit of the input prefix as queried. Thus even a negative answer about an empty row remains true under ordinary extensions. For r, we replay the transcript **only at the same setting**. For example, a seed that inspected P(r) = 0 is replayed with r empty. It is never transferred directly to a nonempty setting. Program 4 sees only its word from G, so it can be used on the final G once we prove that word is a true prefix. We will justify below why other exceptional edits cannot spoil a surviving attempt.
+
+**Finite reflection lemma.** Fix a cutoff and the frozen rows other than r. Suppose a width-two background C, possibly infinite, agrees with them. Let finitely many accepted transcripts be given, each with its own width-two setting S of r and oracle obtained from C[S]. There is one finite ordinary extension on the other rows that reproduces all these transcripts at their respective settings.
+
+**Proof.** Take every row below the cutoff except r. Add every row other than r named in a cell or domain query in any of the prefixes. Keep each of these finitely many rows in full from C and omit the other rows. The resulting background is finite because each retained row has at most two points. An answer about any retained cell agrees, and retaining a full row preserves both positive and negative domain answers, even if the witness column was never queried. No omitted row other than r was queried. On r use exactly the setting of that transcript. The H and guessed-word inputs are unchanged. Thus each finite computation has identical inputs. Increase the cutoff to cover the copied rows, points and uses. This proves the lemma.
+
+Consequently a failed finite search rules out the same reports on every such infinite background. This is an existence argument. The construction never has to compute the limit.
 
 ## One attempt
 
@@ -90,7 +96,7 @@ On success install the background, protect all three transcripts and set r to th
 * A permanent second wait leaves a negative report with z in A and outside D.
 * Completion leaves a positive report with z permanently in D.
 
-In each case the surviving report is on the actual oracle and contradicts correctness. This includes D enumerating z before A.
+Each wait uses a bounded poll on a visit. It cannot delay another priority. In each case the surviving report is on the actual oracle and contradicts correctness. This includes D enumerating z before A.
 
 Suppose the search fails. On **any one** further background, including the final background by reflection, the following inferences now hold.
 
@@ -120,25 +126,45 @@ Every start or advance resets all larger indices. Discard their records, **never
 
 By induction on e there are finitely many actions of priority e. After each reset there is at most one start and two advances, and only finitely many higher actions can reset e. Every priority therefore has a last, surviving attempt, possibly waiting forever. An old test row of a higher priority might have been queried. A switch there would reset this attempt. Lower priorities can reserve only rows beyond its protected uses. They can change those later rows, but their final contents still form an allowed extension of each frozen background. This proves the protection and reflection hypotheses used above.
 
-Each row first assigned by an ordinary extension is filled at most once. Each reserved row starts empty and either receives a final singleton or pair, stays empty, or follows a prefix of a line of the table. Each row stabilizes with at most two points. Each cell has at most one interval of presence. The schedule is computable in B. Enumerate all entries and all deletions separately relative to B. Their difference is the limit T. In particular waiting uses bounded simulations with B, never a decision about nonentry in a B-enumeration. For each earlier search, the data chosen using B are finite constants in a search program with oracle H.
+Each row first assigned by an ordinary extension is filled at most once. Each reserved row starts empty and either receives a final singleton or pair, stays empty, or follows a prefix of a line of the table. Each row stabilizes with at most two points. Each cell has at most one interval of presence. The map from a stage number to its finite state is computable in B. This gives no B-decision of the limit. Enumerate all entries and all deletions separately relative to B. Their difference is the limit T. In particular waiting uses bounded simulations with B, never a decision about nonentry in a B-enumeration. For each earlier search, the data chosen using B are finite constants in a search program with oracle H.
 
 ## Return to the degree
 
-For the H and T summands of F give each positive input witness 0. For the P summand use the corresponding row of T. This is the [tagged projection](../verification/WitnessDegree.lean#L98). It has domain F, has at most two witnesses per input, and F decides it. It is a difference over B by tagging the two enumerations for T and using H ≤ₜ B. F computes H. This proves the positive line of the proposition with G = F.
+For the H and T summands of F give each positive input witness 0. For the P summand use the corresponding row of T. This is the [tagged projection](../verification/WitnessDegree.lean#L98). It has domain F, has at most two witnesses per input, and F decides it. It is a difference over B by tagging the two enumerations for T and using H ≤ₜ B. F computes H. In detail, write T = E ∖ D₀ using its entry and deletion enumerations. Use the following two sets of cells, with the same disjoint input tags as F.
+
+| Tagged input and column j | Entry condition | Deletion condition |
+| --- | --- | --- |
+| H input i | j = 0 and i ∈ H | never |
+| P input i | (i,j) ∈ E | (i,j) ∈ D₀ |
+| T input z | j = 0 and z ∈ E | j = 0 and z ∈ D₀ |
+
+Both columns of conditions define B-c.e. sets of cells. In the middle row, taking their difference gives T itself. The domain of that part is P, so enumerating P as a difference is never required. This proves the positive line of the proposition with G = F.
 
 If **any** equivalent G and graph V gave the unique presentation, their candidate would be correct and have a surviving attempt. Every outcome above contradicts correctness or uniqueness. This proves the negative line, with no uniformity required across representatives.
 
-Two changes of representative illustrate the obstruction.
+**Optional checks on representatives.** Let U denote this tagged graph. Define L(i,j) to mean U(i,j) and no U(i,k) for k < j. The following consequences are not needed for the proof of the two lines.
 
-* Drop the domain component and take J = H ⊕ T. This is a difference over B, so position zero would work if J computed P. In that case J ≡ₜ F, which we have ruled out. Thus P is not computable from J.
-* Keep the domain and adjoin the least-hit graph L of the tagged projection. This preserves the degree because L ≤ₜ F. If L were a difference over B it would already supply a unique presentation of F. Hence for this example **no** choice of the two B-enumerations works for L. Encoding more F-computable data cannot evade the argument over all G.
+* Drop the domain component and take J = H ⊕ T. Projection from F gives J ≤ₜ F. The set J is a difference over B, so position zero would work if J computed P. In that case J ≡ₜ F, which we have ruled out. Thus P is not computable from J.
+* Keep the domain and take F ⊕ L. Testing U at columns 0 through j gives L ≤ₜ F, hence F ⊕ L ≤ₜ F. Projection gives F ≤ₜ F ⊕ L. If L were a difference over B it would already supply a unique presentation of F. Hence for this example **no** choice of the two B-enumerations works for L. Encoding more F-computable data cannot evade the argument over all G.
 
 By [C037](../research/claims/C037.md) and [realizeProjection](../verification/TLCA18.lean#L446) a single primitive recursive X realizes the degree of F. Agreement quantifies over all finite pairs of pure terms, including open terms, and all named one-hole contexts with capture. The observation is reachability by ordinary beta reduction of a root-active term applied to zero or more arguments in X. Both adaptive reductions hold. The primitive recursive map to closed pairs sends membership to **disagreement**. The two-witness restriction is on a numerical presentation of the degree, not on separating contexts or on the compilation of the parameter.
 
-If F were comparable with B, [comparableUnique](../verification/WitnessSpectrum.lean#L34) applied to this occurrence would give a unique presentation. Thus F is incomparable with B. This completes the proposed proof.
+If F were comparable with B, [comparableUnique](../verification/WitnessSpectrum.lean#L34) applied to this occurrence would give a unique presentation. Thus F is incomparable with B. This completes the proof.
 
 ## Scope of the check
 
 To check the argument, start with [the presentation conditions](../verification/WitnessSpectrum.lean#L11) and [the four reports](../verification/WitnessReports.lean#L37). For each line of the three-setting table, check the input cells for a return and the three possible stopping phases for a false output. In the failure branch, check that the same background supplies every report used in one inference and that correctness is invoked only at the limit. Finally check both directions between F and the proposed G.
 
-If confirmed, this one bounded example refutes the universal implication in Q004. It gives no classification of arbitrary finite-row presentations. The full construction above has no new Lean proof or independent review. Xuyang Peng's [original tree characterizations](../research/claims/C001.md) concern a separate question.
+This one bounded example refutes the universal implication in Q004. It gives no classification of arbitrary finite-row presentations. Xuyang Peng's [original tree characterizations](../research/claims/C001.md) concern a separate question.
+
+## Correspondence with Lean
+
+The [formal theorem](../verification/TwoSpectrum.lean#L111) proves both sides of the separation and incomparability for a single degree. The formal construction differs from the presentation above in three inessential choices.
+
+1. [Loop](../verification/TwoReports.lean#L11) allows every triple with at most two points **per setting** whose endpoints intersect inside the middle setting. It includes each line of the table. The union of all three settings need not have size two. The [no-return proof](../verification/TwoState.lean#L136) is per cell. The theorem bounds simultaneous cardinality in each row, including at the limit.
+2. [finishExists](../verification/TwoChoice.lean#L21) derives a contradiction from a list of n + 1 distinct zero positions in a word of length n, using the weaker bound q ≤ n. It proves that a finite certificate exists. The actual [selector](../verification/TwoCost.lean#L83) searches for a successful output **together with its stage**. Minimizing an eventual output alone would risk another jump.
+3. The [run](../verification/TwoState.lean#L24) visits priority L(t) at time t, the left projection of a pairing. This visits every priority arbitrarily late. [Finite injury](../verification/TwoLimit.lean#L87) uses the bounded, strictly increasing register phase rather than counting waits.
+
+[Finite reflection](../verification/TwoBoxes.lean#L97) uses a finite subtable that preserves the queried cell and row answers. The [protected rows](../verification/TwoLimit.lean#L105) are fixed in full. [finishFails](../verification/TwoReports.lean#L87) uses the actual oracle for correctness and restored settings to contradict the failed triple search. [defeats](../verification/TwoAttempts.lean#L162) covers every final attempt, including permanent waits. [tableCost](../verification/TwoRun.lean#L107) supplies the two B-enumerations. [noUnique](../verification/TwoSpectrum.lean#L63) instantiates the candidate at an arbitrary equivalent representative.
+
+For a full replay from the repository root with the pinned toolchain, run `LEAN_NUM_THREADS=1 python3 scripts/check_formal.py`. The script fetches the pinned upstream proof, checks the axiom lists and replays the export in Lean and Nanoda.

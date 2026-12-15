@@ -1,0 +1,50 @@
+{
+  "revision": "d59dc8dc4399b9ada5b8d3da7e9a5ac2fdf68c83",
+  "issue": 92,
+  "claim": "C039",
+  "formal": "PASS",
+  "theorem": "TLCA18.Two.twoNotOne",
+  "theorem_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "workflow": {
+    "conclusion": "success",
+    "createdAt": "2026-12-15T01:40:14Z",
+    "headSha": "d59dc8dc4399b9ada5b8d3da7e9a5ac2fdf68c83",
+    "status": "completed",
+    "updatedAt": "2026-12-15T01:43:18Z",
+    "url": "https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/actions/runs/49440236977"
+  },
+  "replay_command": "LEAN_NUM_THREADS=1 python3 scripts/check_formal.py",
+  "proof": {
+    "audited": 2452,
+    "declarations": 8625,
+    "export_sha256": "651f1027f8803f386c9734465f1ae63449fb500e09688d4713297e2d4b6bfa8c",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "leanchecker": "PASS",
+    "nanoda": "PASS",
+    "scope_roots": 2387,
+    "upstream": "8f335ecae545302588613fbad64c0ca75cc20dc6",
+    "upstream_roots": 1237
+  },
+  "new_audited_roots": 142,
+  "local": "Incremental Lean 4.36.0, -j1 -DwarningAsError=true, plus declaration and axiom readback",
+  "source_sha256": {
+    "scripts/check_formal.py": "96bf98a539a28ca613357df22241f7b374e696c593f96f3022b379e287d598f6",
+    ".github/workflows/formal.yml": "47216c5aa96e521e0c460f0098c96bb0f0a6c63f24a27227b94b863fc8f36f9a",
+    "verification/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "verification/axioms.json": "ffac7c1d6021d7f3bc7a51f253e50cd3eba3834fe673cb354b06c6b1e4496383",
+    "verification/TwoAttempts.lean": "09d2b95f075ab74bd0f489feecfa9a972a0a54c87a158ed319ba0940e00340e9",
+    "verification/TwoBoxes.lean": "145b1debbc857a003afddad904f3502aca2aa2a05c1780232f53699a852adb6c",
+    "verification/TwoChoice.lean": "6dc512a27824b40457f01fe7ee95eac4ef3a7f5ac0bef2ff1aad36695c356477",
+    "verification/TwoCost.lean": "db8e6880e0fa4f7dcc76bc559f4244f03937bd984a8c63b4aa67232c0af8c55f",
+    "verification/TwoLimit.lean": "2e22cb2ab6bc21d991b9c5226640add3a62d60516d1b5f865e77d5467c67eadd",
+    "verification/TwoReports.lean": "c76f8a991407e2bbd1e2cf655f457ee5baf6ebfbac9cf9a998ceb02cb5746462",
+    "verification/TwoRun.lean": "29860f11b1f7f44ce9c3b5d5a34cab40017d1265d690b333f204da6b53a17d55",
+    "verification/TwoSpectrum.lean": "2116e3fcc4ac312c6b0fcff76b6ba517c044fe427eef3373f4f408b86d67c560",
+    "verification/TwoState.lean": "6414c50f5c235c2abc1ba0984a9a1eb668c8678fef3854cce6d5a3f3359c33de",
+    "verification/TwoTests.lean": "9430b0a89edb2d556137bb7fdde7db3bb405b50ec2a494cd2fa48bb460ca0388"
+  }
+}

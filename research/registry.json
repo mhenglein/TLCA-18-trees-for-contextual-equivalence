@@ -1718,7 +1718,7 @@
       "status": "established",
       "path": "research/claims/C038.md",
       "owner": "Released",
-      "next_step": "Test the implication from finite rows to unique witnesses in Q004",
+      "next_step": "See C039 for the separate finite versus unique witness question",
       "depends_on": [
         "A024",
         "C033",
@@ -1756,19 +1756,24 @@
     {
       "id": "Q004",
       "title": "Do finite witness sets suffice for unique witnesses at the same degree?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q004.md",
-      "owner": "Unassigned",
-      "next_step": "Review the proposed two-witness counterexample in A025 before changing status",
+      "owner": "Released",
+      "next_step": "Negative at width two by C039",
       "depends_on": [
-        "C038"
+        "C038",
+        "C039"
       ],
       "evidence": [
         "verification/WitnessSpectrum.lean",
         "notes/2026-12-14-witnesses.md",
-        "notes/2026-12-15-two-witnesses.md"
+        "notes/2026-12-15-two-witnesses.md",
+        "verification/TwoSpectrum.lean",
+        "results/two-witnesses.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/two-witnesses.md"
+      ]
     },
     {
       "id": "A025",
@@ -1776,16 +1781,49 @@
       "status": "completed",
       "path": "research/approaches/A025.md",
       "owner": "Released",
-      "next_step": "Independent review needed for the paper argument in issue 92",
+      "next_step": "Use C039 for the separation and its precise limits",
       "depends_on": [
         "C037",
-        "C038",
-        "Q004"
+        "C038"
       ],
       "evidence": [
-        "notes/2026-12-15-two-witnesses.md"
+        "notes/2026-12-15-two-witnesses.md",
+        "verification/TwoSpectrum.lean",
+        "results/two-witnesses.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/two-witnesses.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "Two witnesses do not always reduce to one at the same degree",
+      "status": "established",
+      "path": "research/claims/C039.md",
+      "owner": "Released",
+      "next_step": "Review for integration on issue 92",
+      "depends_on": [
+        "A025",
+        "C037",
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-15-two-witnesses.md",
+        "verification/TwoBoxes.lean",
+        "verification/TwoReports.lean",
+        "verification/TwoChoice.lean",
+        "verification/TwoTests.lean",
+        "verification/TwoCost.lean",
+        "verification/TwoState.lean",
+        "verification/TwoLimit.lean",
+        "verification/TwoAttempts.lean",
+        "verification/TwoRun.lean",
+        "verification/TwoSpectrum.lean",
+        "results/two-witnesses.json"
+      ],
+      "reviews": [
+        "reviews/two-witnesses.md"
+      ]
     }
   ]
 }

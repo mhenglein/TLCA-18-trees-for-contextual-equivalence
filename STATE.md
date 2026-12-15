@@ -2,7 +2,11 @@
 
 ## Two witnesses on 15 December 2026
 
-**Paper argument awaiting review.** [A025](research/approaches/A025.md) proposes a negative answer to [#92](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/92) and [Q004](research/questions/Q004.md). The [construction](notes/2026-12-15-two-witnesses.md) tests singletons on successively extended backgrounds and installs only a colliding pair. It targets all equivalent representatives. This pass has no independent review or new Lean verification. Q004 stays open. Codex TLCA-18-two-1215 releases the scoped paths at branch handoff.
+**Resolved on the proof branch.** [C039](research/claims/C039.md) answers [#92](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/92) and [Q004](research/questions/Q004.md) negatively. One attainable degree incomparable with 0″ admits a numerical presentation with at most two hits per row. No change of representative and graph gives at most one. A primitive recursive X realizes it on all finite pairs.
+
+[Argument](notes/2026-12-15-two-witnesses.md) · [Lean](verification/TwoSpectrum.lean#L111) · [Internal review](reviews/two-witnesses.md) · [Evidence](results/two-witnesses.json) · [Hosted replay](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/actions/runs/49440236977)
+
+Proof revision `d59dc8dc4399b9ada5b8d3da7e9a5ac2fdf68c83` passed 2,452 exact axiom audits and both kernel replays of 8,625 declarations. Codex TLCA-18-two-1215 releases [A025](research/approaches/A025.md) and its scoped paths at handoff on `codex/tlca-18-two-1215`. Main integration is pending.
 
 ## Numerical witnesses on 14 December 2026
 
@@ -12,7 +16,7 @@
 
 Proof revision `53ce0304eeac4284642afe94cfee25f4f76b209a` passed all 2,310 exact axiom checks and both kernel replays of 8,309 declarations. The [standalone archive](output/TLCA-18-sources.zip) at `f2ebf71a0a76d30021d0051d8469f6903241a39c` reproduced all 20 PDFs. The separate modification allowing an arbitrary extra enumerable disjunct on output has an ordinary proof only. Public integration has not been performed. Codex TLCA-18-witnesses releases [A024](research/approaches/A024.md) and the associated files at handoff on `codex/tlca-18-20261214`, based on `e9faef1a8ef2cf42140e92d07c1deede8b4e1219`.
 
-**Open.** [Q004](research/questions/Q004.md) asks whether a degree admitting some presentation with finite rows admits unique witnesses. A first case allows at most two witnesses. [Q002](research/questions/Q002.md) concerns the earlier token construction.
+The finite versus unique question [Q004](research/questions/Q004.md) was subsequently resolved by [C039](research/claims/C039.md). [Q002](research/questions/Q002.md) concerns the earlier token construction.
 
 ## Full spectrum on 13 December 2026
 

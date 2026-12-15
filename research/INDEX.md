@@ -104,7 +104,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A025: Can two witnesses per input be reduced to one?](../research/approaches/A025.md) (completed)
   - Owner: Released
-  - Next: Independent review needed for the paper argument in issue 92
+  - Next: Use C039 for the separation and its precise limits
 
 ## Claims
 
@@ -258,7 +258,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C038: An attainable degree requiring infinitely many infinite witness sets](../research/claims/C038.md) (established)
   - Owner: Released
-  - Next: Test the implication from finite rows to unique witnesses in Q004
+  - Next: See C039 for the separate finite versus unique witness question
+
+- [C039: Two witnesses do not always reduce to one at the same degree](../research/claims/C039.md) (established)
+  - Owner: Released
+  - Next: Review for integration on issue 92
 
 ## Experiments
 
@@ -278,6 +282,6 @@ No records yet.
   - Owner: Released
   - Next: Use C037 for any degree, including those incomparable with 0″
 
-- [Q004: Do finite witness sets suffice for unique witnesses at the same degree?](../research/questions/Q004.md) (open)
-  - Owner: Unassigned
-  - Next: Review the proposed two-witness counterexample in A025 before changing status
+- [Q004: Do finite witness sets suffice for unique witnesses at the same degree?](../research/questions/Q004.md) (resolved)
+  - Owner: Released
+  - Next: Negative at width two by C039
