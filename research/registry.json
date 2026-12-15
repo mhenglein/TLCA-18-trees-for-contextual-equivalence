@@ -1759,13 +1759,31 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "Unassigned",
-      "next_step": "Test two witnesses per row first, allowing a change of representative",
+      "next_step": "Review the proposed two-witness counterexample in A025 before changing status",
       "depends_on": [
         "C038"
       ],
       "evidence": [
         "verification/WitnessSpectrum.lean",
-        "notes/2026-12-14-witnesses.md"
+        "notes/2026-12-14-witnesses.md",
+        "notes/2026-12-15-two-witnesses.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A025",
+      "title": "Can two witnesses per input be reduced to one?",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "Released",
+      "next_step": "Independent review needed for the paper argument in issue 92",
+      "depends_on": [
+        "C037",
+        "C038",
+        "Q004"
+      ],
+      "evidence": [
+        "notes/2026-12-15-two-witnesses.md"
       ],
       "reviews": []
     }

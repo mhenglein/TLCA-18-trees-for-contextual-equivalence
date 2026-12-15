@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Released
   - Next: Use C038 for the separation and Q004 for finite versus unique witnesses
 
+- [A025: Can two witnesses per input be reduced to one?](../research/approaches/A025.md) (completed)
+  - Owner: Released
+  - Next: Independent review needed for the paper argument in issue 92
+
 ## Claims
 
 - [C001: All five finite statements](../research/claims/C001.md) (established)
@@ -276,4 +280,4 @@ No records yet.
 
 - [Q004: Do finite witness sets suffice for unique witnesses at the same degree?](../research/questions/Q004.md) (open)
   - Owner: Unassigned
-  - Next: Test two witnesses per row first, allowing a change of representative
+  - Next: Review the proposed two-witness counterexample in A025 before changing status

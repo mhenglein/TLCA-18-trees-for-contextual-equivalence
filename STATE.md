@@ -1,5 +1,9 @@
 # TLCA 18 verification
 
+## Two witnesses on 15 December 2026
+
+**Paper argument awaiting review.** [A025](research/approaches/A025.md) proposes a negative answer to [#92](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/92) and [Q004](research/questions/Q004.md). The [construction](notes/2026-12-15-two-witnesses.md) tests singletons on successively extended backgrounds and installs only a colliding pair. It targets all equivalent representatives. This pass has no independent review or new Lean verification. Q004 stays open. Codex TLCA-18-two-1215 releases the scoped paths at branch handoff.
+
 ## Numerical witnesses on 14 December 2026
 
 **Solved locally.** [C038](research/claims/C038.md) answers [#82](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/82) and [#79](https://github.com/mhenglein/TLCA-18-trees-for-contextual-equivalence/issues/79) negatively. One attainable degree incomparable with 0″, strictly between 0′ and 0‴, requires infinitely many infinite rows in every [C037](research/claims/C037.md) presentation at that degree. No difference over 0″ has that degree. The same primitive recursive X gives both adaptive reductions, with a primitive recursive map to disagreement on closed pairs. Every attainable degree comparable with 0″ admits unique witnesses.
